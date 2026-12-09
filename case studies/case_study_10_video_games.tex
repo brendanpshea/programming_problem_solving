@@ -259,7 +259,7 @@
 %---------- INTRODUCTION ----------%
 \section*{Introduction}
 
-In 1985, Nintendo's \textit{Super Mario Bros.} shipped on a cartridge containing 31 kilobytes of code and graphics---roughly the size of a small text document. In 2017, \textit{The Legend of Zelda: Breath of the Wild} shipped on a card containing 13.4 \textit{gigabytes}---over 400,000 times larger. Both games were built by teams of programmers. Both are beloved classics. And both required their developers to solve fundamental problems of software engineering: how do you organize complex code, manage limited resources, coordinate a team, and ship something that works?
+In 1985, Nintendo's \textit{Super Mario Bros.} shipped on a cartridge containing 40 kilobytes of code and graphics---roughly the size of a small text document. In 2017, \textit{The Legend of Zelda: Breath of the Wild} shipped on a card containing 13.4 \textit{gigabytes}---over 300,000 times larger. Both games were built by teams of programmers. Both are beloved classics. And both required their developers to solve fundamental problems of software engineering: how do you organize complex code, manage limited resources, coordinate a team, and ship something that works?
 
 Video games are a uniquely revealing lens for studying software engineering. They sit at the intersection of art and technology, impose extreme performance constraints, and require nearly every area of computer science---graphics, physics, audio, artificial intelligence, networking, and user input---to work together in real time. And long-running series like \textit{Mario} and \textit{Zelda} offer something rare: the chance to watch the same fundamental problems get solved again and again, across decades, as the tools and techniques available to developers changed dramatically.
 
@@ -303,8 +303,8 @@ To understand how remarkable early games were, you first need to understand the 
 
 With 2 kilobytes of RAM---enough to store about two pages of text---programmers had no room for abstraction or waste. Every byte was accounted for. Variables were kept in specific memory addresses, hand-chosen for efficiency. Code was written in \keyterm{assembly language}: low-level instructions that map almost directly to the CPU's hardware operations.
 
-\begin{historybox}[Super Mario Bros. (1985): Engineering Marvel in 31 KB]
-When Shigeru Miyamoto and Takashi Tezuka designed \textit{Super Mario Bros.}, programmer Toshihiko Nakago had to fit the entire game---world layouts, enemy AI, physics, music, graphics---into 31 kilobytes. His solutions became industry legends:
+\begin{historybox}[Super Mario Bros. (1985): Engineering Marvel in 40 KB]
+When Shigeru Miyamoto and Takashi Tezuka designed \textit{Super Mario Bros.}, programmer Toshihiko Nakago had to fit the entire game---world layouts, enemy AI, physics, music, graphics---into about 40 kilobytes (32 KB of program code plus 8 KB of graphics). His solutions became industry legends:
 
 \textbf{Data compression by reuse:} The underground levels reuse the same tile graphics as the overworld; only the color palette changes. The same enemy sprite is reused with different behaviors. Identical data was never stored twice.
 
@@ -312,7 +312,7 @@ When Shigeru Miyamoto and Takashi Tezuka designed \textit{Super Mario Bros.}, pr
 
 \textbf{Physics as integers:} Mario's gravity and velocity were stored as simple integers. The ``feel'' of Mario's jump came from carefully tuned integer arithmetic, not floating-point physics simulation.
 
-The result shipped in 31,072 bytes. It sold 40 million copies.
+The result shipped in roughly 40 kilobytes. It sold about 40 million copies.
 \end{historybox}
 
 \subsection{What Assembly Code Looked Like}
@@ -379,22 +379,22 @@ This three-phase structure---\textbf{input, update, render}---is the heartbeat o
 
 \subsection{SNES and Growing Complexity}
 
-The Super Nintendo Entertainment System (SNES, 1990) was a generational leap: more RAM, a faster CPU, more colors, and hardware support for scaling and rotating sprites. But the jump from NES to SNES wasn't just more of the same---it enabled qualitatively richer games, and with them, new programming challenges.
+The Super Nintendo Entertainment System (SNES, 1990) was a generational leap: more RAM, a faster CPU, more colors, and hardware support for scaling and rotating backgrounds (``Mode 7''). But the jump from NES to SNES wasn't just more of the same---it enabled qualitatively richer games, and with them, new programming challenges.
 
 \begin{historybox}[The Legend of Zelda: A Link to the Past (1991)]
-\textit{A Link to the Past} is often cited as one of the greatest games ever made. Programmer Yasunari Nishida designed a game world with two parallel dimensions (the Light World and the Dark World), dozens of interconnected rooms, over 100 enemy types, and a complex inventory and progression system.
+\textit{A Link to the Past} is often cited as one of the greatest games ever made. Nintendo's team built a game world with two parallel dimensions (the Light World and the Dark World), hundreds of interconnected rooms and screens, dozens of enemy types, and a complex inventory and progression system.
 
-The key engineering insight: \textbf{data-driven design}. Rather than coding each room individually, Nishida created a format for describing rooms as data---enemy placements, tile arrangements, door connections, event triggers. A small interpreter read this data and constructed each room at runtime. Adding a new room meant creating new data; the code itself rarely needed to change.
+A world that size is only practical with \textbf{data-driven design}, the standard approach for games of this era. Rather than coding each room individually, developers describe rooms as data---enemy placements, tile arrangements, door connections, event triggers---and general-purpose code reads that data and builds each room at runtime. Adding a new room means creating new data; the code itself rarely needs to change.
 
 This is one of the oldest and most powerful ideas in software engineering: \textbf{separate code from data}. Code handles ``how to do things''; data describes ``what to do.''
 \end{historybox}
 
 \begin{historybox}[Super Mario World (1990): Reuse and Extension]
-\textit{Super Mario World} launched with the SNES and expanded the Mario formula significantly: Yoshi the dinosaur, capes, secret exits, and a branching world map. Programmer Toshio Iwawaki faced a challenge common in long-running series: how do you build on what came before without starting from scratch?
+\textit{Super Mario World} launched with the SNES and expanded the Mario formula significantly: Yoshi the dinosaur, capes, secret exits, and a branching world map. Its developers faced a challenge common in long-running series: how do you build on what came before without starting from scratch?
 
-The answer was \textbf{code reuse}. Core systems from earlier Mario games---the physics model, the enemy behavior framework, the scrolling renderer---were ported and extended. New enemy types were added by defining new behavior data rather than rewriting fundamental code.
+The general answer is \textbf{code reuse}: keep the core systems---the physics model, the enemy behavior framework, the scrolling renderer---and extend them, so that new enemy types and levels come mostly from new data and small additions rather than rewritten fundamentals.
 
-\textit{Super Mario World} contains 512 KB of data. Roughly half is level and graphics data---the other half is code that could apply to any Mario game.
+The entire game---code, levels, graphics, and music---fit in 512 KB.
 \end{historybox}
 
 \subsection{State Machines: Modeling Character Behavior}
@@ -446,12 +446,12 @@ public class Mario {
         switch (state) {
             case STANDING:
                 if (leftHeld || rightHeld) state = MarioState.WALKING;
-                if (jumpPressed)           state = MarioState.JUMPING;
+                if (jumpPressed) { state = MarioState.JUMPING; velocityY = 10; }
                 break;
 
             case WALKING:
                 if (!leftHeld && !rightHeld) state = MarioState.STANDING;
-                if (jumpPressed)             state = MarioState.JUMPING;
+                if (jumpPressed) { state = MarioState.JUMPING; velocityY = 10; }
                 break;
 
             case JUMPING:
@@ -499,15 +499,15 @@ The Nintendo 64 (1996) introduced 3D gaming to the mainstream, and with it a fun
 The industry switched to \keyterm{C}, a higher-level language that compiled to efficient machine code while allowing programmers to express complex algorithms far more clearly. C is still the dominant language for systems where raw performance is critical; it's the language of the Linux kernel, embedded systems, and many game engines today.
 
 \begin{historybox}[Super Mario 64 (1996): Inventing 3D Game Design]
-\textit{Super Mario 64} didn't just port 2D Mario to 3D---it invented much of the vocabulary of 3D game design that is still used today. Programmer Giles Goddard's camera system, Yoshiaki Koizumi's animation framework, and the team's approach to 3D collision detection were all unprecedented.
+\textit{Super Mario 64} didn't just port 2D Mario to 3D---it invented much of the vocabulary of 3D game design that is still used today. Its player-friendly camera (presented in the game as a cameraman riding a cloud), its character animation, and its approach to 3D collision detection set patterns that later games followed.
 
 The challenge of 3D was not just technical but conceptual: how do you let a player navigate a three-dimensional space with a controller that has a limited number of buttons? How do you design a camera that the player doesn't directly control but that always gives a useful view? These ``soft'' engineering problems---designing systems that \textit{feel} right, not just \textit{work} correctly---became as important as the hard technical problems.
 
-\textit{Super Mario 64} contained approximately 3 MB of data and ran at 30 frames per second on hardware without a dedicated GPU in the modern sense. The game's physics, AI, and rendering all competed for the same CPU cycles.
+\textit{Super Mario 64} shipped on an 8 MB cartridge and ran at roughly 30 frames per second on a console whose graphics hardware was far more limited than a modern GPU. The game's physics, AI, and rendering all had to fit within a tight budget of processing power and just 4 MB of RAM.
 \end{historybox}
 
 \begin{historybox}[The Legend of Zelda: Ocarina of Time (1998)]
-\textit{Ocarina of Time} is frequently voted the greatest video game ever made. Its programming team, led by Toru Osawa, built systems that have been studied and imitated for decades:
+\textit{Ocarina of Time} is frequently voted the greatest video game ever made. Its development team built systems that have been studied and imitated for decades:
 
 \textbf{Z-targeting:} A system allowing the player to ``lock on'' to an enemy, automatically orienting the camera and character. This was a novel solution to the 3D combat problem that became a genre standard.
 
@@ -530,6 +530,9 @@ public abstract class GameObject {
 
     public abstract void update(double deltaTime);
     public abstract void render(Graphics g);
+
+    // Called when this object hits another; subclasses override as needed
+    public void onCollision(GameObject other) { }
 
     // Shared utility: axis-aligned bounding box collision
     public boolean collidesWith(GameObject other) {
@@ -699,7 +702,7 @@ A major game in the 2000s might involve:
     \item 10--20 designers building levels and tuning gameplay values
     \item Sound designers, writers, QA testers, and producers
 \end{itemize}
-All of these people are making changes to the same project simultaneously. Without version control, the last person to save a file ``wins,'' overwriting everyone else's work. \textbf{Git} (and its predecessor, \textbf{Perforce}, which many studios still use) solved this: changes are tracked, merged, and---when conflicts arise---resolved deliberately rather than accidentally.
+All of these people are making changes to the same project simultaneously. Without version control, the last person to save a file ``wins,'' overwriting everyone else's work. Version control systems such as \textbf{Perforce} (which many studios still use) and, more recently, \textbf{Git} solved this: changes are tracked, merged, and---when conflicts arise---resolved deliberately rather than accidentally.
 
 The lesson for beginning programmers: even working alone, version control protects you from yourself. A bug you introduced last Tuesday is recoverable. Accidentally deleted files are recoverable. The habit of committing often is the cheapest insurance in software development.
 \end{debatebox}
@@ -709,7 +712,7 @@ The lesson for beginning programmers: even working alone, version control protec
 
 \subsection{Unity and the Indie Revolution}
 
-Something remarkable happened around 2010--2015: the tools for making games became accessible to individuals and tiny teams. \textbf{Unity} (2005, widely adopted ~2010) offered a professional-grade 3D engine for free. Its scripting language, C\#, is closely related to Java---if you know one, you can read the other.
+Something remarkable happened around 2010--2015: the tools for making games became accessible to individuals and tiny teams. \textbf{Unity} (2005, widely adopted around 2010) offered a professional-grade 3D engine for free. Its scripting language, C\#, is closely related to Java---if you know one, you can read the other.
 
 \begin{historybox}[What Unity Changed]
 Before Unity, making a 3D game required either licensing an expensive engine or building one from scratch. Unity changed the economics completely: a solo developer or a student could build a 3D game with physics, lighting, and cross-platform support without writing any engine code at all.
@@ -859,7 +862,7 @@ If you want to build a game in Java:
     \item \textbf{Java2D} is built into the standard library. Use \texttt{JFrame} + \texttt{Canvas} with a \texttt{BufferStrategy} for double-buffered rendering. Good for 2D games; no extra dependencies.
     \item \textbf{LibGDX} is a free Java game framework with 2D/3D support, cross-platform deployment (desktop and Android), and a large community.
     \item \textbf{Godot} uses GDScript (Python-like) or C\#. If you're comfortable with Java syntax, C\# in Godot is very approachable and the engine handles the hard parts.
-    \item \textbf{Unity} uses C\#. The free tier is fully functional. Enormous community and documentation. If your goal is making a real game people can play, Unity is the industry standard for independent developers.
+    \item \textbf{Unity} uses C\#. The free tier is fully functional. Enormous community and documentation. If your goal is making a real game people can play, Unity is one of the most widely used engines among independent developers.
 \end{itemize}
 For a first project: implement a simple Pong clone. It requires a game loop, two paddles (state), a ball (physics), collision detection, and a score counter. Every concept in this case study appears in miniature.
 \end{tipbox}

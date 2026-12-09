@@ -264,11 +264,11 @@
 %---------- INTRODUCTION ----------%
 \section*{Introduction}
 
-On September 9, 1947, engineers working on the Harvard Mark II computer found the machine behaving erratically. When they traced the problem to Relay \#70, Panel F, they discovered the cause: a moth had flown into the relay and was preventing it from closing. They taped the moth into the logbook with the notation ``First actual case of bug being found.'' Grace Hopper, the computer scientist leading the team, later popularized the story. The logbook still exists, moth and all, at the Smithsonian Institution.
+On September 9, 1947, engineers working on the Harvard Mark II computer found the machine behaving erratically. When they traced the problem to Relay \#70, Panel F, they discovered the cause: a moth had flown into the relay and was preventing it from closing. They taped the moth into the logbook with the notation ``First actual case of bug being found.'' Grace Hopper, a computer scientist who worked on the Harvard Mark computers, later popularized the story. The logbook still exists, moth and all, at the Smithsonian Institution.
 
 Calling a malfunction a ``bug'' predates computers---Thomas Edison used the term for defects in his inventions in the 1870s---but the Harvard moth gave it a new life in computing, and the word has stuck ever since. Today a \keyterm{software bug} means any flaw in a program that causes it to behave incorrectly.
 
-What the moth story obscures is a deeper truth: software bugs are not incidental nuisances. They are a fundamental, irreducible feature of programming as a human activity. No matter how careful a programmer is, no matter how many tests are run, there is no method that can \textit{prove} a non-trivial program is completely free of bugs. This is not pessimism---it is a mathematical and philosophical fact with profound implications for how we write, test, and reason about software.
+What the moth story obscures is a deeper truth: software bugs are not incidental nuisances. They are a fundamental, irreducible feature of programming as a human activity. No matter how careful a programmer is, no amount of testing can \textit{prove} a non-trivial program is completely free of bugs. This is not pessimism---it is a logical fact with profound implications for how we write, test, and reason about software.
 
 \begin{conceptbox}[Two Uncomfortable Truths About Bugs]
 \textbf{Truth 1:} Every significant program that has ever been written contains bugs. Programs you use every day---your operating system, your web browser, your phone's apps---contain thousands of known bugs and an unknown number of unknown ones.
@@ -327,18 +327,18 @@ Each category has its own character---and its own testing challenges. Logic erro
 
 The history of software bugs is also a history of the consequences of getting things wrong---from mildly annoying to catastrophic.
 
-\begin{historybox}[Mariner 1: The Missing Hyphen (1962)]
-NASA's Mariner 1 was designed to be the first spacecraft to fly past Venus. Shortly after launch in July 1962, the rocket began veering off course. The range safety officer destroyed the vehicle 293 seconds into flight at a cost of approximately \$80 million (over \$700 million in today's dollars).
+\begin{historybox}[Mariner 1: ``The Most Expensive Hyphen'' (1962)]
+NASA's Mariner 1 was designed to be the first spacecraft to fly past Venus. Shortly after launch in July 1962, the rocket began veering off course. The range safety officer destroyed the vehicle 293 seconds into flight at a cost of approximately \$18.5 million (well over \$150 million in today's dollars).
 
-The cause: a transcription error when converting a handwritten formula to computer code. A single overbar symbol (indicating a smoothed average) was omitted from the FORTRAN guidance program. Without it, the software used raw velocity data instead of filtered data, causing it to overcorrect for normal fluctuations.
+The cause: a transcription error when converting a handwritten formula to computer code. A single overbar symbol (indicating a smoothed average) was omitted from the FORTRAN guidance program. Without it, the software used raw velocity data instead of filtered data. The bug only mattered because of a second failure: when the rocket's radio guidance beacon malfunctioned, the faulty code took over and overcorrected for normal fluctuations.
 
-Author Arthur C.\ Clarke called it ``the most expensive hyphen in history.'' It is a canonical example of how a tiny, invisible error in code can have enormous real-world consequences.
+Early press accounts described the missing symbol as a hyphen, and the name stuck: author Arthur C.\ Clarke called it ``the most expensive hyphen in history.'' It is a canonical example of how a tiny, invisible error in code can have enormous real-world consequences.
 \end{historybox}
 
 \begin{historybox}[Therac-25: When Bugs Kill (1985--1987)]
 The Therac-25 was a radiation therapy machine used to treat cancer. Between 1985 and 1987, it delivered massive radiation overdoses to at least six patients. Three died. The others suffered severe radiation burns.
 
-The cause was a \keyterm{race condition}---a class of concurrency bug in which the result of a computation depends on the precise timing of events. The Therac-25's control software had been adapted from an earlier model that had hardware safety interlocks. When those interlocks were removed to reduce cost, the software's timing-dependent safety checks were exposed. A trained operator who typed quickly could enter a sequence of commands that, by a matter of milliseconds, bypassed the safety checks and activated the high-power beam without the beam-shaping hardware in place.
+The cause was a \keyterm{race condition}---a class of concurrency bug in which the result of a computation depends on the precise timing of events. The Therac-25's control software had been adapted from an earlier model that had hardware safety interlocks. When those interlocks were removed to reduce cost, the software's timing-dependent safety checks were exposed. A trained operator who typed quickly could enter a sequence of commands that, within a few seconds, bypassed the safety checks and activated the high-power beam without the beam-shaping hardware in place.
 
 The Therac-25 case is studied in every software engineering ethics course because it illustrates that software bugs are not merely technical problems---they have human consequences, and the engineers and institutions responsible for safety-critical software bear genuine moral responsibility.
 \end{historybox}
@@ -346,9 +346,9 @@ The Therac-25 case is studied in every software engineering ethics course becaus
 \begin{historybox}[Ariane 5: The Overflow Disaster (1996)]
 The European Space Agency's Ariane 5 rocket exploded 37 seconds after launch in June 1996, destroying four satellites worth approximately \$370 million.
 
-The cause: an \keyterm{integer overflow}. A 64-bit floating-point value representing the rocket's horizontal velocity was converted to a 16-bit integer. The value was too large to fit---it exceeded the maximum a 16-bit integer can hold---and caused a hardware exception. The backup navigation computer, running identical software, failed in the same way. The primary flight computer, receiving garbage data, shut itself down. The rocket, receiving no guidance, self-destructed.
+The cause: an \keyterm{integer overflow}. A 64-bit floating-point value representing the rocket's horizontal velocity was converted to a 16-bit integer. The value was too large to fit---it exceeded the maximum a 16-bit integer can hold---and caused a hardware exception. The backup navigation computer, running identical software, failed in the same way. The main flight computer, receiving the failed units' diagnostic error data and mistaking it for real flight data, commanded a violent course correction; the rocket began to break up and was destroyed.
 
-The irony: the overflowing variable tracked horizontal velocity during a ground alignment phase. On Ariane 5, this value was always large because the rocket launched from a different location than Ariane 4. The code had been reused from Ariane 4 without analyzing whether its assumptions still held. Reusing code without understanding its assumptions is a recurring theme in software disasters.
+The irony: the overflowing variable tracked horizontal velocity during a ground alignment phase. On Ariane 5, this value grew far larger because its flight path built up horizontal speed much faster than Ariane 4's. The code had been reused from Ariane 4 without analyzing whether its assumptions still held. Reusing code without understanding its assumptions is a recurring theme in software disasters.
 \end{historybox}
 
 \begin{historybox}[The Mars Climate Orbiter: Units Matter (1999)]
@@ -364,15 +364,15 @@ Knight Capital Group was one of the largest US equity market makers. On August 1
 
 When the market opened, Knight's system began executing thousands of unintended trades per second. The dormant code on the eighth server was activated by new message types and began buying high and selling low---the worst possible trading strategy---at machine speed. In 45 minutes, Knight lost \$440 million. The company never recovered and was acquired months later.
 
-The deployment failure was caused by a manual process with no automated verification that all servers had received identical code. A single absent checkbox in a release script ended a firm.
+The deployment failure was caused by a manual process with no automated verification that all servers had received identical code. A missed step in a manual deployment ended a firm.
 \end{historybox}
 
 \begin{historybox}[Boeing 737 MAX: Software and the Cost of Secrecy (2018--2019)]
 The Boeing 737 MAX was designed with larger engines mounted further forward than previous 737 models, which altered the aircraft's handling characteristics. To avoid expensive pilot retraining, Boeing developed the \textbf{MCAS} (Maneuvering Characteristics Augmentation System): software that automatically pushed the nose down if sensors detected a high angle of attack.
 
-MCAS read from a single angle-of-attack sensor. If that sensor failed or gave erroneous readings, MCAS would push the nose down regardless of the pilot's inputs---and the published pilot training materials did not mention MCAS existed. On Lion Air flight 610 (October 2018) and Ethiopian Airlines flight 302 (March 2019), faulty sensor data triggered MCAS. Pilots unfamiliar with a system they didn't know existed could not stop it. 346 people died.
+MCAS read from a single angle-of-attack sensor. If that sensor failed or gave erroneous readings, MCAS would push the nose down again and again, even after pilots countered it---and the pilot manuals and training did not mention that MCAS existed. On Lion Air flight 610 (October 2018) and Ethiopian Airlines flight 302 (March 2019), faulty sensor data triggered MCAS. Pilots fighting a system they had never been told about could not regain control in time. 346 people died. The 737 MAX was grounded worldwide for about 20 months; it returned to service only after Boeing redesigned MCAS to compare two sensors, activate once, and never override the pilot's control column.
 
-The technical failure was real: MCAS lacked sensor redundancy and failed-safe behavior. But the deeper failure was institutional: regulatory certification shortcuts, economic pressure, and the decision to conceal the system's existence from pilots who might otherwise have refused to fly without additional training.
+The technical failure was real: MCAS lacked sensor redundancy and fail-safe behavior. But the deeper failure was institutional: regulatory certification shortcuts, economic pressure, and the decision to leave the system out of pilot manuals and training to avoid costly simulator training requirements.
 \end{historybox}
 
 %---------- POPPER AND DIJKSTRA ----------%
@@ -385,16 +385,16 @@ In the 1930s, philosopher Karl Popper tackled a fundamental question: what separ
 This might seem backwards. Shouldn't science be about proving things \textit{right}? Popper's insight was that no number of confirming observations can \textit{prove} a universal claim. You can observe a million white swans and conclude ``all swans are white''---but one black swan refutes the claim forever. Confirmation accumulates; a single falsification destroys.
 
 \begin{quotebox}[Karl Popper --- \textit{The Logic of Scientific Discovery} (1934)]
-``It must be possible for an empirical scientific system to be refuted by experience\ldots\ I shall not require of a scientific system that it shall be capable of being singled out, once and for all, in a positive sense; but I shall require that its logical form shall be such that it can be singled out, in a negative sense: it must be possible for an empirical scientific system to be refuted by experience.''
+``I shall not require of a scientific system that it shall be capable of being singled out, once and for all, in a positive sense; but I shall require that its logical form shall be such that it can be singled out, by means of empirical tests, in a negative sense: it must be possible for an empirical scientific system to be refuted by experience.''
 \end{quotebox}
 
 The asymmetry is fundamental: \textit{confirmation is weak; falsification is strong.} A thousand passing tests suggest (but do not prove) correctness. One failing test proves a bug beyond doubt.
 
 \subsection{Dijkstra's Corollary}
 
-Edsger W.\ Dijkstra, one of the towering figures of computer science, applied this insight directly to software testing in 1969:
+Edsger W.\ Dijkstra, one of the towering figures of computer science, applied this insight directly to software testing around 1970:
 
-\begin{quotebox}[Edsger W.\ Dijkstra --- ``Notes on Structured Programming'' (1969)]
+\begin{quotebox}[Edsger W.\ Dijkstra --- ``Notes on Structured Programming'' (1970)]
 ``Program testing can be used to show the presence of bugs, but never to show their absence!''
 \end{quotebox}
 
@@ -446,7 +446,7 @@ The Popper--Dijkstra insight reshapes how a thoughtful programmer approaches tes
 \begin{debatebox}[Can We Ever Prove Correctness?]
 Dijkstra himself believed the answer was yes---but not through testing. He championed \textbf{formal verification}: using mathematical proof to establish that a program meets its specification for \textit{all} possible inputs.
 
-Formal methods are used in safety-critical domains: the Paris M\'{e}tro Line 14 (driverless), aircraft autopilot systems, cryptographic protocols, and microprocessor designs. The \textbf{seL4 microkernel}---used in aerospace and defense systems---is formally verified: every line of code has been mathematically proven correct.
+Formal methods are used in safety-critical domains: the Paris M\'{e}tro Line 14 (driverless), aircraft autopilot systems, cryptographic protocols, and microprocessor designs. The \textbf{seL4 microkernel}---used in aerospace and defense systems---is formally verified: its implementation has been mathematically proven to match its specification.
 
 But formal verification is expensive and technically demanding. It requires specifying precisely what ``correct'' means, which is harder than it sounds. And a proof is only as good as the specification---if the specification itself is wrong, the proof is useless.
 
@@ -503,17 +503,18 @@ import static org.junit.jupiter.api.Assertions.*;
 public class StatisticsTest {
 
     // A normal case: should work for typical input
+    // (FAILS against the buggy code too: Bug 1 crashes every non-empty call)
     @Test
     void averageOfThreeValues() {
         double result = Statistics.average(new int[]{2, 4, 6});
         assertEquals(4.0, result, 1e-9);
     }
 
-    // Tests fractional result --- exposes Bug 2 (integer division)
+    // Tests fractional result --- exposes Bug 2 (integer division) once Bug 1 is fixed
     @Test
     void averageProducesFractionalResult() {
         double result = Statistics.average(new int[]{1, 2});
-        assertEquals(1.5, result, 1e-9);  // FAILS: returns 1.0
+        assertEquals(1.5, result, 1e-9);  // once Bug 1 is fixed, FAILS: returns 1.0
     }
 
     // Single element --- also exposes Bug 1 via crash
@@ -600,7 +601,7 @@ public class NavigationSystem {
         // Ariane 5 scenario: much higher horizontal velocity due to launch site
         double ariane5Velocity = 37000.0;
         System.out.println("Ariane 5 velocity: " + velocityToShort(ariane5Velocity));
-        // Prints: 1464  (WRONG! Short.MAX_VALUE is 32767; 37000 overflows silently)
+        // Prints: -28536  (WRONG! Short.MAX_VALUE is 32767; 37000 overflows silently)
     }
 }
 \end{bugcode}
@@ -621,7 +622,7 @@ void velocityConversionThrowsOnOverflow() {
 }
 \end{javacode}
 
-The second test reveals the gap: without the \texttt{assertThrows}, a test of \texttt{velocityToShort(37000.0)} would \textit{pass} (it returns \texttt{1464} without complaint), giving false confidence.
+The second test reveals the gap: without the \texttt{assertThrows}, a test of \texttt{velocityToShort(37000.0)} would \textit{pass} (it returns \texttt{-28536} without complaint), giving false confidence.
 
 \begin{tipbox}[Testing for Failure Is as Important as Testing for Success]
 Many beginning programmers write tests only for the ``happy path''---the expected, normal inputs. But bugs most often hide in:

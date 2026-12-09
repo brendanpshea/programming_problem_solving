@@ -245,7 +245,7 @@ Before Google can search anything, it must first discover what exists. This is t
 
 \begin{center}
 \begin{tikzpicture}[
-    page/.style={circle, draw=csprimary, fill=#1, minimum size=12mm, font=\tiny\ttfamily},
+    page/.style={circle, draw=csprimary, fill=#1, minimum size=12mm, font=\tiny\ttfamily, align=center},
     arrow/.style={-{Stealth[length=2mm]}, thick, color=codegray},
     crawl/.style={-{Stealth[length=2.5mm]}, very thick, color=cssecondary}
 ]
@@ -272,7 +272,7 @@ Before Google can search anything, it must first discover what exists. This is t
 \node[font=\footnotesize\bfseries, color=cssecondary] at (-1.5,0.4) {Crawler};
 
 % Legend
-\node[font=\footnotesize, color=codegray, align=left] at (7.5,0) {Crawler starts at\newline known pages,\newline follows every link\newline it discovers};
+\node[font=\footnotesize, color=codegray, align=left] at (7.5,0) {Crawler starts at\\ known pages,\\ follows every link\\ it discovers};
 
 \end{tikzpicture}
 \end{center}
@@ -432,15 +432,15 @@ The damping factor $d$ represents the probability that a ``random surfer'' click
 
 \begin{center}
 \begin{tikzpicture}[
-    page/.style={circle, draw=csprimary, fill=#1, minimum size=14mm, font=\footnotesize\bfseries},
+    page/.style={circle, draw=csprimary, fill=#1, minimum size=14mm, font=\footnotesize\bfseries, align=center},
     arrow/.style={-{Stealth[length=2.5mm]}, thick, color=codegray}
 ]
 
 % Pages with different PageRanks (size indicates rank)
-\node[page=cssecondary!30, minimum size=22mm] (a) at (0,0) {A\newline PR: 0.47};
-\node[page=cstertiary!30, minimum size=13mm] (b) at (3,1.5) {B\newline PR: 0.14};
-\node[page=csaccent!30, minimum size=13mm] (c) at (3,-1.5) {C\newline PR: 0.14};
-\node[page=cswarm!30, minimum size=16mm] (d) at (6,0) {D\newline PR: 0.25};
+\node[page=cssecondary!30, minimum size=22mm] (a) at (0,0) {A\\ PR: 0.47};
+\node[page=cstertiary!30, minimum size=13mm] (b) at (3,1.5) {B\\ PR: 0.14};
+\node[page=csaccent!30, minimum size=13mm] (c) at (3,-1.5) {C\\ PR: 0.14};
+\node[page=cswarm!30, minimum size=16mm] (d) at (6,0) {D\\ PR: 0.25};
 
 % Links
 \draw[arrow] (b) -- (a);
@@ -450,7 +450,7 @@ The damping factor $d$ represents the probability that a ``random surfer'' click
 \draw[arrow] (c) -- (d);
 
 % Annotation
-\node[font=\footnotesize\itshape, color=codegray, align=center] at (0,-2.3) {Page A has highest rank:\newline many pages link to it};
+\node[font=\footnotesize\itshape, color=codegray, align=center] at (0,-1.75) {Page A has highest rank:\\ many pages link to it};
 
 \end{tikzpicture}
 \end{center}
@@ -542,7 +542,7 @@ When you search Google, your query doesn't go to one server---it goes to potenti
 \draw[arrow] (agg) -- (results);
 
 % Timing
-\node[font=\tiny, color=codegray] at (4.5,-2.8) {Each server searches\newline its portion in parallel};
+\node[font=\tiny, color=codegray, align=center] at (4.5,-2.8) {Each server searches\\ its portion in parallel};
 
 \end{tikzpicture}
 \end{center}
@@ -596,10 +596,10 @@ Traditional search is \keyterm{retrieval}: find existing documents that match yo
 ]
 
 % Traditional search
-\node[box=cstertiary!15] (trad) at (0,1) {\textbf{Traditional Search}\newline Query $\rightarrow$ Matching documents $\rightarrow$ Links};
+\node[box=cstertiary!15] (trad) at (0,1) {\textbf{Traditional Search}\\ Query $\rightarrow$ Matching documents $\rightarrow$ Links};
 
 % LLM search
-\node[box=cssecondary!15] (llm) at (0,-1) {\textbf{LLM-Augmented Search}\newline Query $\rightarrow$ Retrieve + Generate $\rightarrow$ Answer};
+\node[box=cssecondary!15] (llm) at (0,-1) {\textbf{LLM-Augmented Search}\\ Query $\rightarrow$ Retrieve + Generate $\rightarrow$ Answer};
 
 % Annotations
 \node[font=\footnotesize, color=codegray] at (4.5,1) {You read and synthesize};

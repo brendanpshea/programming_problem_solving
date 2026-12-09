@@ -268,7 +268,7 @@ Understanding both the power and the limitations is essential for using these to
 %---------- BRIEF HISTORY ----------%
 \section{A Brief History of Language Models}
 
-\begin{historybox}[From ELIZA to GPT-4]
+\begin{historybox}[From ELIZA to Today]
 \textbf{1966}: Joseph Weizenbaum creates ELIZA, a simple chatbot that mimicked a therapist using pattern matching. Users found it surprisingly engaging despite its simplicity.
 
 \textbf{1980s--90s}: Statistical language models emerge, calculating probabilities of word sequences from text corpora. These power early spell-checkers and speech recognition.
@@ -284,7 +284,7 @@ Understanding both the power and the limitations is essential for using these to
 \textbf{2023--Present}: Rapid proliferation---GPT-4, Claude, Gemini, Llama, Mistral, DeepSeek, and many more. Newer ``reasoning'' models and coding agents follow. LLMs become embedded in search engines, productivity tools, and countless applications.
 \end{historybox}
 
-The key insight of modern LLMs is that \textit{scale matters}. Larger models trained on more data don't just perform incrementally better---they exhibit qualitatively new capabilities. A model with 1 billion parameters might struggle with basic reasoning; one with 100 billion parameters might solve complex problems. This ``scaling law'' has driven the race to build ever-larger models.
+The key insight of modern LLMs is that \textit{scale matters}. Larger models trained on more data don't just perform incrementally better---they exhibit qualitatively new capabilities. A model with 1 billion parameters might struggle with basic reasoning; one with 100 billion parameters might solve complex problems. Researchers have measured this in ``scaling laws,'' which show performance improving steadily as parameters, data, and computing power grow---and that pattern has driven the race to build ever-larger models.
 
 %---------- HOW LLMS WORK ----------%
 \section{How LLMs Work: The Core Ideas}
@@ -482,7 +482,7 @@ This is why LLMs can be confidently wrong (\keyterm{hallucinate}). They're not r
 
 \subsection{The Training Data}
 
-An LLM's capabilities come from its training data---the text it learned from. GPT-3 trained on roughly 500 billion tokens from sources including Common Crawl (web pages), books, Wikipedia, and code repositories. Later models use even more data.
+An LLM's capabilities come from its training data---the text it learned from. GPT-3 drew on a dataset of roughly 500 billion tokens from sources including Common Crawl (web pages), books, Wikipedia, and code repositories. Later models use even more data.
 
 This training data shapes everything about the model:
 \begin{itemize}[itemsep=2pt]
@@ -567,7 +567,7 @@ Training large models consumes enormous computational resources---and electricit
 % Bar chart of approximate training energy
 \node[bar=cstertiary!40, minimum height=5mm] at (0,0.25) {};
 \node[font=\tiny, color=csprimary] at (0,-0.4) {GPT-2};
-\node[font=\tiny, color=codegray] at (0,0.7) {0.1};
+\node[font=\tiny, color=codegray] at (0,0.7) {$<$0.1};
 
 \node[bar=cstertiary!40, minimum height=15mm] at (1.2,0.75) {};
 \node[font=\tiny, color=csprimary] at (1.2,-0.4) {GPT-3};
@@ -575,10 +575,10 @@ Training large models consumes enormous computational resources---and electricit
 
 \node[bar=cstertiary!40, minimum height=35mm] at (2.4,1.75) {};
 \node[font=\tiny, color=csprimary] at (2.4,-0.4) {GPT-4*};
-\node[font=\tiny, color=codegray] at (2.4,3.7) {$\sim$10?};
+\node[font=\tiny, color=codegray] at (2.4,3.7) {$\sim$50?};
 
 \node[font=\tiny\itshape, color=codegray] at (1.2,-1) {(GWh --- gigawatt hours)};
-\node[font=\tiny, color=codegray] at (2.4,-1.4) {*estimated};
+\node[font=\tiny, color=codegray] at (1.2,-1.4) {*outside estimate; bars not to scale};
 
 \end{tikzpicture}
 \end{center}

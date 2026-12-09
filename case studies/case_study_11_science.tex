@@ -275,7 +275,7 @@ The word ``model'' is used in many ways---a model airplane, a fashion model, a r
 
 That last part is crucial. A model is \textit{not} a perfect replica of reality. It is a deliberate simplification. The statistician George Box captured this in a famous aphorism:
 
-\begin{quotebox}[George Box (1976)]
+\begin{quotebox}[George Box (1979)]
 ``All models are wrong, but some are useful.''
 \end{quotebox}
 
@@ -366,7 +366,7 @@ The Human Genome Project aimed to sequence all 3 billion base pairs of human DNA
 
 Novel algorithms for sequence assembly, error correction, and annotation were developed specifically for this project. The resulting genomic data has driven advances in medicine, evolutionary biology, and biotechnology that would have been inconceivable without computing.
 
-The project's completion in 2003 required computing resources that consumed roughly \$3 billion. Today, a human genome can be sequenced for under \$1,000, and the computational pipeline runs in hours.
+The project's completion in 2003 cost roughly \$3 billion in total. Today, a human genome can be sequenced for under \$1,000, and the computational pipeline runs in hours.
 \end{historybox}
 
 \begin{historybox}[AlphaFold and the Protein Folding Revolution (2020)]
@@ -374,7 +374,7 @@ Proteins are the molecular machines of life. A protein's function is determined 
 
 In 2020, DeepMind's \textbf{AlphaFold2} system solved it. Using a deep neural network trained on known protein structures, AlphaFold2 predicted protein shapes with accuracy matching experimental methods---at a fraction of the time and cost. Structures that had taken years of laboratory work to determine could be predicted in minutes.
 
-By 2022, AlphaFold had predicted the structures of over 200 million proteins---essentially every protein known to science. Researchers studying drug targets, evolutionary biology, and disease mechanisms suddenly had access to data that had previously been inaccessible.
+By 2022, AlphaFold had predicted the structures of over 200 million proteins---essentially every protein known to science. Researchers studying drug targets, evolutionary biology, and disease mechanisms suddenly had access to data that had previously been inaccessible. In 2024, DeepMind's Demis Hassabis and John Jumper shared the Nobel Prize in Chemistry (with David Baker) for this work.
 
 This is a landmark in what has been called ``the fourth paradigm'' of science: data-intensive discovery, where machine learning extracts scientific knowledge from massive datasets rather than from explicit theoretical models.
 \end{historybox}
@@ -487,9 +487,10 @@ public class SIRModel {
     }
 
     public double getR0() { return beta / gamma; }
+    public double getI()  { return I; }
 
     public static void main(String[] args) {
-        // Flu-like parameters: R0 = 1.5 / 0.3 = 5
+        // Flu-like parameters: R0 = 0.3 / 0.1 = 3
         SIRModel flu = new SIRModel(
             0.3,      // beta: 30% of contacts lead to infection per day
             0.1,      // gamma: recover in ~10 days on average
@@ -505,7 +506,7 @@ public class SIRModel {
 After implementing this model, experiment with the parameters:
 \begin{itemize}[itemsep=3pt]
     \item \textbf{Change $R_0$:} Set $\beta = 0.05$, $\gamma = 0.1$ (so $R_0 = 0.5$). Does the disease spread?
-    \item \textbf{Simulate vaccination:} Start with \texttt{S = 0.4} (60\% vaccinated and immune). What happens to the peak infected population? This is \textit{herd immunity} in code.
+    \item \textbf{Simulate vaccination:} In the constructor, start with \texttt{S = 0.3} and \texttt{R = 0.7} (70\% vaccinated and immune). What happens to the peak infected population? With $R_0 = 3$, an outbreak can't take off once more than $1 - 1/3 \approx 67\%$ of people are immune---this is \textit{herd immunity} in code. Try 60\% too and compare.
     \item \textbf{Flatten the curve:} Reduce $\beta$ by half (representing social distancing). How does the peak change? Does the total eventually infected change?
     \item \textbf{Add a fourth compartment:} Modify the model to include an \textbf{E}xposed class (infected but not yet contagious): $S \to E \to I \to R$. This is the SEIR model used for COVID-19.
 \end{itemize}
@@ -517,7 +518,7 @@ These questions---answered by running your simulation---are exactly what epidemi
 \begin{historybox}[The Model That Shaped Lockdowns (2020)]
 In March 2020, a team at Imperial College London led by Neil Ferguson published a model of COVID-19 spread. Its central finding: without intervention, the pandemic could kill 510,000 people in the UK and 2.2 million in the US.
 
-Within days, the UK government reversed course from a ``herd immunity'' strategy to a lockdown. The US followed. The model---a sophisticated extension of ideas like the SIR model, running on millions of simulated individuals---directly influenced policy affecting billions of people.
+Within days, the UK government shifted from a mitigation approach (which critics described as aiming for ``herd immunity'') to a lockdown. The US followed. The model---a sophisticated extension of ideas like the SIR model, running on millions of simulated individuals---directly influenced policy affecting billions of people.
 
 The model was immediately scrutinized. Critics pointed to code quality issues, sensitivity to assumptions, and differences between the model's predictions and observed outcomes. Defenders noted that interventions \textit{changed} the outcome the model predicted---a lockdown that works looks like an over-prediction. The debate illustrated both the power and the responsibility of computational modeling: when a program shapes government policy, the quality of that code is a matter of public health.
 \end{historybox}
@@ -605,7 +606,7 @@ Each time you run this program you get a slightly different answer---that's the 
 Estimating $\pi$ is a toy example, but the underlying technique is used throughout science and engineering:
 
 \begin{itemize}[itemsep=4pt]
-    \item \textbf{Nuclear physics:} The method was invented by physicists Stanislaw Ulam and John von Neumann in the 1940s to model neutron diffusion in nuclear reactors---too complex for analytical mathematics.
+    \item \textbf{Nuclear physics:} The method was developed at Los Alamos by Stanislaw Ulam and John von Neumann in the 1940s to model neutron diffusion in fissionable material---too complex for analytical mathematics.
 
     \item \textbf{Climate science:} Running a climate model once gives one possible future. Running it thousands of times with slightly varied parameters generates a \textit{distribution} of futures, revealing which predictions are robust and which are sensitive to assumptions.
 
@@ -689,7 +690,7 @@ This same structure---compute forces between all pairs, update velocities, updat
 The simulation of gravitational systems has produced real scientific discoveries:
 
 \begin{itemize}[itemsep=4pt]
-    \item \textbf{Galaxy collisions:} Simulations in the 1970s showed that the Milky Way and Andromeda galaxies will collide in approximately 4.5 billion years---and revealed that such collisions, counterintuitively, rarely result in stellar collisions (galaxies are mostly empty space).
+    \item \textbf{Galaxy collisions:} Simulations beginning in the 1970s showed that galaxy collisions and mergers are common, and that such collisions, counterintuitively, rarely result in stellar collisions (galaxies are mostly empty space). The Milky Way and Andromeda were long predicted to collide in roughly 4.5 billion years, though a 2025 study using updated Hubble and Gaia measurements put the odds of a merger within the next 10 billion years at only about 50\%.
 
     \item \textbf{Planetary formation:} Simulations of dust and gas in a young solar system replicate the formation of rocky inner planets and gas giants, supporting the \textit{nebular hypothesis} with quantitative evidence.
 
@@ -704,9 +705,9 @@ The simulation of gravitational systems has produced real scientific discoveries
 A model is only as good as its inputs and assumptions. The acronym \keyterm{GIGO}---``garbage in, garbage out''---captures a fundamental truth: a correctly implemented model based on wrong assumptions produces wrong answers, often with false precision.
 
 \begin{warningbox}[Famous Modeling Failures]
-\textbf{Long-Term Capital Management (1998):} A hedge fund run by Nobel Prize-winning economists used sophisticated mathematical models to manage financial risk. Their models assumed that extreme market events were vanishingly rare---based on historical data that didn't include certain rare scenarios. When the Russian financial crisis created exactly such an event, the fund lost \$4.6 billion in weeks and required a Federal Reserve bailout to prevent broader financial contagion.
+\textbf{Long-Term Capital Management (1998):} A hedge fund run by Nobel Prize-winning economists used sophisticated mathematical models to manage financial risk. Their models assumed that extreme market events were vanishingly rare---based on historical data that didn't include certain rare scenarios. When the Russian financial crisis created exactly such an event, the fund lost \$4.6 billion in a matter of months and had to be rescued by a consortium of banks organized by the Federal Reserve Bank of New York to prevent broader financial contagion.
 
-\textbf{The Tacoma Narrows Bridge (1940):} Engineers correctly modeled the static load the bridge could bear. They undermodeled the aerodynamic forces that could cause resonant oscillation. The bridge collapsed dramatically four months after opening, filmed in footage that became iconic in engineering education. The lesson: a model that ignores the wrong physics can be worse than no model at all.
+\textbf{The Tacoma Narrows Bridge (1940):} Engineers correctly modeled the static load the bridge could bear. They undermodeled the aerodynamic forces that could cause destructive aeroelastic flutter. The bridge collapsed dramatically four months after opening, filmed in footage that became iconic in engineering education. The lesson: a model that ignores the wrong physics can be worse than no model at all.
 
 \textbf{Early COVID-19 Models:} Multiple early models of COVID-19 spread made assumptions that turned out not to hold---about the fraction of cases that were asymptomatic, about how quickly immunity waned, about how much behavior would change in response to interventions. Some predictions were dramatically wrong. This doesn't mean the models were useless---they shaped policy that saved lives---but it illustrates that model uncertainty should always be explicitly communicated alongside predictions.
 \end{warningbox}
@@ -758,7 +759,7 @@ When models influence major decisions---pandemic policy, nuclear reactor design,
 
 \textbf{Model advocacy:} Researchers sometimes have views on what policies should follow from their models. When does a scientist appropriately inform a policy discussion, and when do they cross into advocacy? This line is genuinely contested.
 
-\textbf{Access and inequality:} Nations with computational infrastructure can develop sophisticated models; poorer nations often cannot. During COVID-19, wealthy countries with well-developed epidemiological modeling capacity made different---and generally better-informed---decisions than those without.
+\textbf{Access and inequality:} Nations with computational infrastructure can develop sophisticated models; poorer nations often cannot. During COVID-19, countries with well-developed epidemiological modeling capacity had far more evidence to draw on when making decisions---though, as the pandemic showed, good models alone did not guarantee good outcomes.
 \end{debatebox}
 
 %---------- THE CAREER LANDSCAPE ----------%
@@ -784,7 +785,7 @@ In most of these fields, the ability to write good code is now as fundamental as
 
 Most computational science today is done in \textbf{Python}---specifically its scientific ecosystem: \texttt{NumPy} for numerical arrays, \texttt{SciPy} for scientific algorithms, \texttt{matplotlib} for plotting, and \texttt{pandas} for data analysis. \textbf{R} is widely used in statistics and biology. \textbf{Julia} is a newer language designed specifically for high-performance scientific computing. \textbf{MATLAB} remains common in engineering.
 
-Java is less common in front-line computational science but appears in large simulation frameworks (the \textbf{NetLogo} agent-based modeling platform compiles to the JVM; many geospatial and bioinformatics tools are Java-based). More importantly, the concepts you learn in Java---loops, objects, interfaces, data structures---transfer directly to any computational science language.
+Java is less common in front-line computational science but appears in large simulation frameworks (the \textbf{NetLogo} agent-based modeling platform runs on the JVM; many geospatial and bioinformatics tools are Java-based). More importantly, the concepts you learn in Java---loops, objects, interfaces, data structures---transfer directly to any computational science language.
 
 \begin{tipbox}[From Java to Scientific Computing]
 If computational science interests you, your Java foundation transfers well:
