@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Cheat Sheet</title>
+  <meta name="description" content="A quick reference for COMP 2243 Programming and Problem Solving: Java syntax, strings, collections, classes, exceptions, streams and Swing.">
+  <style>
+    :root {
+      --bg: #f7f8fa; --surface: #ffffff; --border: #d9dee5; --text: #1b1f24; --muted: #5b6470;
+      --accent: #2f6fdb; --code-bg: #f3f5f8; --code-text: #1b1f24;
+      --kw: #a626a4; --str: #3f8a2e; --num: #b35c00; --com: #7a8290; --type: #1f6fb2; --ann: #b35c00;
+      --tip-bg: #fff7e0; --tip-border: #e0b44a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117; --surface: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e;
+        --accent: #6ea8fe; --code-bg: #0f141a; --code-text: #e6edf3;
+        --kw: #d28fe6; --str: #8fd18a; --num: #f0b072; --com: #7d8590; --type: #79c0ff; --ann: #f0b072;
+        --tip-bg: #2a2310; --tip-border: #9a7a2a;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 4.5rem; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5; font-size: 15px;
+    }
+    a { color: var(--accent); }
+    code, pre, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; }
+    :not(pre) > code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 4px; padding: 0 0.25em; white-space: nowrap; }
+    td code { white-space: normal; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.6rem 16px;
+    }
+    .topbar-inner { max-width: 1240px; margin: 0 auto; display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .topbar h1 { font-size: 1.05rem; margin: 0; white-space: nowrap; }
+    .topbar a.home { font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
+    .topbar input {
+      flex: 1 1 200px; min-width: 0; padding: 0.4rem 0.65rem; border: 1px solid var(--border); border-radius: 6px;
+      background: var(--bg); color: var(--text); font: inherit;
+    }
+    .layout { max-width: 1240px; margin: 0 auto; padding: 1.25rem 16px 3rem; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1.5rem; }
+    nav.toc { position: sticky; top: 4.5rem; align-self: start; font-size: 0.88rem; }
+    nav.toc ol { list-style: none; margin: 0; padding: 0; }
+    nav.toc a { display: block; padding: 0.2rem 0.5rem; border-radius: 5px; color: var(--muted); text-decoration: none; }
+    nav.toc a:hover { color: var(--text); background: var(--surface); }
+    nav.toc .n { display: inline-block; width: 1.6em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .intro { color: var(--muted); margin: 0 0 1.25rem; max-width: 75ch; }
+
+    section.sheet { margin-bottom: 2.25rem; }
+    section.sheet h2 { font-size: 1.3rem; margin: 0 0 0.75rem; padding-bottom: 0.35rem; border-bottom: 2px solid var(--border); }
+    section.sheet h2 .num {
+      display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%;
+      background: var(--accent); color: var(--surface); font-size: 0.8em; margin-right: 0.35rem; vertical-align: 0.1em;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 0.85rem; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; min-width: 0; }
+    .card.wide { grid-column: 1 / -1; }
+    .card h3 { font-size: 0.98rem; margin: 0 0 0.45rem; }
+    .card p { margin: 0.35rem 0; }
+    .card ul { margin: 0.35rem 0; padding-left: 1.2rem; }
+    pre {
+      background: var(--code-bg); color: var(--code-text); border: 1px solid var(--border); border-radius: 7px;
+      padding: 0.6rem 0.75rem; margin: 0.5rem 0; overflow-x: auto; line-height: 1.45; tab-size: 4;
+    }
+    pre code { font-size: 0.83rem; }
+    .tk-kw { color: var(--kw); font-weight: 600; } .tk-str { color: var(--str); } .tk-num { color: var(--num); }
+    .tk-com { color: var(--com); font-style: italic; } .tk-type { color: var(--type); } .tk-ann { color: var(--ann); }
+    table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.3rem 0.45rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .tip { background: var(--tip-bg); border-left: 3px solid var(--tip-border); border-radius: 4px; padding: 0.35rem 0.6rem; font-size: 0.88rem; }
+    .tip::before { content: "Tip: "; font-weight: 700; }
+    .hidden { display: none !important; }
+    #nomatch { color: var(--muted); }
+    footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      nav.toc { position: static; }
+      nav.toc ol { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+      nav.toc a { border: 1px solid var(--border); background: var(--surface); }
+      .grid { grid-template-columns: 1fr; }
+      .card table { display: block; overflow-x: auto; }
+    }
+    @media print {
+      :root { --bg: #fff; --surface: #fff; --code-bg: #f6f6f6; }
+      body { font-size: 10.5px; }
+      .topbar, nav.toc, .intro, footer { display: none; }
+      .layout { display: block; padding: 0; max-width: none; }
+      .grid { display: block; column-count: 2; column-gap: 10px; }
+      .card { break-inside: avoid; padding: 5px 7px; margin: 0 0 7px; }
+      .card h3 { font-size: 11px; margin-bottom: 3px; }
+      pre { padding: 4px 6px; margin: 3px 0; }
+      pre code { font-size: 8.5px; }
+      table { font-size: 9px; margin: 3px 0; }
+      th, td { padding: 2px 4px; }
+      section.sheet h2 { font-size: 14px; }
+      section.sheet { margin-bottom: 10px; }
+      section.sheet h2 { break-after: avoid; }
+      pre { white-space: pre-wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>Java Cheat Sheet</h1>
+      <a class="home" href="index.html">&larr; Course home</a>
+      <input id="filter" type="search" placeholder="Filter: try &ldquo;substring&rdquo;, &ldquo;HashMap&rdquo;, &ldquo;switch&rdquo;&hellip;" aria-label="Filter the cheat sheet">
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="toc" aria-label="Sections">
+      <ol>
+        <li><a href="#basics"><span class="n">1</span>Program Basics &amp; Types</a></li>
+        <li><a href="#control"><span class="n">2</span>Control Flow &amp; Arrays</a></li>
+        <li><a href="#methods"><span class="n">3</span>Methods &amp; Strings</a></li>
+        <li><a href="#input"><span class="n">4</span>Input, Wrappers &amp; Null</a></li>
+        <li><a href="#collections"><span class="n">5</span>Collections</a></li>
+        <li><a href="#classes"><span class="n">6</span>Classes &amp; Objects</a></li>
+        <li><a href="#inheritance"><span class="n">7</span>Inheritance &amp; Interfaces</a></li>
+        <li><a href="#exceptions"><span class="n">8</span>Exceptions</a></li>
+        <li><a href="#streams"><span class="n">9</span>Lambdas &amp; Streams</a></li>
+        <li><a href="#math"><span class="n">10</span>Math &amp; Random</a></li>
+        <li><a href="#swing"><span class="n">11</span>Swing GUI Basics</a></li>
+        <li><a href="#mistakes"><span class="n">12</span>Common Mistakes</a></li>
+      </ol>
+    </nav>
+    <main>
+      <p class="intro">A quick reference for COMP 2243, in the same order as the course units. Every code sample compiles with Java 17 or later; features that need a newer version say so. Print it from your browser for a two-column paper copy.</p>
+      <p id="nomatch" class="hidden">Nothing matches that filter.</p>
+      <section id="basics" class="sheet" data-keywords="hello world main class print println printf format escape comment primitive int double char boolean var final constant operator ternary cast overflow concatenation">
+        <h2><span class="num">1</span> Program Basics &amp; Types</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Program skeleton</h3>
+            <p>Every program lives in a class. Execution starts at <code>main</code>. The file name must match the <code>public</code> class name.</p>
+            <pre><code class="java">// File: Game.java
+      public class Game {
+          public static void main(String[] args) {
+              System.out.println("Press START");
+          }
+      }</code></pre>
+            <p class="tip">Class <code>Game</code> in <code>Game.java</code>. Names are case-sensitive.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Printing</h3>
+            <pre><code class="java">int score = 120;
+      double hp = 87.5;
+      String name = "Ada";
+      System.out.print("no newline, ");
+      System.out.println("then newline");
+      System.out.printf("%s: %d pts, %.2f hp%n", name, score, hp);
+      // prints: Ada: 120 pts, 87.50 hp</code></pre>
+            <table>
+              <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>%d</code></td><td>integer (int, long)</td></tr>
+                <tr><td><code>%.2f</code></td><td>decimal, 2 places</td></tr>
+                <tr><td><code>%s</code></td><td>String (any object)</td></tr>
+                <tr><td><code>%n</code></td><td>newline</td></tr>
+              </tbody>
+            </table>
+          </article>
+      
+          <article class="card">
+            <h3>Escape sequences</h3>
+            <table>
+              <thead><tr><th>Write</th><th>Prints</th></tr></thead>
+              <tbody>
+                <tr><td><code>\n</code></td><td>new line</td></tr>
+                <tr><td><code>\t</code></td><td>tab</td></tr>
+                <tr><td><code>\"</code></td><td>double quote</td></tr>
+                <tr><td><code>\\</code></td><td>one backslash</td></tr>
+              </tbody>
+            </table>
+            <pre><code class="java">System.out.println("Name:\tAda\n\"Hi\" C:\\game");
+      // Name:   Ada
+      // "Hi" C:\game</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Comments</h3>
+            <pre><code class="java">// single-line comment
+      int lives = 3; // after code too
+      
+      /* multi-line
+         comment */
+      
+      /** Javadoc: describes the method below. */
+      static void respawn() { }</code></pre>
+          </article>
+      
+          <article class="card wide">
+            <h3>Primitive types</h3>
+            <table>
+              <thead><tr><th>Type</th><th>Size</th><th>Range / notes</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><td><code>byte</code></td><td>8 bits</td><td>-128 to 127</td><td><code>byte b = 100;</code></td></tr>
+                <tr><td><code>short</code></td><td>16 bits</td><td>-32,768 to 32,767</td><td><code>short s = 1000;</code></td></tr>
+                <tr><td><code>int</code></td><td>32 bits</td><td>about &plusmn;2.1 billion (-2,147,483,648 to 2,147,483,647). Default whole number.</td><td><code>int lives = 3;</code></td></tr>
+                <tr><td><code>long</code></td><td>64 bits</td><td>about &plusmn;9.2 &times; 10<sup>18</sup>. Needs <code>L</code> suffix for big literals.</td><td><code>long big = 5_000_000_000L;</code></td></tr>
+                <tr><td><code>float</code></td><td>32 bits</td><td>about 7 digits of precision. Needs <code>f</code> suffix.</td><td><code>float f = 2.5f;</code></td></tr>
+                <tr><td><code>double</code></td><td>64 bits</td><td>about 15 digits of precision. Default decimal number.</td><td><code>double hp = 87.5;</code></td></tr>
+                <tr><td><code>char</code></td><td>16 bits</td><td>one UTF-16 character, single quotes; stores a number 0 to 65,535</td><td><code>char grade = 'A';</code></td></tr>
+                <tr><td><code>boolean</code></td><td>not specified</td><td><code>true</code> or <code>false</code> only</td><td><code>boolean alive = true;</code></td></tr>
+              </tbody>
+            </table>
+            <p class="tip"><code>String</code> is not a primitive; it is a class (capital S, double quotes).</p>
+          </article>
+      
+          <article class="card">
+            <h3>Variables &amp; constants</h3>
+            <pre><code class="java">int level = 1;            // declare + initialize
+      double speed;             // declare now
+      speed = 2.5;              // assign later
+      var name = "Ada";         // var (Java 10+): type inferred (String)
+      final int MAX_LIVES = 3;  // constant: cannot change
+      // MAX_LIVES = 4;         // compile error</code></pre>
+            <p class="tip"><code>var</code> works only for local variables with an initializer. Constants are <code>UPPER_CASE</code>.</p>
+          </article>
+      
+          <article class="card wide">
+            <h3>Operators</h3>
+            <table>
+              <thead><tr><th>Kind</th><th>Operators</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Arithmetic</td><td><code>+ - * / %</code></td><td><code>7 / 2</code> is <code>3</code> (int division drops the fraction); <code>7 % 2</code> is <code>1</code> (remainder); <code>7 / 2.0</code> is <code>3.5</code></td></tr>
+                <tr><td>Relational</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td>give a <code>boolean</code>. Use <code>.equals</code> for Strings, not <code>==</code></td></tr>
+                <tr><td>Logical</td><td><code>&amp;&amp; || !</code></td><td>short-circuit: in <code>a &amp;&amp; b</code>, <code>b</code> is skipped if <code>a</code> is false; in <code>a || b</code>, skipped if <code>a</code> is true</td></tr>
+                <tr><td>Assignment</td><td><code>= += -= *= /= %=</code></td><td><code>x += 5</code> means <code>x = x + 5</code></td></tr>
+                <tr><td>Increment</td><td><code>++ --</code></td><td><code>x++</code> adds 1 (as a statement, same as <code>++x</code>)</td></tr>
+                <tr><td>Ternary</td><td><code>cond ? a : b</code></td><td>one-line if/else that produces a value</td></tr>
+              </tbody>
+            </table>
+            <pre><code class="java">int hp = 10;
+      hp += 5;                               // 15
+      hp++;                                  // 16
+      String rank = (hp &gt; 15) ? "Pro" : "Noob";  // "Pro"
+      int[] items = {};
+      if (items.length &gt; 0 &amp;&amp; items[0] == 7) { }  // safe: right side skipped when empty</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Casting &amp; conversion</h3>
+            <p>Widening (small to big) is automatic. Narrowing needs a cast and may lose data.</p>
+            <pre><code class="java">double d = 3;                    // widening: 3.0
+      int n = (int) 3.99;              // narrowing truncates: 3
+      int r = (int) Math.round(3.99);  // rounds: 4 (round returns long)
+      int max = Integer.MAX_VALUE;     // 2147483647
+      System.out.println(max + 1);     // -2147483648 (overflow wraps)</code></pre>
+            <p class="tip">Overflow gives no error. Use <code>long</code> when values can get large.</p>
+          </article>
+      
+          <article class="card">
+            <h3>String + gotcha</h3>
+            <p><code>+</code> works left to right. Once a String is involved, the rest is joined as text.</p>
+            <pre><code class="java">System.out.println("Score: " + 1 + 2);   // Score: 12
+      System.out.println("Score: " + (1 + 2)); // Score: 3
+      System.out.println(1 + 2 + " pts");      // 3 pts</code></pre>
+            <p class="tip">Add parentheses around math you want done first.</p>
+          </article>
+        </div>
+      </section>
+      <section id="control" class="sheet" data-keywords="if else switch case break default yield loop for while do while foreach continue array 2d matrix Arrays sort fill copyOf deepToString index out of bounds">
+        <h2><span class="num">2</span> Control Flow &amp; Arrays</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>if / else if / else</h3>
+            <pre><code class="java">int hp = 40;
+      if (hp &gt; 75) {
+          System.out.println("Healthy");
+      } else if (hp &gt; 25) {
+          System.out.println("Hurt");      // this one runs
+      } else {
+          System.out.println("Critical");
+      }</code></pre>
+            <p class="tip">Always use braces, even for one line. Conditions must be <code>boolean</code>.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Comparing Strings</h3>
+            <pre><code class="java">String cmd = "attack";
+      if (cmd.equals("attack")) {      // correct
+          System.out.println("Hit!");
+      }
+      // cmd == "attack" compares references, not text: avoid</code></pre>
+            <p class="tip">See the Strings section for <code>equalsIgnoreCase</code>, <code>compareTo</code> and more.</p>
+          </article>
+      
+          <article class="card">
+            <h3>switch (classic)</h3>
+            <pre><code class="java">int level = 2;
+      switch (level) {
+          case 1:
+              System.out.println("Easy");
+              break;
+          case 2:
+              System.out.println("Medium");
+              break;
+          default:
+              System.out.println("Unknown");
+      }</code></pre>
+            <p class="tip">Forget <code>break</code> and execution falls through into the next case.</p>
+          </article>
+      
+          <article class="card">
+            <h3>switch expression (Java 14+)</h3>
+            <p>Arrows mean no fall-through and no <code>break</code>. It produces a value.</p>
+            <pre><code class="java">String action = "jump";
+      int cost = switch (action) {
+          case "jump" -&gt; 5;
+          case "run", "walk" -&gt; 2;
+          default -&gt; 0;
+      };                       // cost is 5
+      
+      String msg = switch (cost) {
+          case 5 -&gt; {
+              String s = "Costly";
+              yield s + "!";   // yield returns from a block
+          }
+          default -&gt; "Cheap";
+      };</code></pre>
+          </article>
+      
+          <article class="card wide">
+            <h3>Loops</h3>
+            <table>
+              <thead><tr><th>Loop</th><th>Syntax</th><th>Use when</th></tr></thead>
+              <tbody>
+                <tr><td><code>for</code></td><td><code>for (int i = 0; i &lt; 5; i++) { }</code></td><td>you know how many times, or need the index</td></tr>
+                <tr><td>enhanced <code>for</code></td><td><code>for (int x : arr) { }</code></td><td>visit every element, no index needed</td></tr>
+                <tr><td><code>while</code></td><td><code>while (alive) { }</code></td><td>repeat until a condition changes; may run 0 times</td></tr>
+                <tr><td><code>do-while</code></td><td><code>do { } while (again);</code></td><td>body must run at least once (menus, retry prompts)</td></tr>
+              </tbody>
+            </table>
+            <pre><code class="java">for (int i = 1; i &lt;= 3; i++) {
+          System.out.println("Round " + i);   // Round 1, Round 2, Round 3
+      }
+      int lives = 3;
+      while (lives &gt; 0) { lives--; }
+      int tries = 0;
+      do { tries++; } while (tries &lt; 3);</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>break &amp; continue</h3>
+            <pre><code class="java">for (int i = 1; i &lt;= 10; i++) {
+          if (i == 3) continue;  // skip rest of this pass
+          if (i == 6) break;     // leave the loop entirely
+          System.out.print(i + " ");
+      }
+      // prints: 1 2 4 5</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Arrays: the basics</h3>
+            <pre><code class="java">int[] scores = new int[5];        // {0, 0, 0, 0, 0}
+      String[] names = new String[3];   // {null, null, null}
+      boolean[] seen = new boolean[2];  // {false, false}
+      int[] hp = {100, 80, 60};         // initializer list
+      System.out.println(hp.length);    // 3 (field, no parentheses)
+      hp[0] = 95;                       // index starts at 0
+      // hp[3] = 1;  ArrayIndexOutOfBoundsException</code></pre>
+            <p class="tip">Valid indexes are <code>0</code> to <code>length - 1</code>. Size is fixed once created.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Looping over arrays</h3>
+            <pre><code class="java">int[] hp = {100, 80, 60};
+      for (int i = 0; i &lt; hp.length; i++) {   // index loop
+          System.out.println(i + ": " + hp[i]);
+      }
+      for (int h : hp) {                      // for-each
+          System.out.println(h);
+      }</code></pre>
+            <p class="tip">Use the index loop to change elements or when you need <code>i</code>. For-each cannot assign into the array.</p>
+          </article>
+      
+          <article class="card wide">
+            <h3>Common array algorithms</h3>
+            <pre><code class="java">int[] scores = {70, 95, 82, 60};
+      
+      int sum = 0;
+      for (int s : scores) sum += s;
+      double avg = (double) sum / scores.length;   // 76.75
+      
+      int max = scores[0];
+      for (int i = 1; i &lt; scores.length; i++) {
+          if (scores[i] &gt; max) max = scores[i];     // max is 95
+      }
+      
+      int target = 82, found = -1;                 // linear search
+      for (int i = 0; i &lt; scores.length; i++) {
+          if (scores[i] == target) { found = i; break; }
+      }                                            // found is 2 (-1 if missing)</code></pre>
+            <p class="tip">Cast before dividing: <code>sum / scores.length</code> alone is integer division.</p>
+          </article>
+      
+          <article class="card wide">
+            <h3>java.util.Arrays helpers</h3>
+            <p>Needs <code>import java.util.Arrays;</code></p>
+            <pre><code class="java">int[] a = {5, 2, 9, 1};
+      System.out.println(Arrays.toString(a));    // [5, 2, 9, 1]
+      Arrays.sort(a);                            // sorts in place
+      System.out.println(Arrays.toString(a));    // [1, 2, 5, 9]
+      int[] b = Arrays.copyOf(a, 6);             // copy, padded with 0
+      System.out.println(Arrays.toString(b));    // [1, 2, 5, 9, 0, 0]
+      int[] c = new int[3];
+      Arrays.fill(c, 7);
+      System.out.println(Arrays.toString(c));    // [7, 7, 7]
+      System.out.println(Arrays.equals(a, new int[]{1, 2, 5, 9})); // true
+      System.out.println(a == b);                // false (== compares references)</code></pre>
+            <p class="tip">Printing an array directly shows something like <code>[I@1b6d3586</code>. Use <code>Arrays.toString</code>.</p>
+          </article>
+      
+          <article class="card wide">
+            <h3>2D arrays</h3>
+            <pre><code class="java">int[][] grid = new int[3][4];            // 3 rows, 4 columns, all 0
+      int[][] map = { {1, 2, 3}, {4, 5, 6} };  // initializer list
+      int rows = map.length;                   // 2
+      int cols = map[0].length;                // 3
+      map[1][2] = 9;                           // row 1, column 2
+      
+      for (int r = 0; r &lt; map.length; r++) {
+          for (int c = 0; c &lt; map[r].length; c++) {
+              System.out.print(map[r][c] + " ");
+          }
+          System.out.println();
+      }
+      System.out.println(Arrays.deepToString(map));  // [[1, 2, 3], [4, 5, 9]]</code></pre>
+            <p class="tip">A 2D array is an array of row arrays: <code>grid[row][col]</code>. Use <code>deepToString</code>, not <code>toString</code>.</p>
+          </article>
+        </div>
+      </section>
+      <section id="methods" class="sheet" data-keywords="function method return void parameter argument overload recursion scope string substring equals compareTo StringBuilder char split trim charAt indexOf">
+        <h2><span class="num">3</span> Methods &amp; Strings</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Method anatomy</h3>
+            <pre><code class="java">public static int addBonus(int score, int bonus) {
+          return score + bonus;
+      }</code></pre>
+            <table>
+              <thead><tr><th>Part</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>public</code></td><td>who can call it (access modifier)</td></tr>
+                <tr><td><code>static</code></td><td>belongs to the class, no object needed</td></tr>
+                <tr><td><code>int</code></td><td>return type (type of the value handed back)</td></tr>
+                <tr><td><code>addBonus</code></td><td>name (camelCase, a verb)</td></tr>
+                <tr><td><code>(int score, int bonus)</code></td><td>parameters: type + name, comma separated</td></tr>
+                <tr><td><code>return ...;</code></td><td>sends the value back and ends the method</td></tr>
+              </tbody>
+            </table>
+          </article>
+      
+          <article class="card">
+            <h3>void vs returning a value</h3>
+            <pre><code class="java">static void greet(String name) {      // void: does something, returns nothing
+          System.out.println("Hi " + name);
+      }
+      static boolean isAlive(int hp) {      // must return a boolean on every path
+          return hp &gt; 0;
+      }</code></pre>
+            <p class="tip">A non-void method must <code>return</code> a value on every path; a <code>void</code> method can use a bare <code>return;</code> to exit early.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Calling methods</h3>
+            <pre><code class="java">static int addBonus(int score, int bonus) { return score + bonus; }
+      static void greet(String name) { System.out.println("Hi " + name); }
+      
+      int total = addBonus(50, 25);             // 75 (save the result)
+      greet("Mario");                           // prints Hi Mario
+      System.out.println(addBonus(total, 5));   // 80 (a call can be an argument)
+      double root = Math.sqrt(16);              // other class: ClassName.method()</code></pre>
+            <p class="tip">Arguments must match the parameters in number, order and type.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Parameters are copies (pass-by-value)</h3>
+            <pre><code class="java">static void bump(int x) { x = x + 10; }        // changes only its own copy
+      static void healAll(int[] hp) { hp[0] = 100; } // copy of the reference, same array
+      
+      int score = 5;
+      bump(score);
+      System.out.println(score);   // 5 (unchanged)
+      int[] hp = {10, 20};
+      healAll(hp);
+      System.out.println(hp[0]);   // 100 (array contents changed)</code></pre>
+            <p class="tip">A method can never change a caller's primitive or reassign the caller's variable, but it can modify the contents of an array or object it receives.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Overloading</h3>
+            <p>Same name, different parameter lists.</p>
+            <pre><code class="java">static int area(int side) { return side * side; }
+      static int area(int w, int h) { return w * h; }
+      static double area(double radius) { return Math.PI * radius * radius; }
+      
+      int a = area(4);       // 16
+      int b = area(3, 5);    // 15
+      double c = area(2.0);  // 12.566...</code></pre>
+            <p class="tip">The return type alone cannot tell overloads apart.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Scope (local variables)</h3>
+            <pre><code class="java">static void play() {
+          int lives = 3;                  // lives: only inside play()
+          for (int i = 0; i &lt; 3; i++) {   // i: only inside the loop
+              int bonus = i * 10;         // bonus: only inside this block
+          }
+          // System.out.println(i);       // ERROR: i is out of scope
+      }</code></pre>
+            <p class="tip">A variable lives from its declaration to the closing <code>}</code> of its block. Pass values in with parameters, out with <code>return</code>.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Recursion</h3>
+            <p>A method that calls itself: a <strong>base case</strong> stops it, a <strong>recursive case</strong> works on a smaller problem.</p>
+            <pre><code class="java">static int factorial(int n) {
+          if (n &lt;= 1) return 1;          // base case
+          return n * factorial(n - 1);   // recursive case
+      }
+      static void countdown(int n) {
+          if (n == 0) { System.out.println("Liftoff!"); return; }
+          System.out.println(n);
+          countdown(n - 1);
+      }
+      static int forever(int n) { return forever(n + 1); }  // no base case!
+      
+      System.out.println(factorial(5));   // 120</code></pre>
+            <p class="tip">No base case (or never reaching it) ends in <code>StackOverflowError</code>.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Strings are immutable</h3>
+            <pre><code class="java">String s = "level";
+      s.toUpperCase();              // result thrown away! s is still "level"
+      s = s.toUpperCase();          // save it: s is now "LEVEL"
+      String t = "Score: " + 10;    // + joins (concatenation): "Score: 10"</code></pre>
+            <p class="tip">String methods return a <em>new</em> String; they never change the original.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Comparing strings</h3>
+            <pre><code class="java">String a = "yes";
+      String b = new String("yes");
+      System.out.println(a == b);                  // false (different objects)
+      System.out.println(a.equals(b));             // true  (same characters)
+      System.out.println("YES".equalsIgnoreCase(a)); // true
+      System.out.println("apple".compareTo("banana")); // negative: apple comes first
+      System.out.println("b".compareTo("b"));      // 0 (equal)</code></pre>
+            <p class="tip">Never use <code>==</code> on Strings: it checks if they are the same object, not the same text. <code>compareTo</code> gives &lt;0, 0 or &gt;0 for alphabetical order.</p>
+          </article>
+      
+          <article class="card wide">
+            <h3>Common String methods</h3>
+            <p>Assume <code>String s = "Game Over";</code> unless shown.</p>
+            <table>
+              <thead><tr><th>Method</th><th>Example</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td><code>length()</code></td><td><code>s.length()</code></td><td><code>9</code></td></tr>
+                <tr><td><code>charAt(i)</code></td><td><code>s.charAt(0)</code></td><td><code>'G'</code> (index starts at 0)</td></tr>
+                <tr><td><code>substring(begin)</code></td><td><code>s.substring(5)</code></td><td><code>"Over"</code></td></tr>
+                <tr><td><code>substring(begin, end)</code></td><td><code>s.substring(0, 4)</code></td><td><code>"Game"</code> (end is exclusive)</td></tr>
+                <tr><td><code>indexOf(x)</code></td><td><code>s.indexOf("Over")</code></td><td><code>5</code> (<code>-1</code> if not found)</td></tr>
+                <tr><td><code>contains(x)</code></td><td><code>s.contains("Game")</code></td><td><code>true</code></td></tr>
+                <tr><td><code>startsWith / endsWith</code></td><td><code>s.startsWith("Ga")</code></td><td><code>true</code></td></tr>
+                <tr><td><code>toUpperCase / toLowerCase</code></td><td><code>s.toUpperCase()</code></td><td><code>"GAME OVER"</code></td></tr>
+                <tr><td><code>trim() / strip()</code></td><td><code>"  hi  ".trim()</code></td><td><code>"hi"</code></td></tr>
+                <tr><td><code>isEmpty()</code></td><td><code>"".isEmpty()</code></td><td><code>true</code></td></tr>
+                <tr><td><code>isBlank()</code> (Java 11+)</td><td><code>"   ".isBlank()</code></td><td><code>true</code> (empty or only spaces)</td></tr>
+                <tr><td><code>replace(old, new)</code></td><td><code>s.replace("Over", "On")</code></td><td><code>"Game On"</code></td></tr>
+                <tr><td><code>split(regex)</code></td><td><code>"a,b,c".split(",")</code></td><td><code>{"a", "b", "c"}</code> (String[])</td></tr>
+                <tr><td><code>String.join(sep, ...)</code></td><td><code>String.join("-", "a", "b")</code></td><td><code>"a-b"</code></td></tr>
+                <tr><td><code>String.valueOf(x)</code></td><td><code>String.valueOf(42)</code></td><td><code>"42"</code></td></tr>
+                <tr><td><code>repeat(n)</code> (Java 11+)</td><td><code>"ab".repeat(3)</code></td><td><code>"ababab"</code></td></tr>
+              </tbody>
+            </table>
+          </article>
+      
+          <article class="card">
+            <h3>StringBuilder (build strings in loops)</h3>
+            <pre><code class="java">StringBuilder sb = new StringBuilder();
+      for (int i = 1; i &lt;= 5; i++) {
+          sb.append(i).append(' ');    // changes sb in place
+      }
+      sb.append("GO");
+      String result = sb.toString();   // "1 2 3 4 5 GO"
+      sb.reverse();                    // "OG 5 4 3 2 1"
+      System.out.println(sb.length()); // 12</code></pre>
+            <p class="tip">Repeated <code>s = s + x</code> in a loop makes a new String every time; use StringBuilder instead.</p>
+          </article>
+      
+          <article class="card">
+            <h3>char helpers &amp; char arithmetic</h3>
+            <pre><code class="java">Character.isDigit('7');       // true
+      Character.isLetter('x');      // true
+      Character.toUpperCase('a');   // 'A'
+      char next = (char) ('A' + 1); // 'B' (cast back to char)
+      int code = 'A';               // 65
+      int digit = '7' - '0';        // 7
+      System.out.println('A' + 1);  // 66 (an int!)</code></pre>
+            <p class="tip">Chars use single quotes <code>'A'</code>; Strings use double quotes <code>"A"</code>.</p>
+          </article>
+        </div>
+      </section>
+      <section id="input" class="sheet" data-keywords="scanner input keyboard nextInt nextLine parseInt wrapper Integer autoboxing null NullPointerException import validation NumberFormatException MAX_VALUE requireNonNull">
+        <h2><span class="num">4</span> Input, Wrappers &amp; Null</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Scanner basics</h3>
+            <pre><code class="java">import java.util.Scanner;
+      
+      Scanner in = new Scanner(System.in);
+      System.out.print("Name: ");
+      String name = in.nextLine();   // whole line
+      int level = in.nextInt();      // next whole number
+      double hp = in.nextDouble();   // next decimal number
+      String word = in.next();       // next word (stops at space)
+      in.close();</code></pre>
+            <table>
+              <thead><tr><th>Method</th><th>Reads</th></tr></thead>
+              <tbody>
+                <tr><td><code>nextInt()</code></td><td>an <code>int</code></td></tr>
+                <tr><td><code>nextDouble()</code></td><td>a <code>double</code></td></tr>
+                <tr><td><code>next()</code></td><td>one word (token)</td></tr>
+                <tr><td><code>nextLine()</code></td><td>the rest of the line, spaces included</td></tr>
+              </tbody>
+            </table>
+          </article>
+      
+          <article class="card">
+            <h3>The nextInt / nextLine gotcha</h3>
+            <p><code>nextInt()</code> leaves the Enter (newline) behind, so the next <code>nextLine()</code> returns an empty String.</p>
+            <pre><code class="java">Scanner in = new Scanner(System.in);
+      System.out.print("Age: ");
+      int age = in.nextInt();
+      in.nextLine();                 // FIX: swallow the leftover newline
+      System.out.print("Name: ");
+      String name = in.nextLine();   // now waits for real input</code></pre>
+            <p class="tip">Same issue after <code>nextDouble()</code> and <code>next()</code>. Or read everything with <code>nextLine()</code> and parse it.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Parsing text into numbers</h3>
+            <pre><code class="java">int n = Integer.parseInt("42");            // 42
+      double d = Double.parseDouble("3.5");      // 3.5
+      boolean b = Boolean.parseBoolean("true");  // true
+      int bad = Integer.parseInt("abc");         // throws NumberFormatException
+      String s = Integer.toString(42);           // "42"</code></pre>
+            <p class="tip">Whitespace counts: <code>parseInt(" 5")</code> fails, so use <code>.trim()</code> first.</p>
+          </article>
+      
+          <article class="card wide">
+            <h3>Input validation patterns</h3>
+            <pre><code class="java">Scanner in = new Scanner(System.in);
+      
+      // 1) hasNextInt loop: skip bad tokens until a number appears
+      System.out.print("Enter level: ");
+      while (!in.hasNextInt()) {
+          System.out.print("Whole number please: ");
+          in.next();                       // discard the bad token
+      }
+      int level = in.nextInt();
+      in.nextLine();
+      
+      // 2) try/catch around parseInt
+      int lives = 0;
+      boolean ok = false;
+      while (!ok) {
+          System.out.print("Lives: ");
+          try {
+              lives = Integer.parseInt(in.nextLine().trim());
+              ok = true;
+          } catch (NumberFormatException e) {
+              System.out.println("Not a number.");
+          }
+      }
+      
+      // 3) range check loop
+      int choice;
+      do {
+          System.out.print("Pick 1-3: ");
+          choice = in.nextInt();
+      } while (choice &lt; 1 || choice &gt; 3);</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Wrapper classes</h3>
+            <table>
+              <thead><tr><th>Primitive</th><th>Wrapper</th></tr></thead>
+              <tbody>
+                <tr><td><code>byte</code></td><td><code>Byte</code></td></tr>
+                <tr><td><code>short</code></td><td><code>Short</code></td></tr>
+                <tr><td><code>int</code></td><td><code>Integer</code></td></tr>
+                <tr><td><code>long</code></td><td><code>Long</code></td></tr>
+                <tr><td><code>float</code></td><td><code>Float</code></td></tr>
+                <tr><td><code>double</code></td><td><code>Double</code></td></tr>
+                <tr><td><code>char</code></td><td><code>Character</code></td></tr>
+                <tr><td><code>boolean</code></td><td><code>Boolean</code></td></tr>
+              </tbody>
+            </table>
+            <p class="tip">Collections like <code>ArrayList</code> hold wrappers, not primitives: <code>ArrayList&lt;Integer&gt;</code>.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Autoboxing &amp; unboxing</h3>
+            <pre><code class="java">import java.util.ArrayList;
+      
+      Integer boxed = 5;        // autoboxing: int -&gt; Integer
+      int prim = boxed;         // unboxing: Integer -&gt; int
+      ArrayList&lt;Integer&gt; scores = new ArrayList&lt;&gt;();
+      scores.add(10);           // boxed automatically
+      int first = scores.get(0);// unboxed automatically
+      
+      Integer a = 1000, b = 1000;
+      System.out.println(a.equals(b));  // true (use equals, not ==)</code></pre>
+            <p class="tip">Unboxing a <code>null</code> wrapper throws <code>NullPointerException</code>.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Integer limits</h3>
+            <pre><code class="java">int max = Integer.MAX_VALUE;   // 2147483647
+      int min = Integer.MIN_VALUE;   // -2147483648
+      int wrap = max + 1;            // -2147483648 (overflow wraps around)
+      long big = Long.MAX_VALUE;     // 9223372036854775807
+      double huge = Double.MAX_VALUE;</code></pre>
+            <p class="tip">Handy as a starting value when searching for a min/max in a loop.</p>
+          </article>
+      
+          <article class="card">
+            <h3>null</h3>
+            <p><code>null</code> means "no object". Only reference types (String, arrays, objects, wrappers) can be null; primitives cannot.</p>
+            <pre><code class="java">String name = null;
+      // name.length();   // NullPointerException!
+      // int x = null;    // compile error: primitives can't be null
+      
+      if (name != null &amp;&amp; !name.isBlank()) {   // null check FIRST
+          System.out.println(name.trim());
+      }
+      System.out.println(name == null);   // true (== is correct for null)</code></pre>
+            <p class="tip">&amp;&amp; short-circuits: if <code>name != null</code> is false, <code>name.isBlank()</code> never runs. An empty String <code>""</code> is not null.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Objects.requireNonNull (optional)</h3>
+            <pre><code class="java">import java.util.Objects;
+      
+      static void setPlayer(String name) {
+          Objects.requireNonNull(name, "name must not be null");
+          System.out.println("Player: " + name);
+      }</code></pre>
+            <p class="tip">Fails fast with a clear message instead of a confusing crash later.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Imports</h3>
+            <table>
+              <thead><tr><th>Package</th><th>Examples</th></tr></thead>
+              <tbody>
+                <tr><td><code>java.lang</code> (automatic)</td><td><code>String</code>, <code>Math</code>, <code>Integer</code>, <code>System</code>, <code>StringBuilder</code></td></tr>
+                <tr><td><code>java.util</code></td><td><code>Scanner</code>, <code>ArrayList</code>, <code>List</code>, <code>Map</code>, <code>Random</code>, <code>Arrays</code>, <code>Collections</code>, <code>Objects</code></td></tr>
+              </tbody>
+            </table>
+            <pre><code class="java">import java.util.Scanner;   // one class
+      import java.util.*;         // everything in java.util</code></pre>
+            <p class="tip">Imports go at the very top of the file, above the class.</p>
+          </article>
+        </div>
+      </section>
+      <section id="collections" class="sheet" data-keywords="list arraylist linkedlist set hashset treeset map hashmap treemap queue deque stack priorityqueue generics iterator comparator sort collections">
+        <h2><span class="num">5</span> Collections</h2>
+        <div class="grid">
+          <article class="card wide">
+            <h3>Choosing a collection</h3>
+            <table>
+              <thead><tr><th>Type</th><th>Order</th><th>Duplicates</th><th>Typical use</th></tr></thead>
+              <tbody>
+                <tr><td><code>ArrayList</code> (a <code>List</code>)</td><td>insertion order, indexed</td><td>yes</td><td>default choice: inventory, high-score list</td></tr>
+                <tr><td><code>LinkedList</code> (a <code>List</code>)</td><td>insertion order</td><td>yes</td><td>rarely better; fast add/remove at the ends only</td></tr>
+                <tr><td><code>HashSet</code> (a <code>Set</code>)</td><td>not guaranteed</td><td>no</td><td>fast "have I seen this?" checks</td></tr>
+                <tr><td><code>LinkedHashSet</code></td><td>insertion order</td><td>no</td><td>unique items, keep the order added</td></tr>
+                <tr><td><code>TreeSet</code></td><td>sorted</td><td>no</td><td>unique items, always sorted</td></tr>
+                <tr><td><code>HashMap</code> (a <code>Map</code>)</td><td>not guaranteed</td><td>unique keys</td><td>lookup by key: player name to score</td></tr>
+                <tr><td><code>LinkedHashMap</code></td><td>insertion order</td><td>unique keys</td><td>a map you print in the order added</td></tr>
+                <tr><td><code>TreeMap</code></td><td>sorted by key</td><td>unique keys</td><td>a map you want sorted by key</td></tr>
+                <tr><td><code>ArrayDeque</code> (a <code>Deque</code>)</td><td>both ends</td><td>yes</td><td>stack (undo) or queue (turn order)</td></tr>
+                <tr><td><code>PriorityQueue</code></td><td>smallest comes out first</td><td>yes</td><td>"next lowest" processing, event schedulers</td></tr>
+              </tbody>
+            </table>
+            <p class="tip">Iteration order of <code>HashSet</code> and <code>HashMap</code> is not guaranteed. Never depend on it.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Generics: the type in angle brackets</h3>
+            <p>The <code>&lt;Type&gt;</code> tells the compiler what the collection holds. Only objects are allowed, so use wrapper classes: <code>Integer</code>, <code>Double</code>, <code>Boolean</code>, <code>Character</code>.</p>
+      <pre><code class="java">List&lt;Integer&gt; scores = new ArrayList&lt;&gt;();   // OK
+      // List&lt;int&gt; bad = new ArrayList&lt;&gt;();       // error: primitives not allowed
+      scores.add(250);                              // int auto-boxed to Integer
+      int first = scores.get(0);                    // auto-unboxed back to int
+      Map&lt;String, Integer&gt; hp = new HashMap&lt;&gt;();</code></pre>
+            <p class="tip">Declare with the interface (<code>List</code>, <code>Map</code>) and construct with the class (<code>ArrayList</code>, <code>HashMap</code>). <code>&lt;&gt;</code> lets Java infer the type.</p>
+          </article>
+      
+          <article class="card">
+            <h3>ArrayList operations</h3>
+      <pre><code class="java">ArrayList&lt;String&gt; party = new ArrayList&lt;&gt;();
+      party.add("Mario");           // [Mario]
+      party.add("Luigi");           // [Mario, Luigi]
+      party.add(1, "Peach");        // [Mario, Peach, Luigi]
+      party.get(0);                 // "Mario"
+      party.set(2, "Toad");         // replaces Luigi: [Mario, Peach, Toad]
+      party.size();                 // 3
+      party.contains("Peach");      // true
+      party.indexOf("Toad");        // 2  (-1 if not found)
+      party.remove(0);              // by index: [Peach, Toad]
+      party.remove("Toad");         // by value: [Peach]
+      party.isEmpty();              // false
+      party.clear();                // []</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Gotcha: remove(int) vs remove(Object)</h3>
+      <pre><code class="java">List&lt;Integer&gt; nums = new ArrayList&lt;&gt;(List.of(10, 20, 30, 1));
+      nums.remove(1);                    // removes INDEX 1 -> [10, 30, 1]
+      nums.remove(Integer.valueOf(1));   // removes VALUE 1 -> [10, 30]</code></pre>
+            <p class="tip">With an <code>int</code> argument Java picks "remove at index". Wrap in <code>Integer.valueOf(...)</code> to remove a value.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Iterating</h3>
+      <pre><code class="java">List&lt;String&gt; items = new ArrayList&lt;&gt;(List.of("sword", "shield", "potion"));
+      
+      for (String it : items) {                 // for-each
+          System.out.println(it);
+      }
+      for (int i = 0; i &lt; items.size(); i++) {   // index loop (need i?)
+          System.out.println(i + ": " + items.get(i));
+      }
+      items.forEach(it -&gt; System.out.println(it.toUpperCase()));  // lambda</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Removing while looping</h3>
+            <p>Changing a list inside a for-each throws <code>ConcurrentModificationException</code>. Use <code>removeIf</code> or an <code>Iterator</code>.</p>
+      <pre><code class="java">List&lt;Integer&gt; hp = new ArrayList&lt;&gt;(List.of(5, 0, 8, 0));
+      
+      // for (Integer h : hp) { if (h == 0) hp.remove(h); }  // throws!
+      
+      hp.removeIf(h -&gt; h == 0);          // [5, 8]  (simplest)
+      
+      Iterator&lt;Integer&gt; iter = hp.iterator();
+      while (iter.hasNext()) {
+          if (iter.next() == 8) iter.remove();   // safe: [5]
+      }</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Immutable: List.of / Set.of / Map.of</h3>
+      <pre><code class="java">List&lt;String&gt; fixed = List.of("a", "b");
+      Set&lt;Integer&gt; ids = Set.of(1, 2, 3);
+      Map&lt;String, Integer&gt; stats = Map.of("hp", 100, "mp", 50);
+      
+      // fixed.add("c");   // throws UnsupportedOperationException
+      
+      List&lt;String&gt; editable = new ArrayList&lt;&gt;(fixed);  // copy to modify
+      editable.add("c");                                 // [a, b, c]</code></pre>
+            <p class="tip">They also reject <code>null</code>, and <code>Set.of</code>/<code>Map.of</code> throw on duplicate elements/keys.</p>
+          </article>
+      
+          <article class="card">
+            <h3>HashSet</h3>
+      <pre><code class="java">Set&lt;String&gt; tags = new HashSet&lt;&gt;();
+      tags.add("fire");    // true  (added)
+      tags.add("fire");    // false (duplicate, ignored)
+      tags.contains("fire");  // true
+      tags.remove("fire");    // true</code></pre>
+            <p>Set math (copy first, because these methods change the set they are called on):</p>
+      <pre><code class="java">Set&lt;Integer&gt; a = new TreeSet&lt;&gt;(List.of(1, 2, 3, 4));
+      Set&lt;Integer&gt; b = new TreeSet&lt;&gt;(List.of(3, 4, 5));
+      
+      Set&lt;Integer&gt; union = new TreeSet&lt;&gt;(a);  union.addAll(b);     // [1, 2, 3, 4, 5]
+      Set&lt;Integer&gt; both  = new TreeSet&lt;&gt;(a);  both.retainAll(b);   // [3, 4]
+      Set&lt;Integer&gt; diff  = new TreeSet&lt;&gt;(a);  diff.removeAll(b);   // [1, 2]</code></pre>
+          </article>
+      
+          <article class="card wide">
+            <h3>HashMap</h3>
+      <pre><code class="java">Map&lt;String, Integer&gt; stock = new HashMap&lt;&gt;();
+      stock.put("potion", 3);
+      stock.put("elixir", 1);
+      stock.put("potion", 5);                  // same key: replaces the value
+      stock.get("potion");                     // 5
+      stock.get("bomb");                       // null (missing key!)
+      stock.getOrDefault("bomb", 0);           // 0
+      stock.containsKey("elixir");             // true
+      stock.remove("elixir");                  // stock is now {potion=5}
+      
+      stock.keySet();                          // [potion]
+      stock.values();                          // [5]
+      for (Map.Entry&lt;String, Integer&gt; e : stock.entrySet()) {
+          System.out.println(e.getKey() + " -&gt; " + e.getValue());   // potion -&gt; 5
+      }
+      
+      // Counting words with merge
+      Map&lt;String, Integer&gt; counts = new HashMap&lt;&gt;();
+      for (String w : "go go stop go".split(" ")) {
+          counts.merge(w, 1, Integer::sum);    // absent: put 1, present: add 1
+      }
+      // counts is {stop=1, go=3}  (order of printing is not guaranteed)</code></pre>
+            <p class="tip">Use <code>TreeMap</code> for keys in sorted order, <code>LinkedHashMap</code> for insertion order.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Stack and Queue with ArrayDeque</h3>
+      <pre><code class="java">Deque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();   // LIFO
+      stack.push("a");
+      stack.push("b");
+      stack.peek();   // "b"  (look, don't remove)
+      stack.pop();    // "b"  (remove top)
+      // stack is now [a]
+      
+      Queue&lt;String&gt; line = new ArrayDeque&lt;&gt;();   // FIFO
+      line.offer("p1");
+      line.offer("p2");
+      line.peek();    // "p1"
+      line.poll();    // "p1"  (remove front)
+      line.poll();    // "p2"
+      line.poll();    // null  (empty; no exception)</code></pre>
+            <p class="tip"><code>pop()</code> on an empty stack throws <code>NoSuchElementException</code>; <code>poll()</code> returns <code>null</code>.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Collections utility methods</h3>
+      <pre><code class="java">List&lt;Integer&gt; sc = new ArrayList&lt;&gt;(List.of(40, 10, 30, 10));
+      Collections.sort(sc);              // [10, 10, 30, 40]
+      Collections.reverse(sc);           // [40, 30, 10, 10]
+      Collections.shuffle(sc);           // random order
+      Collections.max(sc);               // 40
+      Collections.min(sc);               // 10
+      Collections.frequency(sc, 10);     // 2</code></pre>
+          </article>
+      
+          <article class="card wide">
+            <h3>Sorting with a Comparator</h3>
+      <pre><code class="java">class Player {
+          private String name;
+          private int score;
+          Player(String name, int score) { this.name = name; this.score = score; }
+          String getName() { return name; }
+          int getScore() { return score; }
+          public String toString() { return name + ":" + score; }
+      }</code></pre>
+      <pre><code class="java">List&lt;Player&gt; ps = new ArrayList&lt;&gt;(List.of(
+          new Player("Ann", 50), new Player("Bo", 90), new Player("Cy", 70)));
+      
+      ps.sort(Comparator.comparing(Player::getScore).reversed());  // [Bo:90, Cy:70, Ann:50]
+      ps.sort(Comparator.comparing(Player::getName));              // [Ann:50, Bo:90, Cy:70]
+      ps.sort((p, q) -&gt; p.getScore() - q.getScore());              // [Ann:50, Cy:70, Bo:90]</code></pre>
+            <p class="tip">Your own class needs a <code>Comparator</code> (or must implement <code>Comparable</code>) before <code>Collections.sort</code> can order it.</p>
+          </article>
+        </div>
+      </section>
+      <section id="classes" class="sheet" data-keywords="class object constructor this getter setter static record enum equals hashcode access modifier private public protected overload">
+        <h2><span class="num">6</span> Classes &amp; Objects</h2>
+        <div class="grid">
+          <article class="card wide">
+            <h3>Anatomy of a class</h3>
+      <p>A class bundles data (fields) with behavior (methods). Keep fields <code>private</code> and expose them through methods.</p>
+      <pre><code class="java">public class Player {
+          private String name;                       // fields: private data
+          private int health;
+          private static final int MAX_HEALTH = 100;
+      
+          public Player(String name, int health) {   // constructor: no return type, same name as class
+              this.name = name;                      // this.field = parameter
+              setHealth(health);                     // reuse the validation below
+          }
+      
+          public String getName() { return name; }   // getter
+          public int getHealth() { return health; }
+      
+          public void setHealth(int health) {        // setter with validation
+              if (health &lt; 0 || health &gt; MAX_HEALTH) {
+                  throw new IllegalArgumentException("health must be 0-" + MAX_HEALTH);
+              }
+              this.health = health;
+          }
+      
+          public void takeDamage(int amount) {       // instance method
+              health = Math.max(0, health - amount);
+          }
+      
+          @Override
+          public String toString() {                 // called by println and string concatenation
+              return name + " (" + health + " HP)";
+          }
+      }</code></pre>
+      <p class="tip">A setter returns <code>void</code>; a getter returns the field's type. <code>this</code> is the current object.</p>
+          </article>
+          <article class="card">
+            <h3>Creating objects</h3>
+      <pre><code class="java">Player hero = new Player("Link", 100);   // new calls the constructor
+      hero.takeDamage(30);                     // call a method with the dot
+      System.out.println(hero.getHealth());    // prints 70
+      System.out.println(hero);                // prints Link (70 HP) - toString() is automatic
+      
+      Player alias = hero;                     // copies the reference, NOT the object
+      alias.takeDamage(10);
+      System.out.println(hero.getHealth());    // prints 60
+      
+      // hero.setHealth(150);                  // throws IllegalArgumentException
+      // Player none = null; none.getName();   // throws NullPointerException</code></pre>
+      <p class="tip">An object variable holds a reference. Two variables can point at the same object.</p>
+          </article>
+          <article class="card">
+            <h3>Constructor overloading &amp; chaining</h3>
+      <p>Several constructors with different parameters. <code>this(...)</code> calls another constructor and must be the first statement.</p>
+      <pre><code class="java">public class Enemy {
+          private String type;
+          private int hp;
+          private int speed;
+      
+          public Enemy(String type, int hp, int speed) {   // does the real work
+              this.type = type;
+              this.hp = hp;
+              this.speed = speed;
+          }
+          public Enemy(String type, int hp) { this(type, hp, 1); }
+          public Enemy(String type)         { this(type, 10); }
+          public Enemy()                    { this("Goomba"); }
+      
+          @Override
+          public String toString() { return type + " hp=" + hp + " speed=" + speed; }
+      }</code></pre>
+      <pre><code class="java">System.out.println(new Enemy());             // Goomba hp=10 speed=1
+      System.out.println(new Enemy("Koopa", 25));  // Koopa hp=25 speed=1
+      System.out.println(new Enemy("Bat", 5, 3));  // Bat hp=5 speed=3</code></pre>
+          </article>
+          <article class="card">
+            <h3>Access modifiers</h3>
+      <table><thead><tr><th>Modifier</th><th>Class</th><th>Package</th><th>Subclass</th><th>World</th></tr></thead><tbody><tr><td><code>public</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td><code>protected</code></td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>(none) package-private</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr><tr><td><code>private</code></td><td>✓</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>
+      <p class="tip">Subclass means a subclass in a different package. Default style: private fields, public methods.</p>
+          </article>
+          <article class="card">
+            <h3>static vs instance</h3>
+      <p><code>static</code> members belong to the class and are shared. Instance members belong to each object.</p>
+      <pre><code class="java">class Coin {
+          private static int totalCoins = 0;        // one copy shared by all Coins
+          private int value;                        // one copy per object
+      
+          public Coin(int value) {
+              this.value = value;
+              totalCoins++;
+          }
+          public int getValue() { return value; }
+          public static int getTotalCoins() {       // static: no 'this', no instance fields
+              return totalCoins;
+          }
+      }</code></pre>
+      <pre><code class="java">Coin a = new Coin(5);
+      Coin b = new Coin(10);
+      System.out.println(Coin.getTotalCoins());     // prints 2 (call via ClassName.method)
+      System.out.println(b.getValue());             // prints 10 (call via an object)</code></pre>
+      <p class="tip">A static method cannot use <code>this</code> or touch instance fields directly.</p>
+          </article>
+          <article class="card wide">
+            <h3>equals and hashCode</h3>
+      <p><code>==</code> compares references (same object?). Override <code>equals</code> to compare contents, and always override <code>hashCode</code> with it so <code>HashMap</code>/<code>HashSet</code> work.</p>
+      <pre><code class="java">class Point {
+          private final int x, y;
+          public Point(int x, int y) { this.x = x; this.y = y; }
+      
+          @Override
+          public boolean equals(Object o) {
+              if (this == o) return true;
+              if (!(o instanceof Point)) return false;
+              Point other = (Point) o;
+              return x == other.x &amp;&amp; y == other.y;
+          }
+      
+          @Override
+          public int hashCode() { return Objects.hash(x, y); }
+      }</code></pre>
+      <pre><code class="java">Point a = new Point(1, 2);
+      Point b = new Point(1, 2);
+      System.out.println(a == b);                  // false (two different objects)
+      System.out.println(a.equals(b));             // true  (same contents)
+      System.out.println(Objects.equals(a, null)); // false (null-safe)</code></pre>
+      <p class="tip">Needs <code>import java.util.Objects;</code>. Equal objects must have equal hash codes.</p>
+          </article>
+          <article class="card">
+            <h3>Records (Java 16+)</h3>
+      <p>A compact, immutable data class. The compiler writes the constructor, accessors, <code>equals</code>, <code>hashCode</code> and <code>toString</code>.</p>
+      <pre><code class="java">record Item(String name, int price) {
+          Item {                                   // compact constructor: validate here
+              if (price &lt; 0) throw new IllegalArgumentException("price &lt; 0");
+          }
+      }</code></pre>
+      <pre><code class="java">Item sword = new Item("Sword", 150);
+      System.out.println(sword.name());            // Sword (accessor is name(), not getName())
+      System.out.println(sword.price());           // 150
+      System.out.println(sword);                   // Item[name=Sword, price=150]
+      System.out.println(sword.equals(new Item("Sword", 150)));  // true
+      // sword.price = 5;                          // compile error: fields are final</code></pre>
+      <p class="tip">No setters: to "change" a record, make a new one.</p>
+          </article>
+          <article class="card">
+            <h3>Enums</h3>
+      <p>A fixed set of named constants. Enums can have fields, a constructor and methods.</p>
+      <pre><code class="java">enum Direction { UP, DOWN, LEFT, RIGHT }
+      
+      enum Difficulty {
+          EASY(1), NORMAL(2), HARD(3);             // each constant calls the constructor
+          private final int multiplier;
+          Difficulty(int multiplier) { this.multiplier = multiplier; }
+          public int getMultiplier() { return multiplier; }
+      }</code></pre>
+      <pre><code class="java">Direction d = Direction.LEFT;
+      switch (d) {                                 // arrow-style switch: Java 14+
+          case UP -&gt; System.out.println("north");
+          case LEFT -&gt; System.out.println("west");
+          default -&gt; System.out.println("other");  // prints west for LEFT
+      }
+      for (Difficulty lvl : Difficulty.values()) { // values() returns all constants
+          System.out.println(lvl + " x" + lvl.getMultiplier());
+      }                                            // EASY x1, NORMAL x2, HARD x3
+      System.out.println(Difficulty.valueOf("HARD").ordinal());  // 2</code></pre>
+          </article>
+        </div>
+      </section>
+      <section id="inheritance" class="sheet" data-keywords="extends super override polymorphism abstract interface implements instanceof cast final object default method">
+        <h2><span class="num">7</span> Inheritance &amp; Interfaces</h2>
+        <div class="grid">
+          <article class="card wide">
+            <h3>extends and super</h3>
+      <p>A subclass inherits the parent's non-private members. <code>super(...)</code> must be the first statement of a constructor; <code>super.method()</code> runs the parent's version.</p>
+      <pre><code class="java">class Entity {
+          protected String name;
+          protected int hp;
+          public Entity(String name, int hp) { this.name = name; this.hp = hp; }
+          public void attack() { System.out.println(name + " attacks!"); }
+      }
+      
+      class Wizard extends Entity {
+          private int mana;
+          public Wizard(String name, int hp, int mana) {
+              super(name, hp);                 // FIRST statement: build the Entity part
+              this.mana = mana;
+          }
+          public int getMana() { return mana; }
+          @Override
+          public void attack() {
+              super.attack();                  // run the parent version first
+              System.out.println(name + " casts a fireball (" + mana + " mana left)");
+          }
+      }</code></pre>
+      <p class="tip">Java classes have exactly one parent (<code>extends</code> one class). Everything extends <code>Object</code>.</p>
+          </article>
+          <article class="card">
+            <h3>@Override rules</h3>
+      <ul><li>Same name and same parameter types as the parent method.</li><li>Same return type (or a subtype).</li><li>Access can stay the same or get wider, never narrower.</li><li><code>static</code>, <code>private</code> and <code>final</code> methods cannot be overridden.</li></ul>
+      <pre><code class="java">class Boss extends Entity {
+          public Boss(String name, int hp) { super(name, hp); }
+      
+          @Override
+          public void attack() {                  // OK: matches parent, still public
+              System.out.println(name + " roars!");
+          }
+          // @Override void attack() { }          // ERROR: weaker access (package-private &lt; public)
+          // @Override public void attak() { }    // ERROR: @Override catches the typo
+          // @Override public int attack() { }    // ERROR: return type must match
+      }</code></pre>
+      <p class="tip">Always write <code>@Override</code>: the compiler then checks your signature.</p>
+          </article>
+          <article class="card wide">
+            <h3>Polymorphism &amp; dynamic dispatch</h3>
+      <p>A parent-type reference can hold any child object. At runtime Java runs the method of the <em>actual</em> object.</p>
+      <pre><code class="java">class Warrior extends Entity {
+          public Warrior(String name, int hp) { super(name, hp); }
+          @Override
+          public void attack() { System.out.println(name + " swings a sword"); }
+      }</code></pre>
+      <pre><code class="java">Entity[] party = {
+          new Warrior("Conan", 120),
+          new Wizard("Merlin", 80, 50),
+          new Entity("Slime", 10)
+      };
+      for (Entity e : party) {
+          e.attack();      // version chosen by the object's real class
+      }
+      // Output:
+      // Conan swings a sword
+      // Merlin attacks!
+      // Merlin casts a fireball (50 mana left)
+      // Slime attacks!</code></pre>
+      <p class="tip">The reference type decides what you may call; the object type decides which version runs. <code>e.getMana()</code> would not compile on an <code>Entity</code> reference.</p>
+          </article>
+          <article class="card">
+            <h3>Abstract classes</h3>
+      <p>An <code>abstract</code> class cannot be instantiated. It may declare abstract methods (no body) that subclasses must implement.</p>
+      <pre><code class="java">abstract class Weapon {
+          protected String name;
+          public Weapon(String name) { this.name = name; }
+          public abstract int damage();                 // no body
+          public String describe() { return name + " deals " + damage(); }
+      }
+      
+      class Sword extends Weapon {
+          public Sword() { super("Sword"); }
+          @Override
+          public int damage() { return 12; }
+      }</code></pre>
+      <pre><code class="java">// Weapon w = new Weapon("x");   // compile error: Weapon is abstract
+      Weapon w = new Sword();          // fine: reference is abstract, object is concrete
+      System.out.println(w.describe());  // Sword deals 12</code></pre>
+          </article>
+          <article class="card wide">
+            <h3>Interfaces</h3>
+      <p>An interface is a contract of methods. A class can <code>implement</code> many of them.</p>
+      <pre><code class="java">interface Flyer {
+          int MAX_ALTITUDE = 100;                    // constant (public static final)
+          void fly();                                // abstract: implementing class must define it
+          default void land() {                      // default method (Java 8+): optional to override
+              System.out.println("Landing...");
+          }
+          static boolean isValidAltitude(int a) {    // static method (Java 8+)
+              return a &gt;= 0 &amp;&amp; a &lt;= MAX_ALTITUDE;
+          }
+      }
+      
+      interface Swimmer {
+          void swim();
+      }
+      
+      class Duck implements Flyer, Swimmer {         // two interfaces
+          @Override public void fly()  { System.out.println("Duck flaps"); }
+          @Override public void swim() { System.out.println("Duck paddles"); }
+      }</code></pre>
+      <pre><code class="java">Duck d = new Duck();
+      d.fly();                                       // Duck flaps
+      d.swim();                                      // Duck paddles
+      d.land();                                      // Landing... (inherited default)
+      System.out.println(Flyer.isValidAltitude(150)); // false
+      Flyer f = d;                                   // interface type as a reference</code></pre>
+      <p class="tip">Interface methods are <code>public</code> automatically, so implementations must say <code>public</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Abstract class vs interface</h3>
+      <table><thead><tr><th></th><th>Abstract class</th><th>Interface</th></tr></thead><tbody><tr><td>Keyword to use</td><td><code>extends</code></td><td><code>implements</code></td></tr><tr><td>How many per class</td><td>one</td><td>as many as you like</td></tr><tr><td>Instance fields</td><td>yes</td><td>no (only constants)</td></tr><tr><td>Constructors</td><td>yes</td><td>no</td></tr><tr><td>Methods</td><td>abstract and concrete</td><td>abstract, <code>default</code>, <code>static</code></td></tr><tr><td>Use it for</td><td>shared code and state ("is-a")</td><td>a capability ("can-do")</td></tr></tbody></table>
+          </article>
+          <article class="card">
+            <h3>instanceof and casting</h3>
+      <pre><code class="java">Entity e = new Wizard("Merlin", 80, 50);
+      if (e instanceof Wizard w) {             // Java 16+: test and cast in one step
+          System.out.println(w.getMana());     // 50
+      }
+      Wizard w2 = (Wizard) e;                  // classic cast: OK, object really is a Wizard
+      
+      Entity slime = new Entity("Slime", 10);
+      Wizard bad = (Wizard) slime;             // compiles, but throws ClassCastException</code></pre>
+      <p class="tip">Check with <code>instanceof</code> before a downcast to avoid <code>ClassCastException</code>.</p>
+          </article>
+          <article class="card">
+            <h3>The Object class</h3>
+      <p>Every class extends <code>Object</code>, so every object has these methods.</p>
+      <table><thead><tr><th>Method</th><th>Default behavior / what to do</th></tr></thead><tbody><tr><td><code>toString()</code></td><td>prints <code>ClassName@hash</code>; override for readable output</td></tr><tr><td><code>equals(Object o)</code></td><td>same as <code>==</code> (same reference); override to compare contents</td></tr><tr><td><code>hashCode()</code></td><td>number used by hash collections; override together with <code>equals</code></td></tr><tr><td><code>getClass()</code></td><td>runtime class, e.g. <code>obj.getClass().getSimpleName()</code></td></tr></tbody></table>
+          </article>
+          <article class="card">
+            <h3>final</h3>
+      <pre><code class="java">final class Config {                          // final class: cannot be extended
+          public static final int MAX_LIVES = 3;    // final variable: assigned once (constant)
+          public final void save() { }              // final method: cannot be overridden
+      }</code></pre>
+      <p class="tip"><code>final</code> on a reference means it can't point elsewhere; the object itself can still change.</p>
+          </article>
+          <article class="card">
+            <h3>Keywords at a glance</h3>
+      <table><thead><tr><th>Keyword</th><th>Meaning</th></tr></thead><tbody><tr><td><code>this</code></td><td>the current object; <code>this(...)</code> calls another constructor</td></tr><tr><td><code>super</code></td><td>the parent class; <code>super(...)</code>, <code>super.method()</code></td></tr><tr><td><code>extends</code></td><td>class inherits from a class (or interface from interface)</td></tr><tr><td><code>implements</code></td><td>class promises to define an interface's methods</td></tr><tr><td><code>abstract</code></td><td>class not instantiable / method with no body</td></tr><tr><td><code>final</code></td><td>variable can't change, method can't be overridden, class can't be extended</td></tr><tr><td><code>static</code></td><td>belongs to the class, not to an object</td></tr><tr><td><code>instanceof</code></td><td>tests an object's type at runtime</td></tr></tbody></table>
+          </article>
+        </div>
+      </section>
+      <section id="exceptions" class="sheet" data-keywords="exception try catch finally throw throws checked unchecked custom stack trace try-with-resources nullpointer">
+        <h2><span class="num">8</span> Exceptions</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Exception hierarchy</h3>
+      <table><thead><tr><th>Type</th><th>Kind</th><th>Examples</th></tr></thead><tbody><tr><td><code>Throwable</code></td><td>root of everything throwable</td><td>—</td></tr><tr><td>&nbsp;&nbsp;<code>Error</code></td><td>unchecked (serious JVM problems, don't catch)</td><td><code>OutOfMemoryError</code>, <code>StackOverflowError</code></td></tr><tr><td>&nbsp;&nbsp;<code>Exception</code></td><td><strong>checked</strong>: must catch or declare</td><td><code>IOException</code>, <code>FileNotFoundException</code></td></tr><tr><td>&nbsp;&nbsp;&nbsp;&nbsp;<code>RuntimeException</code></td><td><strong>unchecked</strong>: usually a bug</td><td><code>NullPointerException</code>, <code>IllegalArgumentException</code></td></tr></tbody></table>
+      <p class="tip">Checked: the compiler forces <code>try/catch</code> or <code>throws</code>. Unchecked (<code>RuntimeException</code> and <code>Error</code> subclasses): no such rule.</p>
+          </article>
+          <article class="card wide">
+            <h3>Common exceptions</h3>
+      <table><thead><tr><th>Exception</th><th>Typical cause</th></tr></thead><tbody><tr><td><code>NullPointerException</code></td><td>calling a method on a <code>null</code> reference</td></tr><tr><td><code>ArrayIndexOutOfBoundsException</code></td><td><code>arr[arr.length]</code> or a negative index</td></tr><tr><td><code>StringIndexOutOfBoundsException</code></td><td><code>"hi".charAt(5)</code>, bad <code>substring</code> range</td></tr><tr><td><code>ArithmeticException</code></td><td>integer <code>/</code> or <code>%</code> by zero ("/ by zero")</td></tr><tr><td><code>NumberFormatException</code></td><td><code>Integer.parseInt("abc")</code></td></tr><tr><td><code>IllegalArgumentException</code></td><td>a method received a bad argument</td></tr><tr><td><code>IllegalStateException</code></td><td>a method was called at the wrong time</td></tr><tr><td><code>ClassCastException</code></td><td>downcast to a type the object isn't</td></tr><tr><td><code>InputMismatchException</code></td><td><code>Scanner.nextInt()</code> but the input is text</td></tr><tr><td><code>FileNotFoundException / IOException</code></td><td>missing file / read-write failure (checked)</td></tr></tbody></table>
+      <pre><code class="java">System.out.println(5.0 / 0);    // Infinity (double division never throws)
+      System.out.println(-5.0 / 0);   // -Infinity
+      System.out.println(0.0 / 0);    // NaN
+      System.out.println(5 / 0);      // throws ArithmeticException: / by zero (int division)</code></pre>
+          </article>
+          <article class="card">
+            <h3>try / catch / finally</h3>
+      <pre><code class="java">try {
+          System.out.println("1 start");
+          int x = Integer.parseInt("abc");        // throws NumberFormatException
+          System.out.println("2 skipped");
+      } catch (NumberFormatException e) {
+          System.out.println("3 bad number: " + e.getMessage());
+      } finally {
+          System.out.println("4 always runs");
+      }
+      System.out.println("5 continues");
+      // Output order: 1, 3, 4, 5</code></pre>
+      <p class="tip"><code>finally</code> runs whether or not an exception happened. If nothing catches the exception, the program stops after <code>finally</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Multiple catch &amp; multi-catch</h3>
+      <pre><code class="java">int[] lives = {3, 2, 1};
+      try {
+          int i = Integer.parseInt("7");
+          System.out.println(lives[i] / 0);
+      } catch (ArrayIndexOutOfBoundsException e) {                 // specific first
+          System.out.println("bad index");                         // this one runs
+      } catch (ArithmeticException | NumberFormatException e) {   // multi-catch with |
+          System.out.println("math or parse problem");
+      } catch (Exception e) {                                      // general last
+          System.out.println("something else: " + e);
+      }</code></pre>
+      <p class="tip">Order catch blocks specific to general: a general type before its subclass is a compile error. Types joined by <code>|</code> must not be parent and child.</p>
+          </article>
+          <article class="card wide">
+            <h3>throw and throws</h3>
+      <pre><code class="java">static void setLevel(int level) {
+          if (level &lt; 1) {                                        // unchecked: no throws needed
+              throw new IllegalArgumentException("level must be &gt;= 1, got " + level);
+          }
+      }
+      
+      static int loadScore(String path) throws FileNotFoundException {  // checked: declare it
+          Scanner in = new Scanner(new File(path));               // may throw FileNotFoundException
+          int score = in.nextInt();
+          in.close();
+          return score;
+      }</code></pre>
+      <pre><code class="java">try {
+          int score = loadScore("save.txt");
+          System.out.println(score);
+      } catch (FileNotFoundException e) {
+          System.out.println("No save file yet");
+      }</code></pre>
+      <p class="tip">Needs <code>import java.io.*;</code> and <code>import java.util.*;</code>. <code>throw</code> raises one exception; <code>throws</code> declares what a method may raise.</p>
+          </article>
+          <article class="card wide">
+            <h3>Custom exceptions</h3>
+      <pre><code class="java">class InvalidMoveException extends Exception {        // checked
+          public InvalidMoveException(String message) {
+              super(message);                               // becomes getMessage()
+          }
+      }
+      
+      class OutOfManaException extends RuntimeException {   // unchecked, with an extra field
+          private final int shortBy;
+          public OutOfManaException(String message, int shortBy) {
+              super(message);
+              this.shortBy = shortBy;
+          }
+          public int getShortBy() { return shortBy; }
+      }</code></pre>
+      <pre><code class="java">static void move(int x) throws InvalidMoveException {
+          if (x &lt; 0) throw new InvalidMoveException("Cannot move to " + x);
+      }
+      
+      static void castSpell(int mana, int cost) {
+          if (mana &lt; cost) throw new OutOfManaException("Not enough mana", cost - mana);
+      }</code></pre>
+      <pre><code class="java">try {
+          move(-1);
+      } catch (InvalidMoveException e) {
+          System.out.println(e.getMessage());               // Cannot move to -1
+      }
+      try {
+          castSpell(10, 40);
+      } catch (OutOfManaException e) {
+          System.out.println(e.getMessage() + ", short by " + e.getShortBy());  // Not enough mana, short by 30
+      }</code></pre>
+          </article>
+          <article class="card">
+            <h3>try-with-resources</h3>
+      <p>Resources declared in the parentheses are closed automatically, even if an exception occurs. No <code>finally</code> needed.</p>
+      <pre><code class="java">try (Scanner in = new Scanner(new File("scores.txt"))) {   // in.close() is automatic
+          while (in.hasNextInt()) {
+              System.out.println(in.nextInt());
+          }
+      } catch (FileNotFoundException e) {
+          System.out.println("Missing file: " + e.getMessage());
+      }</code></pre>
+      <pre><code class="java">try (BufferedReader br = new BufferedReader(new FileReader("log.txt"))) {
+          String line;
+          while ((line = br.readLine()) != null) {
+              System.out.println(line);
+          }
+      } catch (IOException e) {
+          System.out.println("I/O problem: " + e.getMessage());
+      }</code></pre>
+          </article>
+          <article class="card">
+            <h3>Reading a stack trace</h3>
+      <pre><code class="java">public class Game {
+          public static void main(String[] args) {
+              int total = average(0);              // line 3
+              System.out.println(total);
+          }
+          static int average(int players) {
+              return 500 / players;                // line 7
+          }
+      }</code></pre>
+      <pre><code>Exception in thread "main" java.lang.ArithmeticException: / by zero
+          at Game.average(Game.java:7)     &lt;- where it was thrown: start here
+          at Game.main(Game.java:3)        &lt;- who called it</code></pre>
+      <p class="tip">Line 1 = exception type and message. Each <code>at</code> line is one method call, innermost first: find the first line in your own code.</p>
+          </article>
+          <article class="card">
+            <h3>Best practices</h3>
+      <ul><li>Catch the most specific type you can handle, not <code>Exception</code> everywhere.</li><li>Never leave a <code>catch</code> block empty: print a message, log it, or rethrow.</li><li>Validate input with <code>if</code> checks instead of catching <code>NullPointerException</code>.</li><li>Use try-with-resources for files and <code>Scanner</code>s.</li><li>Write helpful messages: include the bad value.</li></ul>
+      <pre><code class="java">String text = "abc";
+      int level = 0;
+      
+      // BAD: the failure vanishes silently
+      try { level = Integer.parseInt(text); } catch (Exception e) { }
+      
+      // GOOD: specific type, visible message, sensible fallback
+      try {
+          level = Integer.parseInt(text);
+      } catch (NumberFormatException e) {
+          System.out.println("Not a number: " + text);
+          level = 1;
+      }</code></pre>
+          </article>
+        </div>
+      </section>
+      <section id="streams" class="sheet" data-keywords="lambda stream streams functional predicate function consumer supplier method reference filter map collect collectors groupingby optional reduce intstream foreach">
+        <h2><span class="num">9</span> Lambdas &amp; Streams</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Lambda syntax</h3>
+            <p>A lambda is a short anonymous function: <code>parameters -&gt; body</code>.</p>
+      <pre><code class="java">BinaryOperator&lt;Integer&gt; add = (a, b) -&gt; a + b;   // two params
+      UnaryOperator&lt;Integer&gt; dbl = x -&gt; x * 2;         // one param, no ( )
+      Runnable hello = () -&gt; System.out.println("Go!");  // no params
+      BiFunction&lt;Integer, Integer, Integer&gt; bigger = (a, b) -&gt; {
+          if (a &gt; b) return a;                           // block body needs
+          return b;                                      // an explicit return
+      };
+      add.apply(2, 3);   // 5
+      dbl.apply(4);      // 8
+      hello.run();       // prints Go!</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Common functional interfaces</h3>
+            <table>
+              <thead><tr><th>Interface</th><th>Method</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>Predicate&lt;T&gt;</code></td><td><code>boolean test(T t)</code></td><td>yes/no question</td></tr>
+                <tr><td><code>Function&lt;T,R&gt;</code></td><td><code>R apply(T t)</code></td><td>convert T to R</td></tr>
+                <tr><td><code>Consumer&lt;T&gt;</code></td><td><code>void accept(T t)</code></td><td>do something with T</td></tr>
+                <tr><td><code>Supplier&lt;T&gt;</code></td><td><code>T get()</code></td><td>produce a T</td></tr>
+                <tr><td><code>BiFunction&lt;T,U,R&gt;</code></td><td><code>R apply(T t, U u)</code></td><td>two inputs, one result</td></tr>
+                <tr><td><code>UnaryOperator&lt;T&gt;</code></td><td><code>T apply(T t)</code></td><td>T in, same T out</td></tr>
+                <tr><td><code>Comparator&lt;T&gt;</code></td><td><code>int compare(T a, T b)</code></td><td>negative / 0 / positive</td></tr>
+              </tbody>
+            </table>
+      <pre><code class="java">Predicate&lt;Integer&gt; isLow = hp -&gt; hp &lt; 20;
+      isLow.test(15);   // true</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Method references</h3>
+            <table>
+              <thead><tr><th>Form</th><th>Example</th><th>Same as lambda</th></tr></thead>
+              <tbody>
+                <tr><td>static method</td><td><code>Integer::parseInt</code></td><td><code>s -&gt; Integer.parseInt(s)</code></td></tr>
+                <tr><td>method of an object</td><td><code>System.out::println</code></td><td><code>x -&gt; System.out.println(x)</code></td></tr>
+                <tr><td>instance method of the item</td><td><code>String::toUpperCase</code></td><td><code>s -&gt; s.toUpperCase()</code></td></tr>
+                <tr><td>constructor</td><td><code>ArrayList::new</code></td><td><code>() -&gt; new ArrayList&lt;&gt;()</code></td></tr>
+              </tbody>
+            </table>
+      <pre><code class="java">List&lt;String&gt; raw = List.of("a", "b");
+      raw.forEach(System.out::println);   // a  then  b</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Creating streams</h3>
+      <pre><code class="java">List&lt;String&gt; names = List.of("Ann", "Bo", "Cy");
+      int[] arr = {4, 5, 6};
+      
+      names.stream();                    // from a collection
+      Arrays.stream(arr);                // from an array (IntStream)
+      Stream.of("x", "y", "z");          // from values
+      IntStream.range(0, 5);             // 0 1 2 3 4
+      IntStream.rangeClosed(1, 5);       // 1 2 3 4 5
+      IntStream.rangeClosed(1, 5).sum(); // 15</code></pre>
+            <p class="tip">Imports: <code>java.util.stream.*</code> (plus <code>java.util.*</code>). A stream is <strong>lazy</strong> (nothing runs until a terminal op) and <strong>single-use</strong> (reusing it throws <code>IllegalStateException</code>).</p>
+          </article>
+      
+          <article class="card">
+            <h3>Intermediate operations</h3>
+            <p>Return another stream, so they can be chained.</p>
+            <table>
+              <thead><tr><th>Op</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>filter(pred)</code></td><td>keep items where the predicate is true</td></tr>
+                <tr><td><code>map(fn)</code></td><td>transform each item</td></tr>
+                <tr><td><code>mapToInt(fn)</code></td><td>transform to <code>int</code>s (an <code>IntStream</code>)</td></tr>
+                <tr><td><code>sorted()</code> / <code>sorted(cmp)</code></td><td>sort (natural order or a Comparator)</td></tr>
+                <tr><td><code>distinct()</code></td><td>drop duplicates</td></tr>
+                <tr><td><code>limit(n)</code></td><td>keep the first n</td></tr>
+                <tr><td><code>skip(n)</code></td><td>drop the first n</td></tr>
+                <tr><td><code>peek(consumer)</code></td><td>look at each item (debugging)</td></tr>
+              </tbody>
+            </table>
+      <pre><code class="java">Stream.of(3, 1, 2, 3, 3).distinct().sorted().skip(1).limit(5).toList();  // [2, 3]</code></pre>
+          </article>
+      
+          <article class="card wide">
+            <h3>Terminal operations</h3>
+            <p>Produce a result and run the pipeline.</p>
+            <table>
+              <thead><tr><th>Op</th><th>Returns</th></tr></thead>
+              <tbody>
+                <tr><td><code>forEach(consumer)</code></td><td>nothing; runs the action on each item</td></tr>
+                <tr><td><code>collect(collector)</code></td><td>a List, Set, Map, String... (see Collectors)</td></tr>
+                <tr><td><code>toList()</code> (Java 16+)</td><td>an unmodifiable <code>List</code></td></tr>
+                <tr><td><code>count()</code></td><td><code>long</code></td></tr>
+                <tr><td><code>sum()</code> on <code>IntStream</code></td><td><code>int</code></td></tr>
+                <tr><td><code>average()</code> on <code>IntStream</code></td><td><code>OptionalDouble</code> (empty stream has no average)</td></tr>
+                <tr><td><code>min(cmp)</code> / <code>max(cmp)</code></td><td><code>Optional&lt;T&gt;</code> (on <code>IntStream</code>: <code>OptionalInt</code>)</td></tr>
+                <tr><td><code>anyMatch</code> / <code>allMatch</code> / <code>noneMatch</code></td><td><code>boolean</code></td></tr>
+                <tr><td><code>findFirst()</code></td><td><code>Optional&lt;T&gt;</code></td></tr>
+                <tr><td><code>reduce(identity, op)</code></td><td>one combined value</td></tr>
+              </tbody>
+            </table>
+      <pre><code class="java">Stream.of(1, 2, 3, 4).reduce(0, Integer::sum);                 // 10
+      IntStream.of(1, 2, 3).average();                               // OptionalDouble[2.0]
+      IntStream.of(3, 9, 2).max().getAsInt();                        // 9
+      Stream.of(1, 2, 3).anyMatch(n -&gt; n &gt; 2);                      // true</code></pre>
+          </article>
+      
+          <article class="card wide">
+            <h3>Worked example: enemy pipeline</h3>
+      <pre><code class="java">record Enemy(String name, String type, int hp) {}
+      
+      List&lt;Enemy&gt; enemies = List.of(
+          new Enemy("Goomba", "ground", 10), new Enemy("Koopa", "ground", 25),
+          new Enemy("Boo", "ghost", 40),     new Enemy("Lakitu", "sky", 30),
+          new Enemy("Bullet", "sky", 15));
+      
+      // names of enemies with 20+ HP, strongest first
+      List&lt;String&gt; tough = enemies.stream()
+          .filter(e -&gt; e.hp() &gt;= 20)
+          .sorted(Comparator.comparingInt(Enemy::hp).reversed())
+          .map(Enemy::name)
+          .toList();
+      System.out.println(tough);                 // [Boo, Lakitu, Koopa]
+      
+      int total = enemies.stream().mapToInt(Enemy::hp).sum();
+      System.out.println(total);                 // 120
+      
+      double avg = enemies.stream().mapToInt(Enemy::hp).average().orElse(0);
+      System.out.println(avg);                   // 24.0</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Collectors</h3>
+            <table>
+              <thead><tr><th>Collector</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td><code>toList()</code></td><td>modifiable <code>List</code></td></tr>
+                <tr><td><code>toSet()</code></td><td><code>Set</code> (no duplicates)</td></tr>
+                <tr><td><code>joining(sep)</code></td><td>one <code>String</code> (stream of Strings)</td></tr>
+                <tr><td><code>groupingBy(fn)</code></td><td><code>Map</code> from key to list of items</td></tr>
+                <tr><td><code>counting()</code></td><td>count (use inside <code>groupingBy</code>)</td></tr>
+                <tr><td><code>toMap(keyFn, valFn)</code></td><td><code>Map</code>; duplicate keys throw an exception</td></tr>
+              </tbody>
+            </table>
+      <pre><code class="java">enemies.stream().map(Enemy::name)
+             .collect(Collectors.joining(", ", "[", "]"));   // [Goomba, Koopa, Boo, Lakitu, Bullet]
+      
+      enemies.stream().collect(Collectors.toMap(Enemy::name, Enemy::hp)).get("Boo");  // 40</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>groupingBy example</h3>
+      <pre><code class="java">Map&lt;String, Long&gt; perType = enemies.stream()
+          .collect(Collectors.groupingBy(Enemy::type, Collectors.counting()));
+      System.out.println(perType);
+      // {sky=2, ghost=1, ground=2}   (HashMap: order not guaranteed)
+      
+      Map&lt;String, List&lt;Enemy&gt;&gt; groups =
+          enemies.stream().collect(Collectors.groupingBy(Enemy::type));
+      groups.get("ghost");   // [Enemy[name=Boo, type=ghost, hp=40]]</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Optional basics</h3>
+            <p>Holds a value or nothing, so "not found" is explicit instead of <code>null</code>.</p>
+      <pre><code class="java">Optional&lt;Enemy&gt; boss = enemies.stream()
+          .filter(e -&gt; e.hp() &gt; 100).findFirst();
+      
+      boss.isPresent();                        // false
+      boss.map(Enemy::name).orElse("none");    // none
+      boss.ifPresent(e -&gt; System.out.println(e.name()));  // skipped (empty)
+      enemies.stream().findFirst().get().name();          // Goomba</code></pre>
+            <p class="tip"><code>get()</code> on an empty Optional throws; prefer <code>orElse</code> or <code>ifPresent</code>.</p>
+          </article>
+        </div>
+      </section>
+      <section id="math" class="sheet" data-keywords="math random pow sqrt round floor ceil abs max min PI dice shuffle seed rounding decimal format nextInt weighted">
+        <h2><span class="num">10</span> Math &amp; Random</h2>
+        <div class="grid">
+          <article class="card wide">
+            <h3>Math methods</h3>
+            <table>
+              <thead><tr><th>Call</th><th>Result</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td><code>Math.abs(-7)</code></td><td><code>7</code></td><td>absolute value</td></tr>
+                <tr><td><code>Math.max(3, 9)</code></td><td><code>9</code></td><td>larger of two</td></tr>
+                <tr><td><code>Math.min(3, 9)</code></td><td><code>3</code></td><td>smaller of two</td></tr>
+                <tr><td><code>Math.pow(2, 3)</code></td><td><code>8.0</code></td><td>always returns a <code>double</code></td></tr>
+                <tr><td><code>Math.sqrt(25)</code></td><td><code>5.0</code></td><td>square root (<code>double</code>)</td></tr>
+                <tr><td><code>Math.round(2.5)</code></td><td><code>3</code></td><td>nearest whole number; returns <code>long</code> for a <code>double</code></td></tr>
+                <tr><td><code>Math.round(2.4)</code></td><td><code>2</code></td><td><code>Math.round(-2.5)</code> is <code>-2</code> (halves round up)</td></tr>
+                <tr><td><code>Math.floor(2.9)</code></td><td><code>2.0</code></td><td>round down</td></tr>
+                <tr><td><code>Math.ceil(2.1)</code></td><td><code>3.0</code></td><td>round up</td></tr>
+                <tr><td><code>Math.random()</code></td><td><code>0.0</code> up to (not incl.) <code>1.0</code></td><td>random <code>double</code></td></tr>
+                <tr><td><code>Math.PI</code></td><td><code>3.141592653589793</code></td><td>constant (no parentheses)</td></tr>
+              </tbody>
+            </table>
+            <pre><code class="java">int rounded = (int) Math.round(7.6);   // 8 (cast the long to int)
+      int power = (int) Math.pow(2, 10);     // 1024</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Rounding to 2 decimals</h3>
+            <pre><code class="java">double price = 3.14159;
+      double r = Math.round(price * 100) / 100.0;       // 3.14 (still a double)
+      String s = String.format("%.2f", price);          // "3.14" (a String)
+      System.out.printf("Total: %.2f%n", price);        // prints Total: 3.14</code></pre>
+            <p class="tip">Divide by <code>100.0</code>, not <code>100</code> (integer division would drop the decimals). Use <code>%.2f</code> when you only need to display it.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Random class</h3>
+            <pre><code class="java">import java.util.Random;
+      
+      Random rand = new Random();
+      int a = rand.nextInt(10);        // 0..9 (n is excluded)
+      int b = rand.nextInt(5, 11);     // 5..10 (Java 17+: min inclusive, max excluded)
+      double c = rand.nextDouble();    // 0.0 up to (not incl.) 1.0
+      boolean d = rand.nextBoolean();  // true or false</code></pre>
+            <p class="tip">Create ONE <code>Random</code> and reuse it; don't make a new one per roll.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Seeding (repeatable tests)</h3>
+            <pre><code class="java">Random r1 = new Random(42);
+      Random r2 = new Random(42);
+      System.out.println(r1.nextInt(100) == r2.nextInt(100));  // true: same seed, same sequence</code></pre>
+            <p class="tip">Use a fixed seed while testing so results repeat; remove it for real random play.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Dice roll &amp; random element</h3>
+            <pre><code class="java">Random rand = new Random();
+      int roll = rand.nextInt(6) + 1;                 // 1..6
+      
+      String[] enemies = {"Goblin", "Orc", "Dragon"};
+      String foe = enemies[rand.nextInt(enemies.length)];  // random array element</code></pre>
+            <p class="tip">Pattern: <code>nextInt(count) + start</code> gives <code>start</code> to <code>start + count - 1</code>.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Shuffle a list</h3>
+            <pre><code class="java">import java.util.ArrayList;
+      import java.util.Collections;
+      import java.util.List;
+      
+      List&lt;String&gt; deck = new ArrayList&lt;&gt;(List.of("A", "K", "Q", "J"));
+      Collections.shuffle(deck);                 // random order, in place
+      Collections.shuffle(deck, new java.util.Random(42));  // repeatable shuffle
+      String top = deck.get(0);</code></pre>
+            <p class="tip">Shuffle needs a changeable list: <code>List.of(...)</code> alone is read-only, so wrap it in <code>new ArrayList&lt;&gt;(...)</code>.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Weighted random choice</h3>
+            <pre><code class="java">Random rand = new Random();
+      int roll = rand.nextInt(100);      // 0..99
+      String loot;
+      if (roll &lt; 70) {
+          loot = "Common";               // 70%
+      } else if (roll &lt; 95) {
+          loot = "Rare";                 // 25%
+      } else {
+          loot = "Legendary";            // 5%
+      }</code></pre>
+            <p class="tip">Roll once, then check the cumulative thresholds from smallest to largest.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Math.random() range formula</h3>
+            <pre><code class="java">int min = 1, max = 6;                                  // both inclusive
+      int n = (int) (Math.random() * (max - min + 1)) + min; // 1..6
+      int roll = (int) (Math.random() * 6) + 1;              // shortcut for a die</code></pre>
+            <p class="tip">The cast <code>(int)</code> chops off decimals, so it needs the parentheses around the multiplication.</p>
+          </article>
+        </div>
+      </section>
+      <section id="swing" class="sheet" data-keywords="swing gui jframe jpanel jbutton jlabel layout borderlayout paintcomponent graphics2d timer actionlistener joptionpane game loop keylistener">
+        <h2><span class="num">11</span> Swing GUI Basics</h2>
+        <div class="grid">
+          <article class="card wide">
+            <p class="tip">Swing opens real desktop windows, so it does not display in Colab or other browser notebooks. Run it in an IDE (IntelliJ, Eclipse, VS Code) on your own computer.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Core components</h3>
+            <p>All live in <code>javax.swing.*</code>.</p>
+            <table>
+              <thead><tr><th>Class</th><th>What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>JFrame</code></td><td>the window</td></tr>
+                <tr><td><code>JPanel</code></td><td>container for other components; also a drawing surface</td></tr>
+                <tr><td><code>JButton</code></td><td>clickable button</td></tr>
+                <tr><td><code>JLabel</code></td><td>text (or image) display</td></tr>
+                <tr><td><code>JTextField</code></td><td>one-line text input (<code>getText()</code>)</td></tr>
+                <tr><td><code>JTextArea</code></td><td>multi-line text</td></tr>
+                <tr><td><code>JCheckBox</code></td><td>on/off box (<code>isSelected()</code>)</td></tr>
+                <tr><td><code>JComboBox&lt;String&gt;</code></td><td>drop-down list (<code>getSelectedItem()</code>)</td></tr>
+                <tr><td><code>JOptionPane</code></td><td>ready-made pop-up dialogs</td></tr>
+              </tbody>
+            </table>
+          </article>
+      
+          <article class="card">
+            <h3>Minimal window</h3>
+      <pre><code class="java">import javax.swing.*;
+      
+      public class HelloWindow {
+          public static void main(String[] args) {
+              SwingUtilities.invokeLater(() -&gt; {
+                  JFrame frame = new JFrame("My Game");
+                  frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                  frame.setSize(400, 300);
+                  frame.add(new JLabel("Hello, player!", SwingConstants.CENTER));
+                  frame.setLocationRelativeTo(null);   // center on screen
+                  frame.setVisible(true);              // do this last
+              });
+          }
+      }</code></pre>
+            <p class="tip"><code>invokeLater</code> builds the GUI on Swing's own thread, which is the safe way to start.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Layout managers</h3>
+            <table>
+              <thead><tr><th>Layout</th><th>Behavior</th></tr></thead>
+              <tbody>
+                <tr><td><code>FlowLayout</code></td><td>left to right, wraps (default for <code>JPanel</code>)</td></tr>
+                <tr><td><code>BorderLayout</code></td><td>5 regions: <code>NORTH SOUTH EAST WEST CENTER</code> (default for <code>JFrame</code>)</td></tr>
+                <tr><td><code>GridLayout(rows, cols)</code></td><td>equal-size cells in a grid</td></tr>
+                <tr><td><code>BoxLayout</code></td><td>one row or column: <code>new BoxLayout(panel, BoxLayout.Y_AXIS)</code></td></tr>
+              </tbody>
+            </table>
+      <pre><code class="java">import java.awt.*;
+      import javax.swing.*;
+      
+      public class LayoutDemo {
+          static void build(JFrame frame) {
+              frame.setLayout(new BorderLayout());
+              frame.add(new JLabel("Score: 0"), BorderLayout.NORTH);
+              frame.add(new JTextArea(), BorderLayout.CENTER);   // takes leftover space
+              JPanel buttons = new JPanel(new GridLayout(1, 2));
+              buttons.add(new JButton("Start"));
+              buttons.add(new JButton("Quit"));
+              frame.add(buttons, BorderLayout.SOUTH);
+          }
+      }</code></pre>
+          </article>
+      
+          <article class="card">
+            <h3>Event handling</h3>
+      <pre><code class="java">import javax.swing.*;
+      
+      public class ClickDemo {
+          static int clicks = 0;
+          static void build(JPanel panel) {
+              JButton button = new JButton("Attack!");
+              JLabel label = new JLabel("Clicks: 0");
+              button.addActionListener(e -&gt; {
+                  clicks++;
+                  label.setText("Clicks: " + clicks);
+              });
+              panel.add(button);
+              panel.add(label);
+          }
+      }</code></pre>
+            <p class="tip">For keyboard input in games, use key bindings (<code>getInputMap()</code> / <code>getActionMap()</code>) or <code>addKeyListener(...)</code> with <code>setFocusable(true)</code>. Bindings are more reliable than <code>KeyListener</code>.</p>
+          </article>
+      
+          <article class="card wide">
+            <h3>Custom painting</h3>
+      <pre><code class="java">import java.awt.*;
+      import javax.swing.*;
+      
+      public class GamePanel extends JPanel {
+          int playerX = 50;
+      
+          @Override
+          protected void paintComponent(Graphics g) {
+              super.paintComponent(g);                  // clear the panel first
+              Graphics2D g2 = (Graphics2D) g;
+              g2.setColor(Color.BLUE);
+              g2.fillRect(playerX, 100, 30, 30);        // the player
+              g2.setColor(Color.BLACK);
+              g2.drawString("Score: 0", 10, 20);
+          }
+      
+          void moveRight() {
+              playerX += 5;
+              repaint();                                // ask Swing to call paintComponent again
+          }
+      }</code></pre>
+            <p class="tip">Never call <code>paintComponent</code> yourself. Call <code>repaint()</code>. Change fields first, then repaint.</p>
+          </article>
+      
+          <article class="card">
+            <h3>Graphics2D methods</h3>
+            <p>Coordinates are in pixels; (0, 0) is the top-left, y grows downward.</p>
+            <table>
+              <thead><tr><th>Method</th><th>Draws</th></tr></thead>
+              <tbody>
+                <tr><td><code>setColor(Color.RED)</code></td><td>sets the color for later drawing</td></tr>
+                <tr><td><code>fillRect(x, y, w, h)</code></td><td>solid rectangle</td></tr>
+                <tr><td><code>drawRect(x, y, w, h)</code></td><td>rectangle outline</td></tr>
+                <tr><td><code>fillOval(x, y, w, h)</code></td><td>solid oval (circle if w == h)</td></tr>
+                <tr><td><code>drawLine(x1, y1, x2, y2)</code></td><td>line</td></tr>
+                <tr><td><code>drawString(text, x, y)</code></td><td>text (y is the baseline)</td></tr>
+                <tr><td><code>setFont(new Font("Arial", Font.BOLD, 20))</code></td><td>font for <code>drawString</code></td></tr>
+                <tr><td><code>drawImage(img, x, y, null)</code></td><td>an <code>Image</code> / <code>BufferedImage</code></td></tr>
+              </tbody>
+            </table>
+          </article>
+      
+          <article class="card">
+            <h3>Dialogs</h3>
+      <pre><code class="java">import javax.swing.*;
+      
+      public class DialogDemo {
+          static void demo() {
+              JOptionPane.showMessageDialog(null, "Game over!");
+      
+              String name = JOptionPane.showInputDialog("Enter your name:");
+              // name is null if the user cancels
+      
+              int choice = JOptionPane.showConfirmDialog(
+                  null, "Play again?", "Restart", JOptionPane.YES_NO_OPTION);
+              if (choice == JOptionPane.YES_OPTION) {
+                  System.out.println("Restarting...");
+              }
+          }
+      }</code></pre>
+          </article>
+      
+          <article class="card wide">
+            <h3>Game loop with javax.swing.Timer</h3>
+      <pre><code class="java">import java.awt.*;
+      import javax.swing.*;
+      import javax.swing.Timer;     // not java.util.Timer!
+      
+      public class LoopPanel extends JPanel {
+          int x = 0;
+      
+          public LoopPanel() {
+              Timer timer = new Timer(16, e -&gt; {   // every 16 ms, about 60 frames per second
+                  update();
+                  repaint();
+              });
+              timer.start();
+          }
+      
+          void update() { x = (x + 2) % 400; }
+      
+          @Override
+          protected void paintComponent(Graphics g) {
+              super.paintComponent(g);
+              g.fillOval(x, 100, 20, 20);
+          }
+      }</code></pre>
+            <p class="tip">The Timer runs on Swing's thread, so it is safe to touch components. With both <code>javax.swing.*</code> and <code>java.util.*</code> imported, plain <code>Timer</code> is ambiguous, so import <code>javax.swing.Timer</code> explicitly.</p>
+          </article>
+        </div>
+      </section>
+      <section id="mistakes" class="sheet" data-keywords="bugs errors gotchas debugging pitfalls">
+        <h2><span class="num">12</span> Common Mistakes</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Comparing Strings with ==</h3>
+            <pre><code class="java">String a = "hi";
+      String b = new String("hi");
+      System.out.println(a == b);       // false: different objects
+      System.out.println(a.equals(b));  // true: same text</code></pre>
+            <p class="tip">Use <code>==</code> for primitives, <code>.equals()</code> for objects.</p>
+          </article>
+          <article class="card">
+            <h3>Integer division</h3>
+            <pre><code class="java">int total = 7, count = 2;
+      double avg = total / count;          // 3.0 (int division first!)
+      double right = (double) total / count; // 3.5</code></pre>
+            <p class="tip">If both sides are <code>int</code>, the result is an <code>int</code>, even if you store it in a <code>double</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Off-by-one in loops</h3>
+            <pre><code class="java">int[] lives = {3, 2, 1};
+      for (int i = 0; i &lt;= lives.length; i++) { }  // crashes at i == 3
+      for (int i = 0; i &lt; lives.length; i++) { }   // correct</code></pre>
+            <p class="tip">Valid indexes run from <code>0</code> to <code>length - 1</code>.</p>
+          </article>
+          <article class="card">
+            <h3>= versus ==, and a stray semicolon</h3>
+            <pre><code class="java">int lives = 0;
+      if (lives == 0) {          // == compares; = assigns
+          System.out.println("Game over");
+      }
+      if (lives &gt; 0);            // the ; ends the if here...
+      {
+          System.out.println("Runs every time!");  // ...so this always runs
+      }</code></pre>
+          </article>
+          <article class="card">
+            <h3>Missing break in a classic switch</h3>
+            <pre><code class="java">int level = 1;
+      switch (level) {
+          case 1: System.out.println("Easy");    // no break: falls through
+          case 2: System.out.println("Medium");  // also prints!
+              break;
+          default: System.out.println("Hard");
+      }</code></pre>
+            <p class="tip">Prefer the arrow form <code>case 1 -&gt; ...</code> (Java 14+), which never falls through.</p>
+          </article>
+          <article class="card">
+            <h3>Forgetting this in a constructor</h3>
+            <pre><code class="java">class Player {
+          private String name;
+          Player(String name) {
+              name = name;       // assigns the parameter to itself!
+              this.name = name;  // correct: sets the field
+          }
+      }</code></pre>
+          </article>
+          <article class="card">
+            <h3>Using an object that is null</h3>
+            <pre><code class="java">String nickname = null;
+      // nickname.length();   // NullPointerException
+      if (nickname != null &amp;&amp; !nickname.isBlank()) {
+          System.out.println(nickname.length());
+      }</code></pre>
+            <p class="tip"><code>&amp;&amp;</code> stops early, so <code>isBlank()</code> is never called on <code>null</code>.</p>
+          </article>
+          <article class="card">
+            <h3>nextInt() then nextLine()</h3>
+            <pre><code class="java">Scanner in = new Scanner(System.in);
+      int age = in.nextInt();
+      in.nextLine();               // consume the leftover newline
+      String name = in.nextLine(); // now reads the real line</code></pre>
+          </article>
+          <article class="card">
+            <h3>Removing from a list while looping over it</h3>
+            <pre><code class="java">List&lt;Integer&gt; hp = new ArrayList&lt;&gt;(List.of(5, 0, 8, 0));
+      // for (int h : hp) if (h == 0) hp.remove(Integer.valueOf(h));
+      //    ConcurrentModificationException
+      hp.removeIf(h -&gt; h == 0);   // [5, 8]</code></pre>
+          </article>
+          <article class="card">
+            <h3>Variables that are out of scope or never set</h3>
+            <pre><code class="java">int best;                 // a local has no default value
+      // System.out.println(best);  // compile error: might not be initialized
+      for (int i = 0; i &lt; 3; i++) { }
+      // System.out.println(i);     // compile error: i only exists in the loop
+      best = 0;</code></pre>
+          </article>
+          <article class="card wide">
+            <h3>Reading compiler errors</h3>
+            <table>
+              <thead><tr><th>Message</th><th>Usually means</th></tr></thead>
+              <tbody>
+                <tr><td><code>cannot find symbol</code></td><td>A typo in a name, a missing import, or a variable used outside its scope.</td></tr>
+                <tr><td><code>';' expected</code></td><td>A missing semicolon at the end of the line before the one shown.</td></tr>
+                <tr><td><code>incompatible types: possible lossy conversion from double to int</code></td><td>You need a cast, e.g. <code>(int) x</code>, or a <code>double</code> variable.</td></tr>
+                <tr><td><code>missing return statement</code></td><td>Some path through a non-<code>void</code> method doesn't return a value.</td></tr>
+                <tr><td><code>class X is public, should be declared in a file named X.java</code></td><td>The file name must match the public class name exactly, including capitals.</td></tr>
+                <tr><td><code>unreported exception ...; must be caught or declared to be thrown</code></td><td>A checked exception needs <code>try</code>/<code>catch</code> or a <code>throws</code> clause.</td></tr>
+                <tr><td><code>reached end of file while parsing</code></td><td>A missing closing brace <code>}</code>.</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+      <footer>&copy; Brendan Shea, PhD &middot; <a href="index.html">Programming and Problem Solving</a></footer>
+    </main>
+  </div>
+  <script>
+    // Lightweight Java syntax highlighting (no external libraries).
+    (function () {
+      var KW = "abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public record return sealed short static strictfp super switch synchronized this throw throws transient try var void volatile while yield permits non-sealed true false null";
+      var kw = new Set(KW.split(" "));
+      var re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+')|(@[A-Za-z]+)|\b(\d[\d_]*(?:\.\d+)?[LlFfDd]?)\b|\b([A-Za-z_]\w*)\b/g;
+      function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+      document.querySelectorAll("pre code.java").forEach(function (el) {
+        var src = el.textContent, out = "", last = 0, m;
+        while ((m = re.exec(src))) {
+          out += esc(src.slice(last, m.index));
+          var t = m[0], cls = null;
+          if (m[1]) cls = "com"; else if (m[2]) cls = "str"; else if (m[3]) cls = "ann"; else if (m[4]) cls = "num";
+          else if (kw.has(t)) cls = "kw"; else if (/^[A-Z][a-z0-9]\w*$/.test(t) || /^[A-Z]$/.test(t)) cls = "type";
+          out += cls ? '<span class="tk-' + cls + '">' + esc(t) + "</span>" : esc(t);
+          last = re.lastIndex;
+        }
+        el.innerHTML = out + esc(src.slice(last));
+      });
+    })();
+
+    // Filter: show only cards whose text matches every word typed.
+    (function () {
+      var input = document.getElementById("filter"), none = document.getElementById("nomatch");
+      var sections = Array.prototype.slice.call(document.querySelectorAll("section.sheet"));
+      input.addEventListener("input", function () {
+        var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), any = false;
+        sections.forEach(function (sec) {
+          var title = (sec.querySelector("h2").textContent + " " + (sec.dataset.keywords || "")).toLowerCase(), shown = 0;
+          sec.querySelectorAll(".card").forEach(function (card) {
+            var text = title + " " + card.textContent.toLowerCase();
+            var ok = words.every(function (w) { return text.indexOf(w) !== -1; });
+            card.classList.toggle("hidden", !ok);
+            if (ok) shown++;
+          });
+          sec.classList.toggle("hidden", shown === 0);
+          if (shown) any = true;
+        });
+        none.classList.toggle("hidden", any || !words.length);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -58,6 +58,14 @@
     .btn-slides { border-color: var(--accent); color: var(--accent); }
     .btn-plain { color: var(--muted); }
 
+    details.local { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .7rem 1rem; margin-bottom: 1rem; font-size: .92rem; }
+    details.local summary { cursor: pointer; font-weight: 600; }
+    details.local[open] summary { margin-bottom: .6rem; }
+    details.local ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: .45rem; }
+    details.local p { margin: .6rem 0 0; color: var(--muted); }
+    details.local .links { margin: .2rem 0 .7rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85em; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0 .3em; overflow-wrap: anywhere; }
+
     ul.cases { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: .4rem; }
     ul.cases a {
       display: block; padding: .45rem .7rem; background: var(--surface); border: 1px solid var(--border);
@@ -85,7 +93,7 @@
     <div class="quick">
       <a class="btn" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/syllabus.md" target="_blank" rel="noopener">Syllabus</a>
       <a class="btn" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/final_project.md" target="_blank" rel="noopener">Final project</a>
-      <a class="btn" href="case%20studies/PDFs/java_cheat_sheet.pdf" target="_blank" rel="noopener">Java cheat sheet</a>
+      <a class="btn" href="java_cheat_sheet.html">Java cheat sheet</a>
       <a class="btn btn-game" href="https://brendanpshea.github.io/LotRD/?set=java_review" target="_blank" rel="noopener">&#x1F409; Java review mix</a>
       <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving" target="_blank" rel="noopener">GitHub repository</a>
     </div>
@@ -93,7 +101,22 @@
 
   <section>
     <h2>Units</h2>
-    <p class="section-note">Read and run the notebook first, then clear the practice set.</p>
+    <p class="section-note">Read and run the notebook first, then clear the practice set. Colab needs only a browser and a Google account; if you'd rather work on your own computer, see below.</p>
+    <details class="local">
+      <summary>Not using Colab? Run the notebooks in VS Code</summary>
+      <div class="links">
+        <a class="btn" href="https://github.com/brendanpshea/programming_problem_solving/archive/refs/heads/main.zip">&#x2B07; Download whole course (.zip)</a>
+        <a class="btn" href="vscode://vscode.git/clone?url=https%3A%2F%2Fgithub.com%2Fbrendanpshea%2Fprogramming_problem_solving.git">Clone in VS Code</a>
+      </div>
+      <ol>
+        <li><strong>Install Java (JDK 21 or newer).</strong> <a href="https://adoptium.net/" target="_blank" rel="noopener">Eclipse Temurin</a> is free. On Windows, choose the installer options that set <code>JAVA_HOME</code> and add Java to <code>PATH</code>. Check it in a new terminal: <code>javac -version</code> should print a version number.</li>
+        <li><strong>Install Python 3</strong> from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a> (Windows: tick &ldquo;Add python.exe to PATH&rdquo;). The notebooks use Python only to save and run your Java files.</li>
+        <li><strong>Install <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VS Code</a></strong> and, from its Extensions panel, the <em>Python</em> and <em>Jupyter</em> extensions (both by Microsoft).</li>
+        <li><strong>Install the notebook helpers</strong> in a terminal: <code>python -m pip install ipykernel ipywidgets numpy pandas</code> (on macOS/Linux use <code>python3</code>). The interactive practice tools in Units 4 and 7&ndash;9 need these.</li>
+        <li><strong>Open a notebook.</strong> Use <em>Download .ipynb</em> on a unit, put the file in its own folder, and open that folder in VS Code (File &rarr; Open Folder). Open the <code>.ipynb</code>, click <em>Select Kernel</em> (top right) and pick your Python 3. Then run cells with the &#9654; button or Shift+Enter.</li>
+      </ol>
+      <p>Each <code>%%writefile</code> cell saves a <code>.java</code> file next to the notebook, and each <code>!javac</code> / <code>!java</code> line runs the JDK on your computer. If you see &ldquo;javac is not recognized&rdquo; or &ldquo;command not found&rdquo;, Java isn't on your <code>PATH</code>: reinstall with that option, then restart VS Code. Plain Jupyter (<code>pip install notebook</code>, then <code>jupyter notebook</code>) works the same way.</p>
+    </details>
     <ol class="units">
       <li class="unit">
         <span class="num">0</span>
@@ -103,7 +126,8 @@
           <div class="links">
             <a class="btn btn-colab" href="https://colab.research.google.com/github/brendanpshea/programming_problem_solving/blob/main/Java_00_HourOfJava.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             <a class="btn btn-game" href="https://brendanpshea.github.io/LotRD/?set=java_00_hour_of_java.json" target="_blank" rel="noopener" title="Practice in Loop of the Recursive Dragon: Hour of Java">&#x1F409; Practice: Hour of Java</a>
-            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_00_HourOfJava.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-plain" href="Java_00_HourOfJava.ipynb" download="Java_00_HourOfJava.ipynb" title="Download to open in VS Code or Jupyter">&#x2B07; Download .ipynb</a>
+            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_00_HourOfJava.ipynb" target="_blank" rel="noopener">GitHub</a>
             
           </div>
         </div>
@@ -116,7 +140,8 @@
           <div class="links">
             <a class="btn btn-colab" href="https://colab.research.google.com/github/brendanpshea/programming_problem_solving/blob/main/Java_01_HelloWorld_Variables.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             <a class="btn btn-game" href="https://brendanpshea.github.io/LotRD/?set=java_01_basics.json" target="_blank" rel="noopener" title="Practice in Loop of the Recursive Dragon: Java Basics">&#x1F409; Practice: Java Basics</a>
-            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_01_HelloWorld_Variables.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-plain" href="Java_01_HelloWorld_Variables.ipynb" download="Java_01_HelloWorld_Variables.ipynb" title="Download to open in VS Code or Jupyter">&#x2B07; Download .ipynb</a>
+            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_01_HelloWorld_Variables.ipynb" target="_blank" rel="noopener">GitHub</a>
             
           </div>
         </div>
@@ -129,7 +154,8 @@
           <div class="links">
             <a class="btn btn-colab" href="https://colab.research.google.com/github/brendanpshea/programming_problem_solving/blob/main/Java_02_ControlStructures_Arrays.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             <a class="btn btn-game" href="https://brendanpshea.github.io/LotRD/?set=java_02_control.json" target="_blank" rel="noopener" title="Practice in Loop of the Recursive Dragon: Control Flow">&#x1F409; Practice: Control Flow</a>
-            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_02_ControlStructures_Arrays.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-plain" href="Java_02_ControlStructures_Arrays.ipynb" download="Java_02_ControlStructures_Arrays.ipynb" title="Download to open in VS Code or Jupyter">&#x2B07; Download .ipynb</a>
+            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_02_ControlStructures_Arrays.ipynb" target="_blank" rel="noopener">GitHub</a>
             
           </div>
         </div>
@@ -142,7 +168,8 @@
           <div class="links">
             <a class="btn btn-colab" href="https://colab.research.google.com/github/brendanpshea/programming_problem_solving/blob/main/Java_03_Algorithms.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             <a class="btn btn-game" href="https://brendanpshea.github.io/LotRD/?set=java_03_algorithms.json" target="_blank" rel="noopener" title="Practice in Loop of the Recursive Dragon: Algorithms">&#x1F409; Practice: Algorithms</a>
-            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_03_Algorithms.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-plain" href="Java_03_Algorithms.ipynb" download="Java_03_Algorithms.ipynb" title="Download to open in VS Code or Jupyter">&#x2B07; Download .ipynb</a>
+            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_03_Algorithms.ipynb" target="_blank" rel="noopener">GitHub</a>
             
           </div>
         </div>
@@ -155,7 +182,8 @@
           <div class="links">
             <a class="btn btn-colab" href="https://colab.research.google.com/github/brendanpshea/programming_problem_solving/blob/main/Java_04_Methods.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             <a class="btn btn-game" href="https://brendanpshea.github.io/LotRD/?set=java_04_functions.json" target="_blank" rel="noopener" title="Practice in Loop of the Recursive Dragon: Methods, Strings &amp; Recursion">&#x1F409; Practice: Methods, Strings &amp; Recursion</a>
-            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_04_Methods.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-plain" href="Java_04_Methods.ipynb" download="Java_04_Methods.ipynb" title="Download to open in VS Code or Jupyter">&#x2B07; Download .ipynb</a>
+            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_04_Methods.ipynb" target="_blank" rel="noopener">GitHub</a>
             
           </div>
         </div>
@@ -168,7 +196,8 @@
           <div class="links">
             <a class="btn btn-colab" href="https://colab.research.google.com/github/brendanpshea/programming_problem_solving/blob/main/Java_05_RobustData.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             <a class="btn btn-game" href="https://brendanpshea.github.io/LotRD/?set=java_05_cast_null_import.json" target="_blank" rel="noopener" title="Practice in Loop of the Recursive Dragon: Casts, Null &amp; Imports">&#x1F409; Practice: Casts, Null &amp; Imports</a>
-            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_05_RobustData.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-plain" href="Java_05_RobustData.ipynb" download="Java_05_RobustData.ipynb" title="Download to open in VS Code or Jupyter">&#x2B07; Download .ipynb</a>
+            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_05_RobustData.ipynb" target="_blank" rel="noopener">GitHub</a>
             
           </div>
         </div>
@@ -181,7 +210,8 @@
           <div class="links">
             <a class="btn btn-colab" href="https://colab.research.google.com/github/brendanpshea/programming_problem_solving/blob/main/Java_06_Collections.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             <a class="btn btn-game" href="https://brendanpshea.github.io/LotRD/?set=java_06_collections.json" target="_blank" rel="noopener" title="Practice in Loop of the Recursive Dragon: Collections: Lists, Sets and Maps">&#x1F409; Practice: Collections: Lists, Sets and Maps</a>
-            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_06_Collections.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-plain" href="Java_06_Collections.ipynb" download="Java_06_Collections.ipynb" title="Download to open in VS Code or Jupyter">&#x2B07; Download .ipynb</a>
+            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_06_Collections.ipynb" target="_blank" rel="noopener">GitHub</a>
             
           </div>
         </div>
@@ -194,7 +224,8 @@
           <div class="links">
             <a class="btn btn-colab" href="https://colab.research.google.com/github/brendanpshea/programming_problem_solving/blob/main/Java_07_IntroOOP.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             <a class="btn btn-game" href="https://brendanpshea.github.io/LotRD/?set=java_07_oop.json" target="_blank" rel="noopener" title="Practice in Loop of the Recursive Dragon: Objects and Classes">&#x1F409; Practice: Objects and Classes</a>
-            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_07_IntroOOP.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-plain" href="Java_07_IntroOOP.ipynb" download="Java_07_IntroOOP.ipynb" title="Download to open in VS Code or Jupyter">&#x2B07; Download .ipynb</a>
+            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_07_IntroOOP.ipynb" target="_blank" rel="noopener">GitHub</a>
             
           </div>
         </div>
@@ -207,7 +238,8 @@
           <div class="links">
             <a class="btn btn-colab" href="https://colab.research.google.com/github/brendanpshea/programming_problem_solving/blob/main/Java_08_Inheritance.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             <a class="btn btn-game" href="https://brendanpshea.github.io/LotRD/?set=java_08_inheritance.json" target="_blank" rel="noopener" title="Practice in Loop of the Recursive Dragon: Inheritance and Polymorphism">&#x1F409; Practice: Inheritance and Polymorphism</a>
-            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_08_Inheritance.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-plain" href="Java_08_Inheritance.ipynb" download="Java_08_Inheritance.ipynb" title="Download to open in VS Code or Jupyter">&#x2B07; Download .ipynb</a>
+            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_08_Inheritance.ipynb" target="_blank" rel="noopener">GitHub</a>
             
           </div>
         </div>
@@ -220,7 +252,8 @@
           <div class="links">
             <a class="btn btn-colab" href="https://colab.research.google.com/github/brendanpshea/programming_problem_solving/blob/main/Java_09_Exceptions.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             <a class="btn btn-game" href="https://brendanpshea.github.io/LotRD/?set=java_09_exceptions.json" target="_blank" rel="noopener" title="Practice in Loop of the Recursive Dragon: Exceptions">&#x1F409; Practice: Exceptions</a>
-            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_09_Exceptions.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-plain" href="Java_09_Exceptions.ipynb" download="Java_09_Exceptions.ipynb" title="Download to open in VS Code or Jupyter">&#x2B07; Download .ipynb</a>
+            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_09_Exceptions.ipynb" target="_blank" rel="noopener">GitHub</a>
             
           </div>
         </div>
@@ -233,7 +266,8 @@
           <div class="links">
             <a class="btn btn-colab" href="https://colab.research.google.com/github/brendanpshea/programming_problem_solving/blob/main/Java_10_Lambdas_Streams.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             <a class="btn btn-game" href="https://brendanpshea.github.io/LotRD/?set=java_10_streams.json" target="_blank" rel="noopener" title="Practice in Loop of the Recursive Dragon: Lambdas &amp; Streams">&#x1F409; Practice: Lambdas &amp; Streams</a>
-            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_10_Lambdas_Streams.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-plain" href="Java_10_Lambdas_Streams.ipynb" download="Java_10_Lambdas_Streams.ipynb" title="Download to open in VS Code or Jupyter">&#x2B07; Download .ipynb</a>
+            <a class="btn btn-plain" href="https://github.com/brendanpshea/programming_problem_solving/blob/main/Java_10_Lambdas_Streams.ipynb" target="_blank" rel="noopener">GitHub</a>
             
           </div>
         </div>
