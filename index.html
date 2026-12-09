@@ -73,6 +73,9 @@
       border-radius: 8px; text-decoration: none; color: var(--text); font-size: .9rem;
     }
     ul.cases a:hover { border-color: var(--accent); }
+    ul.scorm { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .15rem .8rem; margin-top: .6rem; }
+    ul.scorm a { text-decoration: none; }
+    ul.scorm a:hover { text-decoration: underline; }
     .cs-num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .25rem; }
 
     footer { color: var(--muted); font-size: .85rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
@@ -344,6 +347,29 @@
         <li><a href="case%20studies/PDFs/case_study_11_science.pdf" target="_blank" rel="noopener"><span class="cs-num">11</span> Science</a></li>
         <li><a href="case%20studies/PDFs/case_study_12_bugs.pdf" target="_blank" rel="noopener"><span class="cs-num">12</span> Bugs</a></li>
     </ul>
+  </section>
+
+  <section>
+    <details class="local">
+      <summary>For instructors: LMS (SCORM) packages of the practice sets</summary>
+      <p style="color:inherit;margin-top:0">Each unit's Loop of the Recursive Dragon set is available as a SCORM 1.2 package for your LMS. The packages are built and used in D2L/Brightspace, and as standard SCORM 1.2 they should also work in Canvas, Moodle and Blackboard. A package opens straight onto its set and is graded <strong>all or nothing</strong>: nothing goes to the gradebook until the student clears the set, then it reports 100 and &ldquo;completed&rdquo;. A grade never goes down, even after a re-upload or on a new device. Students need no account. Give each package its own grade item out of 100. (The website's ranks and spaced review are left out of these packages.)</p>
+      <ul class="scorm">
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-00-hour-of-java-scorm.zip"><span class="cs-num">0</span> Hour of Java</a></li>
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-01-basics-scorm.zip"><span class="cs-num">1</span> Java Basics</a></li>
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-02-control-scorm.zip"><span class="cs-num">2</span> Control Flow</a></li>
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-03-algorithms-scorm.zip"><span class="cs-num">3</span> Algorithms</a></li>
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-04-functions-scorm.zip"><span class="cs-num">4</span> Methods, Strings &amp; Recursion</a></li>
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-05-cast-null-import-scorm.zip"><span class="cs-num">5</span> Casts, Null &amp; Imports</a></li>
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-06-collections-scorm.zip"><span class="cs-num">6</span> Collections</a></li>
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-07-oop-scorm.zip"><span class="cs-num">7</span> Objects and Classes</a></li>
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-08-inheritance-scorm.zip"><span class="cs-num">8</span> Inheritance and Polymorphism</a></li>
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-09-exceptions-scorm.zip"><span class="cs-num">9</span> Exceptions</a></li>
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-10-streams-scorm.zip"><span class="cs-num">10</span> Lambdas &amp; Streams</a></li>
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-11-gui-scorm.zip"><span class="cs-num">11</span> GUIs &amp; Event-Driven Programming</a></li>
+        <li><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/lotrd-java-12-workflow-scorm.zip"><span class="cs-num">12</span> Git, Testing &amp; Working with AI</a></li>
+      </ul>
+      <p><a href="https://github.com/brendanpshea/LotRD/releases/latest/download/java-scorm-all.zip">All 13 packages in one .zip</a> &middot; <a href="https://github.com/brendanpshea/LotRD/tree/main/SCORM" target="_blank" rel="noopener">How they are built</a></p>
+    </details>
   </section>
 
   <footer>
