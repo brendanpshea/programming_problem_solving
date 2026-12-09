@@ -286,7 +286,7 @@ This case study explores the art of \keyterm{input validation}---checking that d
 Understanding security requires understanding how attackers think. Let's examine some landmark incidents that shaped our understanding of input validation.
 
 \begin{historybox}[The Morris Worm (1988)]
-Robert Morris, a Cornell graduate student and son of a chief scientist at the NSA, released a self-replicating program intended to gauge the size of the Internet. It exploited buffer overflows in the \texttt{fingerd} and \texttt{sendmail} programs---services that blindly copied user input without checking its length. The worm spread faster than anticipated, reinfecting machines and consuming resources until systems ground to a halt. Morris was fined \$10,050, sentenced to probation, and required to perform community service. He later became a professor at MIT. The incident led to the creation of CERT (Computer Emergency Response Team), the first organization dedicated to coordinating responses to security incidents.
+Robert Morris, a Cornell graduate student and son of a chief scientist at the NSA, released a self-replicating program intended to gauge the size of the Internet. It exploited a buffer overflow in the \texttt{fingerd} service, which blindly copied user input without checking its length, along with a debug feature in \texttt{sendmail} and weak passwords. The worm spread faster than anticipated, reinfecting machines and consuming resources until systems ground to a halt. Morris was fined \$10,050, sentenced to probation, and required to perform community service. He later became a professor at MIT. The incident led to the creation of CERT (Computer Emergency Response Team), the first organization dedicated to coordinating responses to security incidents.
 \end{historybox}
 
 \begin{historybox}[SQL Injection Attacks (2000s--Present)]
@@ -437,10 +437,10 @@ Similar to SQL injection, \keyterm{command injection} occurs when user input is 
 \begin{javacode}[Vulnerable: Command Injection]
 String filename = scanner.nextLine();
 // DANGEROUS: User input in system command
-Runtime.getRuntime().exec("ls " + filename);
+new ProcessBuilder("sh", "-c", "ls " + filename).start();
 
 // Attacker enters: "file.txt; rm -rf /"
-// Command becomes: ls file.txt; rm -rf /
+// The shell runs: ls file.txt; rm -rf /
 // Second command deletes everything!
 \end{javacode}
 
@@ -695,7 +695,7 @@ The cost of implementing these practices is small compared to the cost of a brea
     
     \item[Integer Overflow] When arithmetic exceeds a type's maximum value and wraps around, potentially causing logic errors.
     
-    \item[Morris Worm] The 1988 self-replicating program that exploited buffer overflows and brought down much of the Internet.
+    \item[Morris Worm] The 1988 self-replicating program that exploited a buffer overflow and other flaws and slowed or crashed a large share of the early Internet.
     
     \item[Parameterized Query] A database query where user input is passed as parameters rather than concatenated into the query string.
     

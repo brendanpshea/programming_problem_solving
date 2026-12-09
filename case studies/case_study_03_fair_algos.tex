@@ -403,7 +403,7 @@ In 2016, researchers including Jon Kleinberg, Sendhil Mullainathan, and Manish R
     \item \textbf{Equal false negative rates}: The rate of incorrectly missing someone who is high-risk should be equal across groups.
 \end{enumerate}
 
-The only exception is when base rates are identical across groups---for instance, if men and women actually defaulted on loans at exactly the same rate. In the real world, base rates often differ (for complex historical and social reasons), making perfect fairness by all measures impossible.
+The main exceptions are a perfect predictor or identical base rates across groups---for instance, if men and women actually defaulted on loans at exactly the same rate. In the real world, base rates often differ (for complex historical and social reasons), making perfect fairness by all measures impossible.
 \end{historybox}
 
 This impossibility forces us to make choices. Which type of fairness matters most in a given context? The answer depends on values, not just mathematics. In criminal justice, incorrectly labeling someone as high-risk (a false positive) means they might stay in jail awaiting trial. Incorrectly labeling someone as low-risk (a false negative) means they might commit another crime. Which error is worse? That's an ethical question, not a technical one.
@@ -457,7 +457,7 @@ Who is responsible when an algorithm causes harm? This question has no easy answ
 
 Many modern machine learning systems are \keyterm{black boxes}---their internal workings are too complex for humans to interpret. A deep neural network might have millions of parameters, and no one can explain exactly why it made a particular decision. This creates a tension between accuracy (complex models often perform better) and \keyterm{explainability} (simpler models are easier to understand and audit).
 
-Some jurisdictions now require \keyterm{algorithmic transparency}. The European Union's General Data Protection Regulation (GDPR) includes a ``right to explanation''---individuals can demand to know the logic behind automated decisions that significantly affect them. But what counts as an adequate explanation remains contested.
+Some jurisdictions now require \keyterm{algorithmic transparency}. The European Union's General Data Protection Regulation (GDPR) includes provisions on automated decision-making that are often described as a ``right to explanation''---individuals can contest decisions made solely by automated means that significantly affect them and may ask for meaningful information about the logic involved. But what counts as an adequate explanation remains contested, and legal scholars still debate how far the right extends.
 
 \subsection{Algorithmic Auditing}
 

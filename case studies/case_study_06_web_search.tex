@@ -211,7 +211,7 @@
 %---------- INTRODUCTION ----------%
 \section*{Introduction}
 
-Type a question into Google. In roughly half a second, you receive results drawn from hundreds of billions of web pages. The scale is staggering: if you could check one web page per second, it would take you over 15,000 years to examine what Google searches in 0.5 seconds.
+Type a question into Google. In roughly half a second, you receive results drawn from hundreds of billions of web pages. The scale is staggering: if you could check one web page per second, it would take you over 12,000 years to examine what Google searches in 0.5 seconds.
 
 How is this possible? The answer involves clever data structures, distributed computing across millions of servers, and an algorithm invented by two Stanford graduate students that revolutionized how we think about information. Understanding web search illuminates fundamental concepts in computer science: indexing, graph algorithms, parallel processing, and the trade-offs between storage and computation.
 
@@ -220,7 +220,7 @@ This case study traces the journey of a search query---from the moment you press
 \begin{conceptbox}[The Scale of the Problem]
 \begin{itemize}[leftmargin=*, itemsep=2pt]
     \item The indexed web contains over \textbf{400 billion pages}
-    \item Google processes over \textbf{8.5 billion searches per day}
+    \item Google processes over \textbf{13 billion searches per day} (Google reports more than 5 trillion per year)
     \item Average response time: \textbf{less than 0.5 seconds}
     \item Google operates \textbf{millions of servers} across 40+ data centers worldwide
 \end{itemize}
@@ -231,7 +231,7 @@ The fundamental insight: you don't actually search the web---you search \textit{
 \section{Before Google: The Search Problem}
 
 \begin{historybox}[The Early Days of Web Search]
-The first web search tool, ``Wandex,'' appeared in 1993, created by Matthew Gray at MIT. Early search engines like AltaVista (1995), Lycos (1994), and Yahoo! (originally a hand-curated directory) helped users navigate the growing web. But they shared a fundamental problem: as the web exploded in size, search quality collapsed.
+One of the first web search tools, ``Wandex,'' appeared in 1993, built from the World Wide Web Wanderer crawler created by Matthew Gray at MIT. Early search engines like AltaVista (1995), Lycos (1994), and Yahoo! (originally a hand-curated directory) helped users navigate the growing web. But they shared a fundamental problem: as the web exploded in size, search quality collapsed.
 
 These engines primarily matched keywords---if your page contained the words a user searched for, it appeared in results. Website owners quickly learned to stuff invisible keywords into their pages (``keyword stuffing''), and search results became polluted with spam and irrelevant content. By the late 1990s, finding useful information felt like searching for a needle in an exponentially growing haystack.
 \end{historybox}
@@ -437,10 +437,10 @@ The damping factor $d$ represents the probability that a ``random surfer'' click
 ]
 
 % Pages with different PageRanks (size indicates rank)
-\node[page=cssecondary!30, minimum size=22mm] (a) at (0,0) {A\newline PR: 0.38};
-\node[page=cstertiary!30, minimum size=16mm] (b) at (3,1.5) {B\newline PR: 0.20};
-\node[page=csaccent!30, minimum size=12mm] (c) at (3,-1.5) {C\newline PR: 0.15};
-\node[page=cswarm!30, minimum size=14mm] (d) at (6,0) {D\newline PR: 0.18};
+\node[page=cssecondary!30, minimum size=22mm] (a) at (0,0) {A\newline PR: 0.47};
+\node[page=cstertiary!30, minimum size=13mm] (b) at (3,1.5) {B\newline PR: 0.14};
+\node[page=csaccent!30, minimum size=13mm] (c) at (3,-1.5) {C\newline PR: 0.14};
+\node[page=cswarm!30, minimum size=16mm] (d) at (6,0) {D\newline PR: 0.25};
 
 % Links
 \draw[arrow] (b) -- (a);
@@ -644,7 +644,7 @@ The question is no longer just ``which pages match your query?'' but ``what do y
 
     \item \textbf{Filter Bubbles:} Google personalizes results based on your search history and behavior. You might see different results than someone else searching the same query. What are the benefits and dangers of personalization? How might it affect political discourse or access to diverse viewpoints?
 
-    \item \textbf{Search Monopoly:} Google handles over 90\% of web searches worldwide. What are the implications of one company controlling how most humans find information? Should search engines be regulated like utilities? What would meaningful competition look like?
+    \item \textbf{Search Monopoly:} Google handles roughly 90\% of web searches worldwide. What are the implications of one company controlling how most humans find information? Should search engines be regulated like utilities? What would meaningful competition look like?
 
     \item \textbf{The Content Creator's Dilemma:} If AI can summarize a web page so users don't need to visit it, what happens to the websites that created that content? How should content creators be compensated in an age of AI-generated answers? Is this fundamentally different from Google showing snippets?
 

@@ -247,7 +247,7 @@
 %---------- INTRODUCTION ----------%
 \section*{Introduction}
 
-In November 2022, OpenAI released ChatGPT, and within two months, it had 100 million users---the fastest-growing application in history. Suddenly, anyone could have a conversation with an AI that wrote essays, explained concepts, generated code, and engaged in seemingly intelligent dialogue. The age of \keyterm{Large Language Models} (LLMs) had arrived.
+In November 2022, OpenAI released ChatGPT, and within two months, it had 100 million users---what was then the fastest-growing consumer application in history. Suddenly, anyone could have a conversation with an AI that wrote essays, explained concepts, generated code, and engaged in seemingly intelligent dialogue. The age of \keyterm{Large Language Models} (LLMs) had arrived.
 
 But what \textit{is} ChatGPT? How can a computer program write poetry, answer questions about history, and help debug code? The answer is simultaneously simpler and more profound than most people realize. At its core, an LLM is a prediction machine: given some text, it predicts what text should come next. That's it. Yet from this simple principle emerges behavior that looks remarkably like understanding.
 
@@ -281,7 +281,7 @@ Understanding both the power and the limitations is essential for using these to
 
 \textbf{2022}: ChatGPT launches, making LLMs accessible to the public. The conversational interface transforms how people interact with AI.
 
-\textbf{2023--Present}: Rapid proliferation---GPT-4, Claude, Gemini, Llama, Mistral. LLMs become embedded in search engines, productivity tools, and countless applications.
+\textbf{2023--Present}: Rapid proliferation---GPT-4, Claude, Gemini, Llama, Mistral, DeepSeek, and many more. Newer ``reasoning'' models and coding agents follow. LLMs become embedded in search engines, productivity tools, and countless applications.
 \end{historybox}
 
 The key insight of modern LLMs is that \textit{scale matters}. Larger models trained on more data don't just perform incrementally better---they exhibit qualitatively new capabilities. A model with 1 billion parameters might struggle with basic reasoning; one with 100 billion parameters might solve complex problems. This ``scaling law'' has driven the race to build ever-larger models.
@@ -553,7 +553,7 @@ The gleaming AI interfaces obscure this global supply chain of human labor.
 
 LLMs are trained on text scraped from the internet, much of it copyrighted: news articles, books, academic papers, personal blogs, code repositories. Authors and publishers have filed lawsuits arguing this constitutes copyright infringement.
 
-The questions are genuinely difficult: Is training on copyrighted text ``fair use''? Can a model that has ``learned'' from a book reproduce substantial portions? If an LLM writes in a distinctive author's style (having trained on their work), who owns that output? These cases are working through courts worldwide.
+The questions are genuinely difficult: Is training on copyrighted text ``fair use''? Can a model that has ``learned'' from a book reproduce substantial portions? If an LLM writes in a distinctive author's style (having trained on their work), who owns that output? These cases are working through courts worldwide, and early rulings have been mixed: for example, in 2025 a U.S. judge found that training on lawfully obtained books was fair use but that building a library from pirated copies was not, and Anthropic later agreed to a \$1.5 billion settlement with authors.
 
 \subsection{Environmental Impact}
 
@@ -583,11 +583,11 @@ Training large models consumes enormous computational resources---and electricit
 \end{tikzpicture}
 \end{center}
 
-Running inference (generating responses) also consumes energy. Every ChatGPT query uses roughly 10 times the energy of a Google search. Multiply by billions of queries, and the climate impact is significant.
+Running inference (generating responses) also consumes energy. Early estimates suggested a ChatGPT query used roughly 10 times the energy of a Google search; newer figures from AI companies put a typical text query much lower, though estimates vary widely with model size and query length. Multiply by billions of queries (plus longer ``reasoning'' and agentic tasks that use far more computation per request), and the aggregate energy demand is significant.
 
 \subsection{Concentration of Power}
 
-Building frontier LLMs requires billions of dollars in compute, access to massive datasets, and teams of hundreds of researchers. Only a handful of companies---OpenAI, Google, Anthropic, Meta, a few others---can compete at the frontier. This concentrates enormous power over a transformative technology in few hands.
+Building frontier LLMs requires billions of dollars in compute, access to massive datasets, and teams of hundreds of researchers. Only a handful of companies---OpenAI, Google, Anthropic, Meta, and a few others (including some Chinese labs)---can compete at the frontier. This concentrates enormous power over a transformative technology in few hands.
 
 These companies decide what the models can and cannot do, what values they embody, and who gets access. Decisions made in San Francisco boardrooms shape how billions of people interact with information.
 
@@ -610,7 +610,7 @@ The previous sections described what we know with reasonable confidence about ho
 
 \subsection{From Chatbots to Agents}
 
-LLMs began as text generators, but they're increasingly being incorporated into \keyterm{agents}---systems that can take actions in the world. An LLM agent might browse the web, write and execute code, send emails, book appointments, or control other software. Projects like AutoGPT, LangChain agents, and Claude's computer use represent early steps toward AI systems that don't just respond but \textit{act}.
+LLMs began as text generators, but they're increasingly being incorporated into \keyterm{agents}---systems that can take actions in the world. An LLM agent might browse the web, write and execute code, send emails, book appointments, or control other software. Projects like AutoGPT, LangChain agents, computer-use tools, and AI coding agents represent steps toward AI systems that don't just respond but \textit{act}.
 
 This raises new questions. A chatbot that gives bad advice is problematic; an agent that takes bad actions could cause direct harm. How much autonomy should AI agents have? What safeguards are needed? How do we maintain meaningful human oversight as agents become more capable? These are active areas of research with no consensus answers.
 
@@ -619,7 +619,7 @@ This raises new questions. A chatbot that gives bad advice is problematic; an ag
 Perhaps the deepest debate concerns what LLMs \textit{are}---or aren't. Consider several positions:
 
 \begin{conceptbox}[The Debate Over Understanding]
-\textbf{The skeptical view:} LLMs are ``stochastic parrots'' (a term from researchers Emily Bender and Timnit Gebru)---sophisticated pattern-matchers that produce plausible text without any genuine understanding. They manipulate symbols without grasping meaning, like someone following Chinese translation rules without knowing Chinese (philosopher John Searle's famous ``Chinese Room'' argument).
+\textbf{The skeptical view:} LLMs are ``stochastic parrots'' (a term from a 2021 paper by Emily Bender, Timnit Gebru, and colleagues)---sophisticated pattern-matchers that produce plausible text without any genuine understanding. They manipulate symbols without grasping meaning, like someone following Chinese translation rules without knowing Chinese (philosopher John Searle's famous ``Chinese Room'' argument).
 
 \textbf{The moderate view:} LLMs have developed genuine but limited competencies. They've learned something real about language, reasoning, and world knowledge---but this falls short of human understanding. They might have ``functional understanding'' for specific tasks without general comprehension.
 

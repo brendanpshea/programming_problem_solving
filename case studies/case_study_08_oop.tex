@@ -321,7 +321,7 @@ BEGIN
     PROCEDURE dock;
     BEGIN
         speed := 0;
-        ! Ship stops when docked
+        ! Ship stops when docked;
     END;
     
     PROCEDURE loadCargo(amount);
@@ -536,9 +536,9 @@ Java hasn't stood still. Recent versions have introduced features that respond t
 
 \subsection{Records: Data Without Boilerplate}
 
-Sometimes you just want a class that holds data. Traditional Java required writing constructors, getters, \texttt{equals()}, \texttt{hashCode()}, and \texttt{toString()}---tedious boilerplate. \keyterm{Records} (Java 14+) generate all of this automatically:
+Sometimes you just want a class that holds data. Traditional Java required writing constructors, getters, \texttt{equals()}, \texttt{hashCode()}, and \texttt{toString()}---tedious boilerplate. \keyterm{Records} (Java 16+) generate all of this automatically:
 
-\begin{javacode}[Records: Concise Data Classes (Java 14+)]
+\begin{javacode}[Records: Concise Data Classes (Java 16+)]
 // Old way: ~30 lines of boilerplate
 public class Point {
     private final int x;
@@ -557,7 +557,7 @@ Point p = new Point(3, 4);
 System.out.println(p.x());  // 3
 \end{javacode}
 
-Records are immutable by default---a nod toward functional programming's emphasis on unchanging data.
+Records are immutable (their fields are final)---a nod toward functional programming's emphasis on unchanging data.
 
 \subsection{Sealed Classes: Controlled Inheritance}
 
