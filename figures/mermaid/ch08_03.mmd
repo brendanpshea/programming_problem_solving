@@ -1,0 +1,24 @@
+flowchart LR
+    REF["PixarCharacter c"]
+
+    subgraph Objects in Memory
+        TOY["Toy object<br/>(Woody)"]
+        MON["Monster object<br/>(Sulley)"]
+        HERO["Superhero object<br/>(Mr. Incredible)"]
+    end
+
+    REF -->|"c.perform() →"| TOY
+    REF -.->|"c.perform() →"| MON
+    REF -.->|"c.perform() →"| HERO
+
+    TOY -->|"runs"| T_PERF["Toy.perform()<br/>cowboy quick-draw"]
+    MON -->|"runs"| M_PERF["Monster.perform()<br/>terrifying roar"]
+    HERO -->|"runs"| H_PERF["Superhero.perform()<br/>demonstrates power"]
+
+    style REF fill:#ffe0b2,stroke:#e65100
+    style TOY fill:#bbdefb,stroke:#1976d2
+    style MON fill:#f8bbd0,stroke:#c2185b
+    style HERO fill:#c8e6c9,stroke:#388e3c
+    style T_PERF fill:#e3f2fd,stroke:#90caf9
+    style M_PERF fill:#fce4ec,stroke:#f48fb1
+    style H_PERF fill:#e8f5e9,stroke:#a5d6a7

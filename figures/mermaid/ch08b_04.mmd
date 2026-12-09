@@ -1,0 +1,20 @@
+classDiagram
+    Client <|-- StrengthClient
+    Client <|-- CardioClient
+    class Client {
+      - String name
+      - int experience
+      + Client(String,int)
+      + getName() String
+      + getExperience() int
+      + planForToday() String
+      + checkIn() void
+    }
+    class StrengthClient {
+      - String favoriteLift
+      + planForToday() String
+    }
+    class CardioClient {
+      - int targetMinutes
+      + planForToday() String
+    }

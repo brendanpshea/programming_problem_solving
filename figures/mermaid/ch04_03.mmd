@@ -1,0 +1,16 @@
+flowchart TD
+    A(["countdown(3)"]) --> B{"Is 3 <= 0?"}
+    B -->|No| C["Print 3"]
+    C --> D(["countdown(2)"])
+    D --> E{"Is 2 <= 0?"}
+    E -->|No| F["Print 2"]
+    F --> G(["countdown(1)"])
+    G --> H{"Is 1 <= 0?"}
+    H -->|No| I["Print 1"]
+    I --> J(["countdown(0)"])
+    J --> K{"Is 0 <= 0?"}
+    K -->|Yes| L["Print 'Burgers ready!'"]
+    L --> M["Return"]
+    M -.->|"returns to"| G
+    G -.->|"returns to"| D
+    D -.->|"returns to"| A

@@ -1,0 +1,18 @@
+graph LR
+    BYTE["byte<br/><i>8 bits</i>"] -->|automatic| SHORT["short<br/><i>16 bits</i>"]
+    SHORT -->|automatic| INT["int<br/><i>32 bits</i>"]
+    INT -->|automatic| LONG["long<br/><i>64 bits</i>"]
+    LONG -->|automatic| FLOAT["float<br/><i>32 bits</i>"]
+    FLOAT -->|automatic| DOUBLE["double<br/><i>64 bits</i>"]
+
+    DOUBLE -.->|"cast needed<br/>(int) x"| INT
+    LONG -.->|"cast needed"| INT
+    DOUBLE -.->|"cast needed"| LONG
+    INT -.->|"cast needed"| SHORT
+
+    style BYTE fill:#e1bee7,stroke:#7b1fa2
+    style SHORT fill:#ce93d8,stroke:#7b1fa2
+    style INT fill:#bbdefb,stroke:#1976d2
+    style LONG fill:#90caf9,stroke:#1976d2
+    style FLOAT fill:#c8e6c9,stroke:#388e3c
+    style DOUBLE fill:#a5d6a7,stroke:#388e3c

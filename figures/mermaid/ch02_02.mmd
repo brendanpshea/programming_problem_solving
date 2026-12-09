@@ -1,0 +1,18 @@
+graph TD
+    K[Program Starts] --> L{First Condition}
+    L -->|True| M[Execute Block 1]
+    L -->|False| N{Second Condition}
+    N -->|True| O[Execute Block 2]
+    N -->|False| P{Third Condition}
+    P -->|True| Q[Execute Block 3]
+    P -->|False| R[Execute else Block]
+    M --> S[Continue]
+    O --> S
+    Q --> S
+    R --> S
+
+
+
+    style L fill:#e1f5fe
+    style N fill:#e1f5fe
+    style P fill:#e1f5fe

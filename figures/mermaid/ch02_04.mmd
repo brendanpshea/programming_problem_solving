@@ -1,0 +1,9 @@
+graph TD
+    G1[Initialize: i = 0] --> G2{Condition: i < array.length}
+    G2 -->|True| G3[Execute Loop Body]
+    G3 --> G4[Increment: i++]
+    G4 --> G2
+    G2 -->|False| G5[Exit Loop]
+
+    style G2 fill:#e1f5fe
+    style G3 fill:#c8e6c9

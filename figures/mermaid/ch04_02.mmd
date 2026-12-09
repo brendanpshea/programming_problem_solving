@@ -1,0 +1,17 @@
+flowchart TB
+    subgraph main["main() scope"]
+        A["int original = 42"]
+        B["calls tryToChange(original)"]
+        C["original is still 42"]
+    end
+
+    subgraph method["tryToChange() scope"]
+        D["int value = 42 (copy)"]
+        E["value = 999"]
+        F["method ends, value disappears"]
+    end
+
+    A --> B
+    B -->|"copy value 42"| D
+    D --> E --> F
+    F -->|"return to main"| C

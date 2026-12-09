@@ -1,0 +1,11 @@
+classDiagram
+    class Movement {
+      <<abstract>>
+      - String name
+      + Movement(String)
+      + warmup() void
+      + getName() String
+      + perform() void*
+    }
+    Movement <|-- PlyoJump
+    Movement <|-- IsometricHold

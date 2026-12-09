@@ -1,0 +1,9 @@
+flowchart TD
+    A([Start]) --> B[Set total = 0]
+    B --> C[Set index = 0]
+    C --> D{Is index < array length?}
+    D -->|No| E[/Print total/]
+    E --> F([End])
+    D -->|Yes| G[Add array at index to total]
+    G --> H[Add 1 to index]
+    H --> D

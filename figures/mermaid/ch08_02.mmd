@@ -1,0 +1,16 @@
+flowchart TD
+    A(["new Toy(name, movie, catchphrase, owner)"]) --> B["Toy constructor begins"]
+    B --> C["super(name, movie, catchphrase)"]
+    C --> D["PixarCharacter constructor begins"]
+    D --> E["this.name = name"]
+    E --> F["this.movie = movie"]
+    F --> G["this.catchphrase = catchphrase"]
+    G --> H["PixarCharacter constructor ends"]
+    H --> I["Back in Toy constructor"]
+    I --> J["this.owner = owner"]
+    J --> K(["Toy object fully initialized ✅"])
+
+    style A fill:#ffe0b2,stroke:#e65100
+    style D fill:#bbdefb,stroke:#1976d2
+    style H fill:#bbdefb,stroke:#1976d2
+    style K fill:#c8e6c9,stroke:#388e3c

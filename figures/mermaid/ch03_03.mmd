@@ -1,0 +1,13 @@
+flowchart TD
+    A([Start]) --> B[/Read department code/]
+    B --> C{department code?}
+    C -->|PARKS| D[Print Floor 3 info]
+    C -->|PLANNING| E[Print Floor 2 info]
+    C -->|HEALTH| F[Print Floor 4 info]
+    C -->|PERMITS or LICENSES| G[Print Floor 1 info]
+    C -->|other| H[Print 'check directory']
+    D --> I([End])
+    E --> I
+    F --> I
+    G --> I
+    H --> I

@@ -1,0 +1,168 @@
+classDiagram
+    class Iterable {
+        <<interface>>
+        +iterator() Iterator
+        +forEach(Consumer)
+    }
+
+    class Collection {
+        <<interface>>
+        +add(E) boolean
+        +remove(Object) boolean
+        +contains(Object) boolean
+        +size() int
+        +isEmpty() boolean
+        +clear()
+        +toArray() Object[]
+    }
+
+    class List {
+        <<interface>>
+        +get(int) E
+        +set(int, E) E
+        +add(int, E)
+        +remove(int) E
+        +indexOf(Object) int
+        +subList(int, int) List
+    }
+
+    class Set {
+        <<interface>>
+        +add(E) boolean
+        +remove(Object) boolean
+        +contains(Object) boolean
+    }
+
+    class Queue {
+        <<interface>>
+        +offer(E) boolean
+        +poll() E
+        +peek() E
+        +element() E
+        +remove() E
+    }
+
+    class Deque {
+        <<interface>>
+        +addFirst(E)
+        +addLast(E)
+        +removeFirst() E
+        +removeLast() E
+        +push(E)
+        +pop() E
+    }
+
+    class ArrayList {
+        +ArrayList()
+        +ArrayList(int capacity)
+        +ensureCapacity(int)
+        +trimToSize()
+    }
+
+    class LinkedList {
+        +LinkedList()
+        +addFirst(E)
+        +addLast(E)
+        +removeFirst() E
+        +removeLast() E
+    }
+
+    class Vector {
+        +Vector()
+        +Vector(int capacity)
+        +capacity() int
+    }
+
+    class Stack {
+        +push(E) E
+        +pop() E
+        +peek() E
+        +empty() boolean
+    }
+
+    class HashSet {
+        +HashSet()
+        +HashSet(int capacity)
+    }
+
+    class LinkedHashSet {
+        +LinkedHashSet()
+        +LinkedHashSet(int capacity)
+    }
+
+    class TreeSet {
+        +TreeSet()
+        +TreeSet(Comparator)
+        +first() E
+        +last() E
+        +headSet(E) SortedSet
+    }
+
+    class PriorityQueue {
+        +PriorityQueue()
+        +PriorityQueue(Comparator)
+    }
+
+    class ArrayDeque {
+        +ArrayDeque()
+        +ArrayDeque(int capacity)
+    }
+
+    class Map {
+        <<interface>>
+        +put(K, V) V
+        +get(Object) V
+        +remove(Object) V
+        +containsKey(Object) boolean
+        +keySet() Set
+        +values() Collection
+        +entrySet() Set
+    }
+
+    class HashMap {
+        +HashMap()
+        +HashMap(int capacity)
+    }
+
+    class LinkedHashMap {
+        +LinkedHashMap()
+        +LinkedHashMap(int capacity)
+    }
+
+    class TreeMap {
+        +TreeMap()
+        +TreeMap(Comparator)
+        +firstKey() K
+        +lastKey() K
+    }
+
+    class Hashtable {
+        +Hashtable()
+        +Hashtable(int capacity)
+    }
+
+    Iterable <|-- Collection
+    Collection <|-- List
+    Collection <|-- Set
+    Collection <|-- Queue
+    Queue <|-- Deque
+
+    List <|.. ArrayList
+    List <|.. LinkedList
+    List <|.. Vector
+    Vector <|-- Stack
+    Deque <|.. LinkedList
+    Deque <|.. ArrayDeque
+
+    Set <|.. HashSet
+    Set <|.. LinkedHashSet
+    Set <|.. TreeSet
+    HashSet <|-- LinkedHashSet
+
+    Queue <|.. PriorityQueue
+
+    Map <|.. HashMap
+    Map <|.. LinkedHashMap
+    Map <|.. TreeMap
+    Map <|.. Hashtable
+    HashMap <|-- LinkedHashMap

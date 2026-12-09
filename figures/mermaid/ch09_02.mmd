@@ -1,0 +1,27 @@
+graph TD
+    A[Throwable] --> B[Error]
+    A --> C[Exception]
+
+    B --> B1[OutOfMemoryError]
+    B --> B2[StackOverflowError]
+    B --> B3[VirtualMachineError]
+
+    C --> D[RuntimeException<br/>Unchecked Exceptions]
+    C --> E[Checked Exceptions]
+
+    D --> D1[NullPointerException]
+    D --> D2[IllegalArgumentException]
+    D --> D3[ArrayIndexOutOfBoundsException]
+    D --> D4[NumberFormatException]
+
+    E --> E1[IOException]
+    E --> E2[SQLException]
+    E --> E3[FileNotFoundException]
+    E --> E4[Custom Banking Exceptions<br/>InsufficientFundsException<br/>AccountFrozenException]
+
+    style A fill:#ffeb3b
+    style B fill:#f44336
+    style C fill:#4caf50
+    style D fill:#ff9800
+    style E fill:#2196f3
+    style E4 fill:#9c27b0

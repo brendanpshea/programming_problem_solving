@@ -1,0 +1,13 @@
+flowchart TD
+    START(["Check a String variable"]) --> NULL{"Is it null?"}
+    NULL -->|Yes| NULLRESULT["NULL<br/>No object exists.<br/>Cannot call any methods."]
+    NULL -->|No| EMPTY{"Is .isEmpty() true?<br/><i>length == 0</i>"}
+    EMPTY -->|Yes| EMPTYRESULT["EMPTY STRING<br/>Object exists but has<br/>zero characters."]
+    EMPTY -->|No| BLANK{"Is .isBlank() true?<br/><i>only whitespace</i>"}
+    BLANK -->|Yes| BLANKRESULT["BLANK STRING<br/>Has characters, but only<br/>spaces/tabs/newlines."]
+    BLANK -->|No| VALID["VALID STRING<br/>Contains at least one<br/>non-whitespace character."]
+
+    style NULLRESULT fill:#ffcdd2,stroke:#c62828
+    style EMPTYRESULT fill:#fff9c4,stroke:#f9a825
+    style BLANKRESULT fill:#fff3e0,stroke:#ef6c00
+    style VALID fill:#c8e6c9,stroke:#388e3c

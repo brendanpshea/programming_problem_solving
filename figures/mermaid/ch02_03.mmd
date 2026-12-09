@@ -1,0 +1,23 @@
+graph TD
+    subgraph "Array Structure"
+        D1["drinks[0] = 'Duff'"]
+        D2["drinks[1] = 'Guinness'"]
+        D3["drinks[2] = 'Wine'"]
+        D4["drinks[3] = 'Soda'"]
+
+        E1["Index: 0"] --> D1
+        E2["Index: 1"] --> D2
+        E3["Index: 2"] --> D3
+        E4["Index: 3"] --> D4
+    end
+
+    subgraph "Array Properties"
+        F1["drinks.length = 4"]
+        F2["First element: drinks[0]"]
+        F3["Last element: drinks[drinks.length - 1]"]
+    end
+
+    style D1 fill:#c8e6c9
+    style D2 fill:#c8e6c9
+    style D3 fill:#c8e6c9
+    style D4 fill:#c8e6c9

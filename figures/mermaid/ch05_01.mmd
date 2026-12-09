@@ -1,0 +1,31 @@
+graph TD
+    JAVA["java"] --> LANG["java.lang<br/><i>auto-imported!</i>"]
+    JAVA --> UTIL["java.util"]
+    JAVA --> IO["java.io"]
+    JAVA --> MATH["java.math"]
+    JAVA --> TIME["java.time"]
+
+    LANG --> String["String"]
+    LANG --> MathC["Math"]
+    LANG --> Integer["Integer"]
+    LANG --> SystemC["System"]
+
+    UTIL --> Scanner["Scanner"]
+    UTIL --> Arrays["Arrays"]
+    UTIL --> Random["Random"]
+    UTIL --> ArrayList["ArrayList"]
+
+    IO --> File["File"]
+    IO --> FileReader["FileReader"]
+
+    MATH --> BigDecimal["BigDecimal"]
+    MATH --> BigInteger["BigInteger"]
+
+    TIME --> LocalDate["LocalDate"]
+    TIME --> LocalTime["LocalTime"]
+
+    style LANG fill:#c8e6c9,stroke:#388e3c
+    style UTIL fill:#bbdefb,stroke:#1976d2
+    style IO fill:#fff9c4,stroke:#f9a825
+    style MATH fill:#f8bbd0,stroke:#c2185b
+    style TIME fill:#e1bee7,stroke:#7b1fa2

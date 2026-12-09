@@ -1,0 +1,10 @@
+graph TD
+    A[Program Starts] --> B{Check Condition}
+    B -->|True| C[Execute Code Block]
+    B -->|False| D[Skip Code Block]
+    C --> E[Continue Program]
+    D --> E[Continue Program]
+
+    style B fill:#e1f5fe
+    style C fill:#c8e6c9
+    style D fill:#ffcdd2

@@ -1,0 +1,14 @@
+classDiagram
+    class Trackable {
+      <<interface>>
+      + name() String
+      + calories() int
+    }
+    class Timed {
+      <<interface>>
+      + minutes() int
+    }
+    Trackable <|.. BattleRope
+    Timed <|.. BattleRope
+    Trackable <|.. HillSprints
+    Timed <|.. HillSprints

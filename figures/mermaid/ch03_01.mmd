@@ -1,0 +1,10 @@
+flowchart TD
+    A([Start]) --> B[Set index = 0]
+    B --> C{Is index < array length?}
+    C -->|No| D[/Print 'Not found'/]
+    D --> E([End])
+    C -->|Yes| F{Does array at index == target?}
+    F -->|Yes| G[/Print 'Found at' index/]
+    G --> E
+    F -->|No| H[Add 1 to index]
+    H --> C

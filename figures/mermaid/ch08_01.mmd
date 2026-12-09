@@ -1,0 +1,39 @@
+classDiagram
+    class PixarCharacter {
+        -String name
+        -String movie
+        -String catchphrase
+        +introduce()
+        +getName() String
+        +getMovie() String
+        +getCatchphrase() String
+    }
+    class Toy {
+        -String owner
+        +getPlayed()
+    }
+    class Monster {
+        -double scareRating
+        +scare()
+        +getScareRating() double
+    }
+    class Superhero {
+        -String power
+        -int strengthLevel
+        +usePower()
+    }
+    class Fish {
+        -String habitat
+        -boolean canTalk
+        +swim()
+    }
+    class Emotion {
+        -String color
+        -int intensity
+        +feel()
+    }
+    PixarCharacter <|-- Toy
+    PixarCharacter <|-- Monster
+    PixarCharacter <|-- Superhero
+    PixarCharacter <|-- Fish
+    PixarCharacter <|-- Emotion

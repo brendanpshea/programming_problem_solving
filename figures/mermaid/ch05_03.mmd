@@ -1,0 +1,35 @@
+graph LR
+    subgraph Primitives
+        int_p["int"]
+        double_p["double"]
+        boolean_p["boolean"]
+        char_p["char"]
+    end
+
+    subgraph Wrapper Objects
+        Integer_w["Integer"]
+        Double_w["Double"]
+        Boolean_w["Boolean"]
+        Character_w["Character"]
+    end
+
+    int_p -->|"Autoboxing<br/>int → Integer"| Integer_w
+    Integer_w -->|"Unboxing<br/>Integer → int"| int_p
+
+    double_p -->|"Autoboxing"| Double_w
+    Double_w -->|"Unboxing"| double_p
+
+    boolean_p -->|"Autoboxing"| Boolean_w
+    Boolean_w -->|"Unboxing"| boolean_p
+
+    char_p -->|"Autoboxing"| Character_w
+    Character_w -->|"Unboxing"| char_p
+
+    style int_p fill:#bbdefb,stroke:#1976d2
+    style double_p fill:#bbdefb,stroke:#1976d2
+    style boolean_p fill:#bbdefb,stroke:#1976d2
+    style char_p fill:#bbdefb,stroke:#1976d2
+    style Integer_w fill:#c8e6c9,stroke:#388e3c
+    style Double_w fill:#c8e6c9,stroke:#388e3c
+    style Boolean_w fill:#c8e6c9,stroke:#388e3c
+    style Character_w fill:#c8e6c9,stroke:#388e3c

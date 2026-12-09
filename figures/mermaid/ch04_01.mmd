@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph main["main()"]
+        A["String name = 'Teddy'"]
+        B["greetCustomer(name)"]
+    end
+
+    subgraph method["greetCustomer(String customer)"]
+        C["customer = 'Teddy'"]
+        D["Print greeting"]
+        E["Method ends"]
+    end
+
+    B -->|"value copied"| C
+    C --> D --> E
+    E -->|"return to caller"| F["Continue in main"]

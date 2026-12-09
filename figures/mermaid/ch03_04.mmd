@@ -1,0 +1,14 @@
+flowchart TD
+    A([Start]) --> B[Set low = 0, high = length - 1]
+    B --> C{Is low <= high?}
+    C -->|No| D[/Print 'Not found'/]
+    D --> E([End])
+    C -->|Yes| F["Calculate mid = (low + high) / 2"]
+    F --> G{Does array at mid == target?}
+    G -->|Yes| H[/Print 'Found at' mid/]
+    H --> E
+    G -->|No| I{Is target < array at mid?}
+    I -->|Yes| J[Set high = mid - 1]
+    I -->|No| K[Set low = mid + 1]
+    J --> C
+    K --> C

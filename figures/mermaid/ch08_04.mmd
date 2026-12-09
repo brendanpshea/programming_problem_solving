@@ -1,0 +1,44 @@
+classDiagram
+    class PixarCharacter {
+        <<abstract>>
+        -String name
+        -String movie
+        +introduce()
+        +perform()* abstract
+        +getName() String
+    }
+    class Quotable {
+        <<interface>>
+        +getQuote() String
+    }
+    class Rescuable {
+        <<interface>>
+        +rescue(who)
+        +canFly() boolean
+    }
+    class Toy {
+        -String owner
+        +perform()
+        +getQuote() String
+        +getPlayed()
+    }
+    class Monster {
+        -double scareRating
+        +perform()
+        +getQuote() String
+        +scare()
+    }
+    class Superhero {
+        -String power
+        +perform()
+        +getQuote() String
+        +rescue(who)
+        +canFly() boolean
+    }
+    PixarCharacter <|-- Toy
+    PixarCharacter <|-- Monster
+    PixarCharacter <|-- Superhero
+    Quotable <|.. Toy
+    Quotable <|.. Monster
+    Quotable <|.. Superhero
+    Rescuable <|.. Superhero

@@ -1,0 +1,12 @@
+graph LR
+    A[Java Source Code<br/>BankAccount.java<br/>VillainAccount.java<br/>MinionAccount.java] --> B[Java Compiler<br/>javac]
+    B --> C[Java Bytecode<br/>BankAccount.class<br/>VillainAccount.class<br/>MinionAccount.class]
+    C --> D[Java Virtual Machine<br/>JVM]
+    D --> E[Class Loader<br/>Loads .class files into memory]
+    E --> F[Bytecode Verifier<br/>Checks code safety]
+    F --> G[Just-In-Time Compiler<br/>Converts to machine code]
+    G --> H[Execution Engine<br/>Runs your program]
+
+    style A fill:#e1f5fe
+    style C fill:#f3e5f5
+    style H fill:#e8f5e8

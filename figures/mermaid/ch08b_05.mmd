@@ -1,0 +1,8 @@
+classDiagram
+    class Trackable {
+      <<interface>>
+      + name() String
+      + calories() int
+    }
+    Trackable <|.. JumpingJacks
+    Trackable <|.. SledPull

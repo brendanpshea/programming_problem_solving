@@ -1,0 +1,9 @@
+classDiagram
+    class Scorable {
+      <<interface>>
+      + name() String
+      + score() int
+    }
+    Scorable <|.. KettlebellSwing
+    Scorable <|.. BearCrawl
+    Scorable <|.. YourCustomClass
