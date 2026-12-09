@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" width="900" height="800">
+  <rect x="0" y="0" width="900" height="800" fill="#ffffff"/>
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 18px; fill: #34495e; font-weight: 600; }
+      .label { font-family: Arial, sans-serif; font-size: 15px; fill: #2c3e50; }
+      .code { font-family: 'Courier New', monospace; font-size: 14px; fill: #2c3e50; }
+      .code-keyword { fill: #8e44ad; font-weight: bold; }
+      .code-class { fill: #e67e22; font-weight: bold; }
+      .code-highlight { fill: #e74c3c; font-weight: bold; }
+      .lambda-box { fill: #d5f4e6; stroke: #27ae60; stroke-width: 3; }
+      .anatomy-box { fill: #e8f4f8; stroke: #3498db; stroke-width: 3; }
+      .usecase-box { fill: #fff9e6; stroke: #f39c12; stroke-width: 2; }
+      .traditional-box { fill: #fadbd8; stroke: #e74c3c; stroke-width: 2; }
+      .memory-label { font-family: Arial, sans-serif; font-size: 13px; fill: #7f8c8d; }
+      .section-title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #2c3e50; }
+      .big-text { font-family: Arial, sans-serif; font-size: 19px; fill: #2c3e50; }
+      .arrow { fill: none; stroke: #3498db; stroke-width: 3; marker-end: url(#arrowhead); }
+      .part-label { font-family: Arial, sans-serif; font-size: 14px; fill: #2980b9; font-weight: bold; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#3498db" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="35" class="title" text-anchor="middle">Lambda Functions (λ)</text>
+  <text x="450" y="62" class="subtitle" text-anchor="middle">A shortcut for writing simple methods</text>
+
+  <!-- What is it -->
+  <rect x="50" y="85" width="800" height="70" rx="8" fill="#f8f9fa" stroke="#95a5a6" stroke-width="2"/>
+  <text x="450" y="115" class="section-title" text-anchor="middle">What is a Lambda?</text>
+  <text x="450" y="142" class="big-text" text-anchor="middle">An unnamed function for quick, one-time operations</text>
+
+  <!-- Lambda Structure -->
+  <rect x="50" y="175" width="800" height="150" class="anatomy-box" rx="8"/>
+  <text x="450" y="205" class="section-title" text-anchor="middle">Lambda Structure</text>
+
+  <text x="450" y="250" class="code" text-anchor="middle" font-size="24">
+    <tspan fill="#8e44ad">(x, y)</tspan>
+    <tspan class="code-highlight"> → </tspan>
+    <tspan fill="#27ae60">x + y</tspan>
+  </text>
+
+  <!-- Part labels with arrows -->
+  <path d="M 340 260 L 340 285" class="arrow"/>
+  <text x="340" y="305" class="part-label" text-anchor="middle">Input</text>
+
+  <path d="M 450 260 L 450 285" class="arrow"/>
+  <text x="450" y="305" class="part-label" text-anchor="middle">Arrow</text>
+
+  <path d="M 560 260 L 560 285" class="arrow"/>
+  <text x="560" y="305" class="part-label" text-anchor="middle">Output</text>
+
+  <!-- Why Use Lambdas -->
+  <text x="450" y="360" class="section-title" text-anchor="middle">Where Lambdas Shine: Sorting a List</text>
+
+  <!-- Traditional Way -->
+  <rect x="50" y="380" width="380" height="185" class="traditional-box" rx="8"/>
+  <text x="240" y="410" class="subtitle" text-anchor="middle" fill="#c0392b" style="fill:#c0392b">Without Lambda (Verbose)</text>
+
+  <text x="70" y="440" class="code"><tspan class="code-class">Collections</tspan>.sort(names, </text>
+  <text x="90" y="460" class="code"><tspan class="code-keyword">new</tspan> <tspan class="code-class">Comparator</tspan>&lt;<tspan class="code-class">String</tspan>&gt;() {</text>
+  <text x="110" y="480" class="code"><tspan class="code-keyword">public int</tspan> compare(</text>
+  <text x="130" y="500" class="code"><tspan class="code-class">String</tspan> a, <tspan class="code-class">String</tspan> b) {</text>
+  <text x="150" y="520" class="code"><tspan class="code-keyword">return</tspan> a.length() - </text>
+  <text x="200" y="540" class="code">b.length();</text>
+  <text x="110" y="555" class="code">}</text>
+  <text x="70" y="555" class="code">});</text>
+
+  <!-- Lambda Way -->
+  <rect x="470" y="380" width="380" height="185" class="lambda-box" rx="8"/>
+  <text x="660" y="410" class="subtitle" text-anchor="middle" fill="#27ae60" style="fill:#27ae60">With Lambda (Clean!)</text>
+
+  <text x="490" y="470" class="code"><tspan class="code-class">Collections</tspan>.sort(names,</text>
+  <text x="530" y="495" class="code" font-size="16"><tspan class="code-highlight">(a, b) → a.length() - b.length()</tspan></text>
+  <text x="490" y="520" class="code">);</text>
+
+  <text x="660" y="550" class="memory-label" text-anchor="middle">Same result, one line!</text>
+
+  <!-- Real Use Cases -->
+  <rect x="50" y="585" width="800" height="195" class="usecase-box" rx="8"/>
+  <text x="450" y="615" class="section-title" text-anchor="middle">Common Real-World Uses</text>
+
+  <!-- Use case 1 -->
+  <rect x="70" y="635" width="380" height="65" fill="#fff" stroke="#95a5a6" stroke-width="1" rx="5"/>
+  <text x="80" y="655" class="label" font-weight="bold">Filter a list:</text>
+  <text x="80" y="678" class="code">list.removeIf(s → s.length() &lt; 3);</text>
+  <text x="80" y="693" class="memory-label">Remove short strings</text>
+
+  <!-- Use case 2 -->
+  <rect x="470" y="635" width="360" height="65" fill="#fff" stroke="#95a5a6" stroke-width="1" rx="5"/>
+  <text x="480" y="655" class="label" font-weight="bold">Process each item:</text>
+  <text x="480" y="678" class="code">names.forEach(n → print(n));</text>
+  <text x="480" y="693" class="memory-label">Print all names</text>
+
+  <!-- Use case 3 -->
+  <rect x="70" y="710" width="380" height="60" fill="#fff" stroke="#95a5a6" stroke-width="1" rx="5"/>
+  <text x="80" y="730" class="label" font-weight="bold">Button click handler:</text>
+  <text x="80" y="753" class="code">button.setOnAction(e → save());</text>
+
+  <!-- Use case 4 -->
+  <rect x="470" y="710" width="360" height="60" fill="#fff" stroke="#95a5a6" stroke-width="1" rx="5"/>
+  <text x="480" y="730" class="label" font-weight="bold">Run code in thread:</text>
+  <text x="480" y="753" class="code"><tspan class="code-keyword">new</tspan> <tspan class="code-class">Thread</tspan>(() → download());</text>
+</svg>

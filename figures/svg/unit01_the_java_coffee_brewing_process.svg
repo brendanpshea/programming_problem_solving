@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500">
+  <rect x="0" y="0" width="1000" height="500" fill="#ffffff"/>
+  <defs>
+    <style>
+      .title { font-family: 'Georgia', serif; font-size: 24px; font-weight: bold; fill: #1a1a1a; }
+      .step-title { font-family: 'Arial', sans-serif; font-size: 16px; font-weight: bold; fill: #1a1a1a; }
+      .step-number { font-family: 'Arial', sans-serif; font-size: 20px; font-weight: bold; fill: #ffffff; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+      .command { font-family: 'Courier New', monospace; font-size: 14px; fill: #1a1a1a; font-weight: bold; }
+      .description { font-family: 'Arial', sans-serif; font-size: 12px; fill: #4a4a4a; }
+      .file-text { font-family: 'Courier New', monospace; font-size: 10px; fill: #1a1a1a; }
+      .coffee-analogy { font-family: 'Arial', sans-serif; font-size: 11px; fill: #b7472a; font-style: italic; }
+      .arrow { stroke: #1a1a1a; stroke-width: 3; marker-end: url(#arrowhead); fill: none; }
+      .step-bg { fill: #f8f9fa; stroke: #bdc3c7; stroke-width: 2; rx: 10; }
+      .file-bg { fill: #ffffff; stroke: #95a5a6; stroke-width: 1; rx: 5; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1a1a1a" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="500" fill="#f8f9fa"/>
+
+  <!-- Title -->
+  <text x="500" y="30" text-anchor="middle" class="title">☕ The Java Coffee Brewing Process</text>
+  <text x="500" y="50" text-anchor="middle" class="description">(How Java code becomes a running program)</text>
+
+  <!-- Step 1: Write -->
+  <rect x="50" y="80" width="200" height="300" class="step-bg"/>
+  <circle cx="70" cy="100" r="15" fill="#3498db"/>
+  <text x="70" y="107" text-anchor="middle" class="step-number">1</text>
+  <text x="150" y="107" text-anchor="middle" class="step-title">Write the Recipe</text>
+  <text x="150" y="125" text-anchor="middle" class="command">%%writefile CoffeeShop.java</text>
+
+  <!-- Java file representation -->
+  <rect x="70" y="140" width="160" height="120" class="file-bg"/>
+  <text x="75" y="155" class="file-text">public class CoffeeShop {</text>
+  <text x="80" y="170" class="file-text">public static void main(</text>
+  <text x="90" y="185" class="file-text">String[] args) {</text>
+  <text x="80" y="200" class="file-text">System.out.println(</text>
+  <text x="90" y="215" class="file-text">"Welcome!");</text>
+  <text x="80" y="230" class="file-text">}</text>
+  <text x="75" y="245" class="file-text">}</text>
+
+  <text x="150" y="280" text-anchor="middle" class="description">Human-readable code</text>
+  <text x="150" y="295" text-anchor="middle" class="description">Saved as .java file</text>
+  <text x="150" y="320" text-anchor="middle" class="coffee-analogy">☕ Like writing a coffee recipe</text>
+  <text x="150" y="335" text-anchor="middle" class="coffee-analogy">with ingredients &amp; steps</text>
+
+  <!-- Arrow 1 -->
+  <line x1="250" y1="230" x2="300" y2="230" class="arrow"/>
+
+  <!-- Step 2: Compile -->
+  <rect x="320" y="80" width="200" height="300" class="step-bg"/>
+  <circle cx="340" cy="100" r="15" fill="#e74c3c"/>
+  <text x="340" y="107" text-anchor="middle" class="step-number">2</text>
+  <text x="420" y="107" text-anchor="middle" class="step-title">Prepare Ingredients</text>
+  <text x="420" y="125" text-anchor="middle" class="command">javac CoffeeShop.java</text>
+
+  <!-- Compiler visualization -->
+  <rect x="340" y="140" width="160" height="80" fill="#34495e" rx="5"/>
+  <text x="420" y="165" text-anchor="middle" class="description" fill="white" style="fill:white">Java Compiler</text>
+  <text x="420" y="180" text-anchor="middle" class="description" fill="white" style="fill:white">(javac)</text>
+  <text x="420" y="200" text-anchor="middle" class="description" fill="white" style="fill:white">Translates to bytecode</text>
+
+  <!-- Bytecode file -->
+  <rect x="360" y="240" width="120" height="40" class="file-bg"/>
+  <text x="420" y="255" text-anchor="middle" class="file-text">CoffeeShop.class</text>
+  <text x="420" y="270" text-anchor="middle" class="file-text">(bytecode)</text>
+
+  <text x="420" y="295" text-anchor="middle" class="description">Computer-readable</text>
+  <text x="420" y="310" text-anchor="middle" class="description">bytecode created</text>
+  <text x="420" y="330" text-anchor="middle" class="coffee-analogy">☕ Like measuring &amp; preparing</text>
+  <text x="420" y="345" text-anchor="middle" class="coffee-analogy">all ingredients precisely</text>
+
+  <!-- Arrow 2 -->
+  <line x1="520" y1="230" x2="570" y2="230" class="arrow"/>
+
+  <!-- Step 3: Run -->
+  <rect x="590" y="80" width="200" height="300" class="step-bg"/>
+  <circle cx="610" cy="100" r="15" fill="#27ae60"/>
+  <text x="610" y="107" text-anchor="middle" class="step-number">3</text>
+  <text x="690" y="107" text-anchor="middle" class="step-title">Brew the Coffee</text>
+  <text x="690" y="125" text-anchor="middle" class="command">java CoffeeShop</text>
+
+  <!-- JVM visualization -->
+  <rect x="610" y="140" width="160" height="80" fill="#27ae60" rx="5"/>
+  <text x="690" y="165" text-anchor="middle" class="description" fill="white" style="fill:white">Java Virtual Machine</text>
+  <text x="690" y="180" text-anchor="middle" class="description" fill="white" style="fill:white">(JVM)</text>
+  <text x="690" y="200" text-anchor="middle" class="description" fill="white" style="fill:white">Executes bytecode</text>
+
+  <!-- Output -->
+  <rect x="630" y="240" width="120" height="40" fill="#2c3e50" rx="5"/>
+  <text x="690" y="255" text-anchor="middle" class="description" fill="white" style="fill:white">Console Output</text>
+  <text x="690" y="270" text-anchor="middle" class="file-text" fill="white" style="fill:white">Welcome!</text>
+
+  <text x="690" y="295" text-anchor="middle" class="description">Program runs and</text>
+  <text x="690" y="310" text-anchor="middle" class="description">displays results</text>
+  <text x="690" y="330" text-anchor="middle" class="coffee-analogy">☕ Like brewing the coffee</text>
+  <text x="690" y="345" text-anchor="middle" class="coffee-analogy">and serving to customer</text>
+
+  <!-- Additional info box -->
+  <rect x="820" y="120" width="160" height="240" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="10"/>
+  <text x="900" y="145" text-anchor="middle" class="step-title" fill="white" style="fill:white">Key Points</text>
+
+  <text x="830" y="170" class="description" fill="white" style="fill:white">• .java files contain</text>
+  <text x="835" y="185" class="description" fill="white" style="fill:white">source code</text>
+
+  <text x="830" y="205" class="description" fill="white" style="fill:white">• .class files contain</text>
+  <text x="835" y="220" class="description" fill="white" style="fill:white">compiled bytecode</text>
+
+  <text x="830" y="240" class="description" fill="white" style="fill:white">• javac = compiler</text>
+  <text x="830" y="255" class="description" fill="white" style="fill:white">• java = runtime</text>
+
+  <text x="830" y="275" class="description" fill="white" style="fill:white">• Errors caught at</text>
+  <text x="835" y="290" class="description" fill="white" style="fill:white">compile time</text>
+
+  <text x="830" y="310" class="description" fill="white" style="fill:white">• "Write once,</text>
+  <text x="835" y="325" class="description" fill="white" style="fill:white">run anywhere"</text>
+
+  <!-- Coffee beans decoration -->
+  <g transform="translate(900, 380)">
+    <ellipse cx="0" cy="0" rx="8" ry="12" fill="#8b4513" transform="rotate(20)"/>
+    <ellipse cx="15" cy="10" rx="8" ry="12" fill="#a0522d" transform="rotate(-10)"/>
+    <ellipse cx="-10" cy="15" rx="8" ry="12" fill="#8b4513" transform="rotate(45)"/>
+    <text x="2" y="40" text-anchor="middle" class="coffee-analogy">Java Beans!</text>
+  </g>
+</svg>

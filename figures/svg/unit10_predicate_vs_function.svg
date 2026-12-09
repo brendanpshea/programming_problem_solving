@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" width="900" height="800">
+  <rect x="0" y="0" width="900" height="800" fill="#ffffff"/>
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 18px; fill: #34495e; font-weight: 600; }
+      .label { font-family: Arial, sans-serif; font-size: 15px; fill: #2c3e50; }
+      .big-label { font-family: Arial, sans-serif; font-size: 17px; fill: #2c3e50; font-weight: bold; }
+      .code { font-family: 'Courier New', monospace; font-size: 14px; fill: #2c3e50; }
+      .predicate-box { fill: #e8f4f8; stroke: #3498db; stroke-width: 3; }
+      .function-box { fill: #fff9e6; stroke: #f39c12; stroke-width: 3; }
+      .memory-label { font-family: Arial, sans-serif; font-size: 13px; fill: #7f8c8d; }
+      .emoji { font-size: 36px; }
+      .arrow-right { fill: none; stroke: #e74c3c; stroke-width: 3; marker-end: url(#arrowhead); }
+      .result-yes { fill: #27ae60; font-weight: bold; font-size: 18px; }
+      .result-no { fill: #e74c3c; font-weight: bold; font-size: 18px; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#e74c3c" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="35" class="title" text-anchor="middle">Predicate vs Function</text>
+  <text x="450" y="62" class="subtitle" text-anchor="middle">The two workhorses of stream operations</text>
+
+  <!-- Simple Explanation -->
+  <rect x="50" y="85" width="800" height="70" rx="8" fill="#f8f9fa" stroke="#95a5a6" stroke-width="2"/>
+  <text x="450" y="115" class="big-label" text-anchor="middle">Simple Mental Model:</text>
+  <text x="450" y="140" class="label" text-anchor="middle">Predicate = Detective 🔍 (Asks yes/no questions)    •    Function = Factory 🏭 (Transforms things)</text>
+
+  <!-- Predicate Section -->
+  <rect x="50" y="180" width="380" height="420" class="predicate-box" rx="8"/>
+  <text x="80" y="210" class="emoji">🔍</text>
+  <text x="140" y="220" class="subtitle" fill="#3498db" style="fill:#3498db">Predicate&lt;T&gt; - The Detective</text>
+
+  <text x="80" y="255" class="big-label">Job: Test if something is true or false</text>
+  <text x="80" y="280" class="code">boolean test(T item)</text>
+
+  <!-- Visual Example 1 -->
+  <rect x="70" y="300" width="340" height="110" fill="#fff" stroke="#3498db" stroke-width="2" rx="5"/>
+  <text x="80" y="325" class="big-label">Example 1: Is this ship fast?</text>
+  <text x="80" y="350" class="code">Predicate&lt;Ship&gt; isFast = </text>
+  <text x="100" y="370" class="code">ship → ship.getSpeed() &gt; 20;</text>
+
+  <text x="120" y="400" class="emoji">🚢</text>
+  <path d="M 155 390 L 210 390" class="arrow-right"/>
+  <text x="220" y="395" class="memory-label">test()</text>
+  <path d="M 260 390 L 310 390" class="arrow-right"/>
+  <text x="320" y="400" class="result-yes">✓ true</text>
+
+  <!-- Visual Example 2 -->
+  <rect x="70" y="420" width="340" height="110" fill="#fff" stroke="#3498db" stroke-width="2" rx="5"/>
+  <text x="80" y="445" class="big-label">Example 2: Is name long?</text>
+  <text x="80" y="470" class="code">Predicate&lt;String&gt; isLong = </text>
+  <text x="100" y="490" class="code">name → name.length() &gt; 10;</text>
+
+  <text x="120" y="520" class="emoji">📝</text>
+  <path d="M 155 510 L 210 510" class="arrow-right"/>
+  <text x="220" y="515" class="memory-label">test()</text>
+  <path d="M 260 510 L 310 510" class="arrow-right"/>
+  <text x="320" y="520" class="result-no">✗ false</text>
+
+  <!-- Why use it -->
+  <rect x="70" y="540" width="340" height="50" fill="#e8f4f8" stroke="#3498db" stroke-width="1" rx="5"/>
+  <text x="80" y="565" class="memory-label" font-weight="bold">When to use:</text>
+  <text x="80" y="582" class="memory-label">Filtering - keeping or rejecting items</text>
+
+  <!-- Function Section -->
+  <rect x="470" y="180" width="380" height="420" class="function-box" rx="8"/>
+  <text x="500" y="210" class="emoji">🏭</text>
+  <text x="560" y="220" class="subtitle" fill="#f39c12" style="fill:#f39c12">Function&lt;T, R&gt; - The Factory</text>
+
+  <text x="500" y="255" class="big-label">Job: Transform input into output</text>
+  <text x="500" y="280" class="code">R apply(T input)</text>
+
+  <!-- Visual Example 1 -->
+  <rect x="490" y="300" width="340" height="110" fill="#fff" stroke="#f39c12" stroke-width="2" rx="5"/>
+  <text x="500" y="325" class="big-label">Example 1: Ship → Name</text>
+  <text x="500" y="350" class="code">Function&lt;Ship, String&gt; getName = </text>
+  <text x="520" y="370" class="code">ship → ship.getName();</text>
+
+  <text x="540" y="400" class="emoji">🚢</text>
+  <path d="M 575 390 L 630 390" class="arrow-right"/>
+  <text x="640" y="395" class="memory-label">apply()</text>
+  <path d="M 690 390 L 740 390" class="arrow-right"/>
+  <text x="750" y="400" class="emoji">📝</text>
+
+  <!-- Visual Example 2 -->
+  <rect x="490" y="420" width="340" height="110" fill="#fff" stroke="#f39c12" stroke-width="2" rx="5"/>
+  <text x="500" y="445" class="big-label">Example 2: Knots → MPH</text>
+  <text x="500" y="470" class="code">Function&lt;Integer, Double&gt; toMph = </text>
+  <text x="520" y="490" class="code">knots → knots * 1.15;</text>
+
+  <text x="540" y="520" class="label" font-weight="bold">25</text>
+  <path d="M 565 510 L 620 510" class="arrow-right"/>
+  <text x="630" y="515" class="memory-label">apply()</text>
+  <path d="M 680 510 L 730 510" class="arrow-right"/>
+  <text x="745" y="520" class="label" font-weight="bold">28.75</text>
+
+  <!-- Why use it -->
+  <rect x="490" y="540" width="340" height="50" fill="#fff9e6" stroke="#f39c12" stroke-width="1" rx="5"/>
+  <text x="500" y="565" class="memory-label" font-weight="bold">When to use:</text>
+  <text x="500" y="582" class="memory-label">Mapping - changing items into something else</text>
+
+  <!-- Key Insight -->
+  <rect x="50" y="620" width="800" height="160" rx="8" fill="#f4ecf7" stroke="#9b59b6" stroke-width="3"/>
+  <text x="450" y="655" class="subtitle" text-anchor="middle" fill="#9b59b6" style="fill:#9b59b6">🔑 Key Insight</text>
+
+  <text x="80" y="690" class="big-label" fill="#3498db" style="fill:#3498db">Predicate</text>
+  <text x="80" y="715" class="label">• Input: Ship</text>
+  <text x="80" y="735" class="label">• Output: boolean (true/false)</text>
+  <text x="80" y="755" class="label">• Used in: .filter()</text>
+
+  <text x="470" y="690" class="big-label" fill="#f39c12" style="fill:#f39c12">Function</text>
+  <text x="470" y="715" class="label">• Input: Ship (or any type T)</text>
+  <text x="470" y="735" class="label">• Output: String (or any type R)</text>
+  <text x="470" y="755" class="label">• Used in: .map()</text>
+</svg>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" width="900" height="800">
+  <rect x="0" y="0" width="900" height="800" fill="#ffffff"/>
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 18px; fill: #34495e; font-weight: 600; }
+      .label { font-family: Arial, sans-serif; font-size: 15px; fill: #2c3e50; }
+      .big-label { font-family: Arial, sans-serif; font-size: 17px; fill: #2c3e50; font-weight: bold; }
+      .code { font-family: 'Courier New', monospace; font-size: 14px; fill: #2c3e50; }
+      .filter-box { fill: #e8f4f8; stroke: #3498db; stroke-width: 3; }
+      .map-box { fill: #fff9e6; stroke: #f39c12; stroke-width: 3; }
+      .memory-label { font-family: Arial, sans-serif; font-size: 13px; fill: #7f8c8d; }
+      .emoji { font-size: 28px; }
+      .big-emoji { font-size: 40px; }
+      .arrow-right { fill: none; stroke: #e74c3c; stroke-width: 3; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#e74c3c" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="35" class="title" text-anchor="middle">Filter vs Map</text>
+  <text x="450" y="62" class="subtitle" text-anchor="middle">The difference between selecting and transforming</text>
+
+  <!-- The Analogy -->
+  <rect x="50" y="85" width="800" height="80" rx="8" fill="#f8f9fa" stroke="#95a5a6" stroke-width="2"/>
+  <text x="80" y="120" class="big-label">Think of a treasure hunt:</text>
+  <text x="90" y="145" class="label">Filter = 🎯 Picking WHICH treasures to keep (some get tossed out)</text>
+  <text x="90" y="165" class="label">Map = 🔄 CHANGING treasures into something else (all stay, but transformed)</text>
+
+  <!-- Filter Section -->
+  <rect x="50" y="190" width="380" height="380" class="filter-box" rx="8"/>
+  <text x="80" y="220" class="big-emoji">🎯</text>
+  <text x="140" y="230" class="subtitle" fill="#3498db" style="fill:#3498db">filter() - The Bouncer</text>
+
+  <text x="80" y="265" class="big-label">Keeps or rejects items (yes/no decision)</text>
+  <text x="80" y="290" class="code">.filter(item → condition)</text>
+
+  <!-- Visual Flow -->
+  <rect x="70" y="310" width="340" height="220" fill="#fff" stroke="#3498db" stroke-width="2" rx="5"/>
+  <text x="80" y="335" class="memory-label" font-weight="bold">Input: Collection of ships</text>
+
+  <!-- Before -->
+  <text x="100" y="365" class="emoji">🚢</text>
+  <text x="100" y="385" class="memory-label">slow</text>
+
+  <text x="160" y="365" class="emoji">🚢</text>
+  <text x="160" y="385" class="memory-label">FAST</text>
+
+  <text x="220" y="365" class="emoji">🚢</text>
+  <text x="220" y="385" class="memory-label">slow</text>
+
+  <text x="280" y="365" class="emoji">🚢</text>
+  <text x="280" y="385" class="memory-label">FAST</text>
+
+  <text x="340" y="365" class="emoji">🚢</text>
+  <text x="340" y="385" class="memory-label">slow</text>
+
+  <!-- Arrow down -->
+  <text x="210" y="415" class="code">.filter(s → s.getSpeed() &gt; 20)</text>
+  <path d="M 240 425 L 240 450" class="arrow-right"/>
+
+  <!-- After -->
+  <text x="80" y="475" class="memory-label" font-weight="bold">Output: Fewer ships (only fast ones)</text>
+
+  <text x="140" y="505" class="emoji">🚢</text>
+  <text x="140" y="525" class="memory-label">FAST</text>
+
+  <text x="260" y="505" class="emoji">🚢</text>
+  <text x="260" y="525" class="memory-label">FAST</text>
+
+  <text x="210" y="485" class="emoji">⛔</text>
+  <text x="330" y="485" class="emoji">⛔</text>
+
+  <rect x="70" y="540" width="340" height="20" fill="#e8f4f8" stroke="#3498db" stroke-width="1" rx="3"/>
+  <text x="240" y="555" class="memory-label" text-anchor="middle" font-weight="bold">Same type, fewer items</text>
+
+  <!-- Map Section -->
+  <rect x="470" y="190" width="380" height="380" class="map-box" rx="8"/>
+  <text x="500" y="220" class="big-emoji">🔄</text>
+  <text x="560" y="230" class="subtitle" fill="#f39c12" style="fill:#f39c12">map() - The Transformer</text>
+
+  <text x="500" y="265" class="big-label">Transforms every item (changes type)</text>
+  <text x="500" y="290" class="code">.map(item → transformation)</text>
+
+  <!-- Visual Flow -->
+  <rect x="490" y="310" width="340" height="220" fill="#fff" stroke="#f39c12" stroke-width="2" rx="5"/>
+  <text x="500" y="335" class="memory-label" font-weight="bold">Input: Collection of ships</text>
+
+  <!-- Before -->
+  <text x="530" y="370" class="emoji">🚢</text>
+  <text x="590" y="370" class="emoji">🚢</text>
+  <text x="650" y="370" class="emoji">🚢</text>
+  <text x="710" y="370" class="emoji">🚢</text>
+  <text x="770" y="370" class="emoji">🚢</text>
+
+  <!-- Arrow down -->
+  <text x="610" y="405" class="code">.map(s → s.getName())</text>
+  <path d="M 660 415 L 660 440" class="arrow-right"/>
+
+  <!-- After -->
+  <text x="500" y="465" class="memory-label" font-weight="bold">Output: Same count, different type (Strings)</text>
+
+  <text x="530" y="495" class="emoji">📝</text>
+  <text x="590" y="495" class="emoji">📝</text>
+  <text x="650" y="495" class="emoji">📝</text>
+  <text x="710" y="495" class="emoji">📝</text>
+  <text x="770" y="495" class="emoji">📝</text>
+
+  <rect x="490" y="540" width="340" height="20" fill="#fff9e6" stroke="#f39c12" stroke-width="1" rx="3"/>
+  <text x="660" y="555" class="memory-label" text-anchor="middle" font-weight="bold">Different type, same count</text>
+
+  <!-- Comparison Table -->
+  <rect x="50" y="590" width="800" height="190" rx="8" fill="#f4ecf7" stroke="#9b59b6" stroke-width="3"/>
+  <text x="450" y="625" class="subtitle" text-anchor="middle" fill="#9b59b6" style="fill:#9b59b6">Quick Comparison</text>
+
+  <text x="200" y="660" class="big-label" text-anchor="middle">Question</text>
+  <text x="450" y="660" class="big-label" text-anchor="middle" fill="#3498db" style="fill:#3498db">filter()</text>
+  <text x="700" y="660" class="big-label" text-anchor="middle" fill="#f39c12" style="fill:#f39c12">map()</text>
+
+  <text x="200" y="690" class="label" text-anchor="middle">What does it do?</text>
+  <text x="450" y="690" class="label" text-anchor="middle">Selects/rejects</text>
+  <text x="700" y="690" class="label" text-anchor="middle">Transforms</text>
+
+  <text x="200" y="720" class="label" text-anchor="middle">Output count?</text>
+  <text x="450" y="720" class="label" text-anchor="middle">≤ Input count</text>
+  <text x="700" y="720" class="label" text-anchor="middle">= Input count</text>
+
+  <text x="200" y="750" class="label" text-anchor="middle">Output type?</text>
+  <text x="450" y="750" class="label" text-anchor="middle">Same as input</text>
+  <text x="700" y="750" class="label" text-anchor="middle">Can be different</text>
+
+  <text x="450" y="775" class="memory-label" text-anchor="middle" font-style="italic">💡 Filter reduces quantity, Map changes quality!</text>
+</svg>

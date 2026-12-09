@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700">
+  <rect x="0" y="0" width="900" height="700" fill="#ffffff"/>
+  <defs>
+    <style>
+      .title { font-family: 'Georgia', serif; font-size: 28px; font-weight: bold; fill: #1a1a1a; }
+      .type-title { font-family: 'Arial', sans-serif; font-size: 18px; font-weight: bold; fill: #ffffff; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+      .description { font-family: 'Arial', sans-serif; font-size: 14px; fill: #1a1a1a; }
+      .code-example { font-family: 'Courier New', monospace; font-size: 12px; fill: #1a1a1a; }
+      .coffee-example { font-family: 'Arial', sans-serif; font-size: 11px; fill: #4a4a4a; font-style: italic; }
+      .int-color { fill: #3498db; }
+      .double-color { fill: #e74c3c; }
+      .string-color { fill: #27ae60; }
+      .char-color { fill: #f39c12; }
+      .boolean-color { fill: #9b59b6; }
+    </style>
+    <linearGradient id="intGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3498db;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2980b9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="doubleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e74c3c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c0392b;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="stringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#27ae60;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#229954;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="charGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f39c12;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e67e22;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="boolGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9b59b6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8e44ad;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="700" fill="#f8f9fa"/>
+
+  <!-- Title -->
+  <text x="450" y="40" text-anchor="middle" class="title">☕ Java Data Types for Coffee Shops</text>
+
+  <!-- int type -->
+  <rect x="50" y="80" width="350" height="120" fill="url(#intGrad)" rx="10"/>
+  <text x="70" y="105" class="type-title">int - Whole Numbers</text>
+  <text x="70" y="125" class="description" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">Perfect for counting things</text>
+  <text x="70" y="145" class="code-example" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">int cupsInStock = 150;</text>
+  <text x="70" y="160" class="code-example" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">int customersToday = 47;</text>
+  <text x="70" y="175" class="coffee-example" fill="#f0f0f0" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">☕ Quantities, ages, table numbers</text>
+
+  <!-- double type -->
+  <rect x="450" y="80" width="350" height="120" fill="url(#doubleGrad)" rx="10"/>
+  <text x="470" y="105" class="type-title">double - Decimal Numbers</text>
+  <text x="470" y="125" class="description" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">Perfect for money and measurements</text>
+  <text x="470" y="145" class="code-example" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">double coffeePrice = 4.25;</text>
+  <text x="470" y="160" class="code-example" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">double tipAmount = 3.75;</text>
+  <text x="470" y="175" class="coffee-example" fill="#f0f0f0" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">💰 Prices, totals, temperatures</text>
+
+  <!-- String type -->
+  <rect x="50" y="230" width="350" height="120" fill="url(#stringGrad)" rx="10"/>
+  <text x="70" y="255" class="type-title">String - Text Data</text>
+  <text x="70" y="275" class="description" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">Perfect for names and descriptions</text>
+  <text x="70" y="295" class="code-example" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">String coffeeName = "Latte";</text>
+  <text x="70" y="310" class="code-example" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">String customerName = "Alice";</text>
+  <text x="70" y="325" class="coffee-example" fill="#f0f0f0" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">📝 Names, addresses, menu items</text>
+
+  <!-- char type -->
+  <rect x="450" y="230" width="350" height="120" fill="url(#charGrad)" rx="10"/>
+  <text x="470" y="255" class="type-title">char - Single Character</text>
+  <text x="470" y="275" class="description" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">Perfect for codes and grades</text>
+  <text x="470" y="295" class="code-example" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">char coffeeSize = 'L';</text>
+  <text x="470" y="310" class="code-example" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">char qualityGrade = 'A';</text>
+  <text x="470" y="325" class="coffee-example" fill="#f0f0f0" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">🔤 Size codes: S, M, L</text>
+
+  <!-- boolean type -->
+  <rect x="250" y="380" width="350" height="120" fill="url(#boolGrad)" rx="10"/>
+  <text x="270" y="405" class="type-title">boolean - True or False</text>
+  <text x="270" y="425" class="description" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">Perfect for yes/no questions</text>
+  <text x="270" y="445" class="code-example" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">boolean isShopOpen = true;</text>
+  <text x="270" y="460" class="code-example" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">boolean orderReady = false;</text>
+  <text x="270" y="475" class="coffee-example" fill="#f0f0f0" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">✓ Status checks, membership, conditions</text>
+
+  <!-- Memory containers visualization -->
+  <text x="450" y="550" text-anchor="middle" class="description">Think of variables as labeled storage containers:</text>
+
+  <!-- Container examples -->
+  <g transform="translate(150, 570)">
+    <rect x="0" y="0" width="80" height="50" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="5"/>
+    <text x="40" y="20" text-anchor="middle" class="code-example" fill="white" style="fill:white">cups</text>
+    <text x="40" y="35" text-anchor="middle" class="code-example" fill="white" style="fill:white">150</text>
+    <text x="40" y="65" text-anchor="middle" class="description">int</text>
+  </g>
+
+  <g transform="translate(280, 570)">
+    <rect x="0" y="0" width="80" height="50" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="5"/>
+    <text x="40" y="20" text-anchor="middle" class="code-example" fill="white" style="fill:white">price</text>
+    <text x="40" y="35" text-anchor="middle" class="code-example" fill="white" style="fill:white">4.25</text>
+    <text x="40" y="65" text-anchor="middle" class="description">double</text>
+  </g>
+
+  <g transform="translate(410, 570)">
+    <rect x="0" y="0" width="80" height="50" fill="#27ae60" stroke="#229954" stroke-width="2" rx="5"/>
+    <text x="40" y="20" text-anchor="middle" class="code-example" fill="white" style="fill:white">name</text>
+    <text x="40" y="35" text-anchor="middle" class="code-example" fill="white" style="fill:white">"Latte"</text>
+    <text x="40" y="65" text-anchor="middle" class="description">String</text>
+  </g>
+
+  <g transform="translate(540, 570)">
+    <rect x="0" y="0" width="80" height="50" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="5"/>
+    <text x="40" y="20" text-anchor="middle" class="code-example" fill="white" style="fill:white">open</text>
+    <text x="40" y="35" text-anchor="middle" class="code-example" fill="white" style="fill:white">true</text>
+    <text x="40" y="65" text-anchor="middle" class="description">boolean</text>
+  </g>
+</svg>

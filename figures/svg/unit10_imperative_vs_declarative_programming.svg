@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 750" width="900" height="750">
+  <rect x="0" y="0" width="900" height="750" fill="#ffffff"/>
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 18px; fill: #34495e; font-weight: 600; }
+      .label { font-family: Arial, sans-serif; font-size: 15px; fill: #2c3e50; }
+      .code { font-family: 'Courier New', monospace; font-size: 13px; fill: #2c3e50; }
+      .code-keyword { fill: #8e44ad; font-weight: bold; }
+      .code-type { fill: #2980b9; font-weight: bold; }
+      .code-method { fill: #16a085; font-weight: bold; }
+      .imperative-box { fill: #fadbd8; stroke: #e74c3c; stroke-width: 3; }
+      .declarative-box { fill: #d5f4e6; stroke: #27ae60; stroke-width: 3; }
+      .step-box { fill: #fff; stroke: #e74c3c; stroke-width: 2; }
+      .result-box { fill: #fff; stroke: #27ae60; stroke-width: 2; }
+      .memory-label { font-family: Arial, sans-serif; font-size: 13px; fill: #7f8c8d; }
+      .section-title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; }
+      .comparison-label { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; }
+      .arrow-down { fill: none; stroke: #e74c3c; stroke-width: 3; marker-end: url(#arrowhead-red); }
+    </style>
+    <marker id="arrowhead-red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#e74c3c" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="35" class="title" text-anchor="middle">Imperative vs Declarative Programming</text>
+  <text x="450" y="62" class="subtitle" text-anchor="middle">Two ways to solve the same problem</text>
+
+  <!-- The Task -->
+  <rect x="50" y="85" width="800" height="60" rx="8" fill="#f8f9fa" stroke="#95a5a6" stroke-width="2"/>
+  <text x="450" y="110" class="section-title" text-anchor="middle">The Task</text>
+  <text x="450" y="135" class="label" text-anchor="middle">Find all ships with speed greater than 20 knots and get their names</text>
+
+  <!-- Imperative Approach -->
+  <rect x="50" y="170" width="380" height="380" class="imperative-box" rx="8"/>
+  <text x="240" y="200" class="section-title" text-anchor="middle" fill="#c0392b" style="fill:#c0392b">Imperative: HOW to do it</text>
+  <text x="240" y="223" class="memory-label" text-anchor="middle">(Step-by-step instructions)</text>
+
+  <!-- Step 1 -->
+  <rect x="70" y="240" width="340" height="50" class="step-box" rx="5"/>
+  <text x="80" y="260" class="comparison-label" fill="#e74c3c" style="fill:#e74c3c">Step 1:</text>
+  <text x="80" y="280" class="code">ArrayList&lt;String&gt; results = new ArrayList&lt;&gt;();</text>
+
+  <!-- Arrow -->
+  <path d="M 240 295 L 240 310" class="arrow-down"/>
+
+  <!-- Step 2 -->
+  <rect x="70" y="315" width="340" height="50" class="step-box" rx="5"/>
+  <text x="80" y="335" class="comparison-label" fill="#e74c3c" style="fill:#e74c3c">Step 2:</text>
+  <text x="80" y="355" class="code">for (Ship ship : fleet) {</text>
+
+  <!-- Arrow -->
+  <path d="M 240 370 L 240 385" class="arrow-down"/>
+
+  <!-- Step 3 -->
+  <rect x="70" y="390" width="340" height="50" class="step-box" rx="5"/>
+  <text x="80" y="410" class="comparison-label" fill="#e74c3c" style="fill:#e74c3c">Step 3:</text>
+  <text x="90" y="430" class="code">if (ship.getSpeed() &gt; 20) {</text>
+
+  <!-- Arrow -->
+  <path d="M 240 445 L 240 460" class="arrow-down"/>
+
+  <!-- Step 4 -->
+  <rect x="70" y="465" width="340" height="50" class="step-box" rx="5"/>
+  <text x="80" y="485" class="comparison-label" fill="#e74c3c" style="fill:#e74c3c">Step 4:</text>
+  <text x="100" y="505" class="code">results.add(ship.getName());</text>
+
+  <text x="240" y="535" class="memory-label" text-anchor="middle">You control every detail of execution</text>
+
+  <!-- Declarative Approach -->
+  <rect x="470" y="170" width="380" height="380" class="declarative-box" rx="8"/>
+  <text x="660" y="200" class="section-title" text-anchor="middle" fill="#27ae60" style="fill:#27ae60">Declarative: WHAT you want</text>
+  <text x="660" y="223" class="memory-label" text-anchor="middle">(Describe the goal)</text>
+
+  <!-- The Stream Pipeline -->
+  <rect x="490" y="250" width="340" height="270" class="result-box" rx="5"/>
+  <text x="500" y="275" class="code">List&lt;String&gt; results = fleet</text>
+  <text x="520" y="300" class="code">.stream()</text>
+  <text x="760" y="300" class="memory-label">← Start</text>
+
+  <text x="520" y="335" class="code">.filter(ship -&gt; </text>
+  <text x="540" y="355" class="code">ship.getSpeed() &gt; 20)</text>
+  <text x="760" y="345" class="memory-label">← Keep fast</text>
+
+  <text x="520" y="390" class="code">.map(ship -&gt; </text>
+  <text x="540" y="410" class="code">ship.getName())</text>
+  <text x="760" y="400" class="memory-label">← Get names</text>
+
+  <text x="520" y="445" class="code">.collect(</text>
+  <text x="540" y="465" class="code">Collectors.toList());</text>
+  <text x="760" y="455" class="memory-label">← Gather</text>
+
+  <text x="660" y="505" class="memory-label" text-anchor="middle">Java figures out the execution details</text>
+
+  <!-- Comparison -->
+  <rect x="50" y="570" width="800" height="160" rx="8" fill="#f8f9fa" stroke="#34495e" stroke-width="2"/>
+  <text x="450" y="600" class="section-title" text-anchor="middle">Key Differences</text>
+
+  <text x="240" y="635" class="comparison-label" text-anchor="middle" fill="#c0392b" style="fill:#c0392b">Imperative</text>
+  <text x="660" y="635" class="comparison-label" text-anchor="middle" fill="#27ae60" style="fill:#27ae60">Declarative</text>
+
+  <text x="70" y="665" class="label">• You write loops manually</text>
+  <text x="470" y="665" class="label">• No explicit loops needed</text>
+
+  <text x="70" y="690" class="label">• Focus on HOW to do it</text>
+  <text x="470" y="690" class="label">• Focus on WHAT you want</text>
+
+  <text x="70" y="715" class="label">• More code, more details</text>
+  <text x="470" y="715" class="label">• Less code, clearer intent</text>
+</svg>

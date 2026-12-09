@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 750" width="900" height="750">
+  <rect x="0" y="0" width="900" height="750" fill="#ffffff"/>
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 18px; fill: #34495e; font-weight: 600; }
+      .label { font-family: Arial, sans-serif; font-size: 15px; fill: #2c3e50; }
+      .code { font-family: 'Courier New', monospace; font-size: 14px; fill: #2c3e50; }
+      .code-keyword { fill: #8e44ad; font-weight: bold; }
+      .code-type { fill: #2980b9; font-weight: bold; }
+      .code-class { fill: #e67e22; font-weight: bold; }
+      .code-comment { fill: #27ae60; }
+      .array-box { fill: #e8f4f8; stroke: #3498db; stroke-width: 3; }
+      .arraylist-box { fill: #fff9e6; stroke: #f39c12; stroke-width: 3; }
+      .header-array { fill: #3498db; }
+      .header-arraylist { fill: #f39c12; }
+      .memory-label { font-family: Arial, sans-serif; font-size: 13px; fill: #7f8c8d; }
+      .cell-box { fill: #fff; stroke: #95a5a6; stroke-width: 2; }
+      .cell-value { font-family: 'Courier New', monospace; font-size: 16px; fill: #2c3e50; font-weight: bold; }
+      .index-label { font-family: 'Courier New', monospace; font-size: 11px; fill: #7f8c8d; }
+      .property-label { font-family: Arial, sans-serif; font-size: 13px; fill: #2c3e50; font-weight: bold; }
+      .feature-yes { fill: #27ae60; }
+      .feature-no { fill: #e74c3c; }
+      .section-bg { fill: #f8f9fa; stroke: #95a5a6; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="35" class="title" text-anchor="middle">ArrayList vs Array</text>
+  <text x="450" y="62" class="subtitle" text-anchor="middle">Internal structure and key differences</text>
+
+  <!-- Array Column -->
+  <rect x="50" y="90" width="380" height="630" class="array-box" rx="8"/>
+  <text x="240" y="120" class="subtitle header-array" text-anchor="middle">Array</text>
+  <text x="240" y="145" class="memory-label" text-anchor="middle">(primitive or object)</text>
+
+  <!-- Array Declaration -->
+  <rect x="70" y="160" width="340" height="40" rx="5" fill="#fff" stroke="#95a5a6" stroke-width="1"/>
+  <text x="80" y="183" class="code">
+    <tspan class="code-type">int</tspan>[] numbers = <tspan class="code-keyword">new</tspan> <tspan class="code-type">int</tspan>[5];
+  </text>
+
+  <!-- Array Memory Structure -->
+  <rect x="70" y="220" width="340" height="140" rx="5" fill="#fff" stroke="#3498db" stroke-width="2"/>
+  <text x="80" y="240" class="property-label">Memory: Fixed, Contiguous Block</text>
+  <text x="105" y="268" class="index-label">[0]</text>
+  <text x="160" y="268" class="index-label">[1]</text>
+  <text x="215" y="268" class="index-label">[2]</text>
+  <text x="270" y="268" class="index-label">[3]</text>
+  <text x="325" y="268" class="index-label">[4]</text>
+  <rect x="90" y="273" width="50" height="40" class="cell-box"/>
+  <rect x="145" y="273" width="50" height="40" class="cell-box"/>
+  <rect x="200" y="273" width="50" height="40" class="cell-box"/>
+  <rect x="255" y="273" width="50" height="40" class="cell-box"/>
+  <rect x="310" y="273" width="50" height="40" class="cell-box"/>
+  <text x="115" y="298" class="cell-value" text-anchor="middle">10</text>
+  <text x="170" y="298" class="cell-value" text-anchor="middle">20</text>
+  <text x="225" y="298" class="cell-value" text-anchor="middle">30</text>
+  <text x="280" y="298" class="cell-value" text-anchor="middle">0</text>
+  <text x="335" y="298" class="cell-value" text-anchor="middle">0</text>
+  <text x="240" y="335" class="memory-label" text-anchor="middle">All 5 slots allocated at creation</text>
+  <text x="240" y="352" class="memory-label" text-anchor="middle">Cannot add more or remove slots</text>
+
+  <!-- Properties Section -->
+  <rect x="70" y="375" width="340" height="100" class="section-bg" rx="5"/>
+  <text x="80" y="395" class="property-label">Properties:</text>
+  <text x="90" y="418" class="label">✓ Direct memory access (fast)</text>
+  <text x="90" y="438" class="label">✓ Can store primitives (int, double)</text>
+  <text x="90" y="458" class="label">✗ Size fixed at creation</text>
+
+  <!-- Operations Section -->
+  <rect x="70" y="490" width="340" height="220" class="section-bg" rx="5"/>
+  <text x="80" y="510" class="property-label">Common Operations:</text>
+
+  <text x="80" y="535" class="code" font-weight="bold">Access:</text>
+  <text x="90" y="555" class="code">numbers[0] = 10;</text>
+  <text x="90" y="572" class="code"><tspan class="code-type">int</tspan> x = numbers[2];</text>
+
+  <text x="80" y="595" class="code" font-weight="bold">Size:</text>
+  <text x="90" y="615" class="code">numbers.length <tspan class="code-comment">// field (no parens)</tspan></text>
+
+  <text x="80" y="640" class="code" font-weight="bold">Limitations:</text>
+  <text x="90" y="660" class="code" fill="#e74c3c" style="fill:#e74c3c">// Cannot add elements</text>
+  <text x="90" y="677" class="code" fill="#e74c3c" style="fill:#e74c3c">// Cannot remove elements</text>
+  <text x="90" y="694" class="code" fill="#e74c3c" style="fill:#e74c3c">// Cannot resize</text>
+
+  <!-- ArrayList Column -->
+  <rect x="470" y="90" width="380" height="630" class="arraylist-box" rx="8"/>
+  <text x="660" y="120" class="subtitle header-arraylist" text-anchor="middle">ArrayList&lt;E&gt;</text>
+  <text x="660" y="145" class="memory-label" text-anchor="middle">(objects only - uses wrapper classes)</text>
+
+  <!-- ArrayList Declaration -->
+  <rect x="490" y="160" width="340" height="40" rx="5" fill="#fff" stroke="#95a5a6" stroke-width="1"/>
+  <text x="500" y="183" class="code">
+    <tspan class="code-class">ArrayList</tspan>&lt;<tspan class="code-class">Integer</tspan>&gt; list = <tspan class="code-keyword">new</tspan> <tspan class="code-class">ArrayList</tspan>&lt;&gt;();
+  </text>
+
+  <!-- ArrayList Memory Structure -->
+  <rect x="490" y="220" width="340" height="140" rx="5" fill="#fff" stroke="#f39c12" stroke-width="2"/>
+  <text x="500" y="240" class="property-label">Memory: Dynamic Internal Array</text>
+  <text x="525" y="268" class="index-label">[0]</text>
+  <text x="590" y="268" class="index-label">[1]</text>
+  <text x="655" y="268" class="index-label">[2]</text>
+  <rect x="510" y="273" width="60" height="40" class="cell-box"/>
+  <rect x="575" y="273" width="60" height="40" class="cell-box"/>
+  <rect x="640" y="273" width="60" height="40" class="cell-box"/>
+  <rect x="705" y="273" width="60" height="40" class="cell-box" stroke-dasharray="3,3" stroke="#95a5a6"/>
+  <rect x="770" y="273" width="30" height="40" fill="none" stroke="none"/>
+  <text x="540" y="298" class="cell-value" text-anchor="middle">10</text>
+  <text x="605" y="298" class="cell-value" text-anchor="middle">20</text>
+  <text x="670" y="298" class="cell-value" text-anchor="middle">30</text>
+  <text x="785" y="298" class="code" text-anchor="middle">...</text>
+  <text x="660" y="335" class="memory-label" text-anchor="middle">Grows automatically when needed</text>
+  <text x="660" y="352" class="memory-label" text-anchor="middle">Extra capacity allocated for efficiency</text>
+
+  <!-- Properties Section -->
+  <rect x="490" y="375" width="340" height="100" class="section-bg" rx="5"/>
+  <text x="500" y="395" class="property-label">Properties:</text>
+  <text x="510" y="418" class="label">✓ Dynamic size (grows/shrinks)</text>
+  <text x="510" y="438" class="label">✓ Many built-in methods</text>
+  <text x="510" y="458" class="label">✗ Only stores objects (Integer, not int)</text>
+
+  <!-- Operations Section -->
+  <rect x="490" y="490" width="340" height="220" class="section-bg" rx="5"/>
+  <text x="500" y="510" class="property-label">Common Operations:</text>
+
+  <text x="500" y="535" class="code" font-weight="bold">Add/Remove:</text>
+  <text x="510" y="555" class="code">list.add(10); <tspan class="code-comment">// append</tspan></text>
+  <text x="510" y="572" class="code">list.add(1, 15); <tspan class="code-comment">// insert at index</tspan></text>
+  <text x="510" y="589" class="code">list.remove(0); <tspan class="code-comment">// remove by index</tspan></text>
+
+  <text x="500" y="612" class="code" font-weight="bold">Access/Modify:</text>
+  <text x="510" y="632" class="code"><tspan class="code-type">int</tspan> x = list.get(0);</text>
+  <text x="510" y="649" class="code">list.set(1, 25);</text>
+
+  <text x="500" y="672" class="code" font-weight="bold">Size:</text>
+  <text x="510" y="692" class="code">list.size() <tspan class="code-comment">// method (with parens)</tspan></text>
+</svg>

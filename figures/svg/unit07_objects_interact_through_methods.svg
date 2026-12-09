@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550" width="800" height="550">
+  <rect x="0" y="0" width="800" height="550" fill="#ffffff"/>
+  <style>
+    .character-box { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 3; }
+    .item-box { fill: #fff3e0; stroke: #ef6c00; stroke-width: 3; }
+    .store-box { fill: #f3e5f5; stroke: #6a1b9a; stroke-width: 3; }
+    .title-text { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #333; }
+    .object-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; }
+    .field-text { font-family: 'Courier New', monospace; font-size: 13px; fill: #333; }
+    .method-text { font-family: 'Courier New', monospace; font-size: 12px; fill: #1565c0; }
+    .interaction { stroke: #d32f2f; stroke-width: 3; fill: none; marker-end: url(#arrow-red); }
+    .code-bg { fill: #fffde7; stroke: #f57f17; stroke-width: 2; }
+  </style>
+
+  <defs>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#d32f2f" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" class="title-text">Objects Interact Through Methods</text>
+
+  <!-- Character Object -->
+  <rect x="50" y="80" width="200" height="160" class="character-box" rx="8"/>
+  <text x="150" y="105" text-anchor="middle" class="object-title" fill="#2e7d32" style="fill:#2e7d32">Character</text>
+  <text x="150" y="125" text-anchor="middle" font-family="Arial" font-size="13" fill="#666">hero</text>
+
+  <text x="65" y="150" class="field-text">name: "Aria"</text>
+  <text x="65" y="170" class="field-text">gold: 50</text>
+
+  <line x1="60" y1="185" x2="240" y2="185" stroke="#2e7d32" stroke-width="1"/>
+  <text x="65" y="205" class="method-text">buyItem(Item i)</text>
+  <text x="65" y="225" class="method-text">showGold()</text>
+
+  <!-- Item Object -->
+  <rect x="300" y="80" width="200" height="160" class="item-box" rx="8"/>
+  <text x="400" y="105" text-anchor="middle" class="object-title" fill="#ef6c00" style="fill:#ef6c00">Item</text>
+  <text x="400" y="125" text-anchor="middle" font-family="Arial" font-size="13" fill="#666">potion</text>
+
+  <text x="315" y="150" class="field-text">name: "Potion"</text>
+  <text x="315" y="170" class="field-text">price: 20</text>
+
+  <line x1="310" y1="185" x2="490" y2="185" stroke="#ef6c00" stroke-width="1"/>
+  <text x="315" y="205" class="method-text">getName()</text>
+  <text x="315" y="225" class="method-text">getPrice()</text>
+
+  <!-- Store Object -->
+  <rect x="550" y="80" width="200" height="160" class="store-box" rx="8"/>
+  <text x="650" y="105" text-anchor="middle" class="object-title" fill="#6a1b9a" style="fill:#6a1b9a">Store</text>
+  <text x="650" y="125" text-anchor="middle" font-family="Arial" font-size="13" fill="#666">shop</text>
+
+  <text x="565" y="150" class="field-text">name: "Magic Shop"</text>
+  <text x="565" y="170" class="field-text">stock: [...]</text>
+
+  <line x1="560" y1="185" x2="740" y2="185" stroke="#6a1b9a" stroke-width="1"/>
+  <text x="565" y="205" class="method-text">sellItem(...)</text>
+  <text x="565" y="225" class="method-text">addItem(Item i)</text>
+
+  <!-- Interaction Arrows -->
+  <path d="M 250 150 L 300 150" class="interaction"/>
+  <text x="270" y="145" text-anchor="middle" font-family="Arial" font-size="11" fill="#d32f2f" font-weight="bold">uses</text>
+
+  <path d="M 500 150 L 550 150" class="interaction"/>
+  <text x="520" y="145" text-anchor="middle" font-family="Arial" font-size="11" fill="#d32f2f" font-weight="bold">uses</text>
+
+  <!-- Code Example -->
+  <rect x="50" y="270" width="700" height="250" class="code-bg" rx="8"/>
+  <text x="400" y="300" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#f57f17">
+    How Objects Communicate:
+  </text>
+
+  <!-- Step by step interaction -->
+  <text x="70" y="335" font-family="Arial" font-size="14" font-weight="bold" fill="#1565c0">1. Create the objects:</text>
+  <text x="85" y="355" class="field-text">Character hero = new Character("Aria", 50);</text>
+  <text x="85" y="375" class="field-text">Item potion = new Item("Potion", 20);</text>
+
+  <text x="70" y="410" font-family="Arial" font-size="14" font-weight="bold" fill="#1565c0">2. One object calls another's method:</text>
+  <text x="85" y="430" class="field-text">hero.buyItem(potion);</text>
+
+  <text x="70" y="465" font-family="Arial" font-size="14" font-weight="bold" fill="#1565c0">3. Inside buyItem(), Character uses Item's methods:</text>
+  <text x="85" y="485" class="field-text">if (gold >= item.getPrice()) {</text>
+  <text x="105" y="505" class="field-text">gold -= item.getPrice();</text>
+
+  <!-- Bottom note -->
+  <text x="400" y="540" text-anchor="middle" font-family="Arial" font-size="13" fill="#666" font-style="italic">
+    Objects collaborate by calling each other's public methods!
+  </text>
+</svg>

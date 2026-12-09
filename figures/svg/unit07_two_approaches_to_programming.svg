@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 565" width="800" height="565">
+  <rect x="0" y="0" width="800" height="565" fill="#ffffff"/>
+  <style>
+    .function-section { fill: #ffebee; stroke: #c62828; stroke-width: 3; }
+    .object-section { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 3; }
+    .title-text { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #333; }
+    .section-title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; }
+    .code-text { font-family: 'Courier New', monospace; font-size: 13px; fill: #333; }
+    .label-text { font-family: Arial, sans-serif; font-size: 13px; fill: #666; }
+    .pro { fill: #4caf50; }
+    .con { fill: #f44336; }
+  </style>
+
+  <!-- Title -->
+  <text x="400" y="35" text-anchor="middle" class="title-text">Two Approaches to Programming</text>
+
+  <!-- Function-Based Side -->
+  <rect x="30" y="60" width="360" height="460" class="function-section" rx="10"/>
+  <text x="210" y="95" text-anchor="middle" class="section-title" fill="#c62828" style="fill:#c62828">Function-Based Approach</text>
+
+  <!-- Scattered data -->
+  <text x="50" y="130" class="label-text" font-weight="bold">Data stored separately:</text>
+  <text x="60" y="155" class="code-text">String[] monsterNames = {"Goblin", "Orc"};</text>
+  <text x="60" y="175" class="code-text">int[] monsterHealth = {30, 60};</text>
+  <text x="60" y="195" class="code-text">int[] monsterPower = {5, 10};</text>
+
+  <!-- Functions -->
+  <text x="50" y="235" class="label-text" font-weight="bold">Functions operate on data:</text>
+  <text x="60" y="260" class="code-text">void roar(int index) {</text>
+  <text x="70" y="280" class="code-text">System.out.println(</text>
+  <text x="80" y="300" class="code-text">monsterNames[index] +</text>
+  <text x="80" y="320" class="code-text">" roars!");</text>
+  <text x="60" y="340" class="code-text">}</text>
+
+  <text x="60" y="375" class="code-text">void takeDamage(int index, int amt) {</text>
+  <text x="70" y="395" class="code-text">monsterHealth[index] -= amt;</text>
+  <text x="60" y="415" class="code-text">}</text>
+
+  <!-- Problems -->
+  <text x="50" y="450" class="label-text" font-weight="bold">Problems:</text>
+  <g transform="translate(60, 460)">
+    <circle cx="0" cy="5" r="4" class="con"/>
+    <text x="10" y="10" class="label-text">Data scattered across arrays</text>
+  </g>
+  <g transform="translate(60, 480)">
+    <circle cx="0" cy="5" r="4" class="con"/>
+    <text x="10" y="10" class="label-text">Must track indices carefully</text>
+  </g>
+  <g transform="translate(60, 500)">
+    <circle cx="0" cy="5" r="4" class="con"/>
+    <text x="10" y="10" class="label-text">Hard to keep data in sync</text>
+  </g>
+
+  <!-- Object-Based Side -->
+  <rect x="410" y="60" width="360" height="460" class="object-section" rx="10"/>
+  <text x="590" y="95" text-anchor="middle" class="section-title" fill="#2e7d32" style="fill:#2e7d32">Object-Based Approach</text>
+
+  <!-- Class definition -->
+  <text x="430" y="130" class="label-text" font-weight="bold">Data and behavior bundled together:</text>
+  <text x="440" y="155" class="code-text">class Monster {</text>
+  <text x="450" y="175" class="code-text">String name;</text>
+  <text x="450" y="195" class="code-text">int health;</text>
+  <text x="450" y="215" class="code-text">int attackPower;</text>
+
+  <text x="450" y="245" class="code-text">void roar() {</text>
+  <text x="460" y="265" class="code-text">System.out.println(</text>
+  <text x="470" y="285" class="code-text">name + " roars!");</text>
+  <text x="450" y="305" class="code-text">}</text>
+
+  <text x="450" y="335" class="code-text">void takeDamage(int amt) {</text>
+  <text x="460" y="355" class="code-text">health -= amt;</text>
+  <text x="450" y="375" class="code-text">}</text>
+  <text x="440" y="395" class="code-text">}</text>
+
+  <!-- Benefits -->
+  <text x="430" y="430" class="label-text" font-weight="bold">Benefits:</text>
+  <g transform="translate(440, 440)">
+    <circle cx="0" cy="5" r="4" class="pro"/>
+    <text x="10" y="10" class="label-text">All data kept together</text>
+  </g>
+  <g transform="translate(440, 460)">
+    <circle cx="0" cy="5" r="4" class="pro"/>
+    <text x="10" y="10" class="label-text">Natural, readable code</text>
+  </g>
+  <g transform="translate(440, 480)">
+    <circle cx="0" cy="5" r="4" class="pro"/>
+    <text x="10" y="10" class="label-text">Objects manage themselves</text>
+  </g>
+  <g transform="translate(440, 500)">
+    <circle cx="0" cy="5" r="4" class="pro"/>
+    <text x="10" y="10" class="label-text">Easier to understand &amp; maintain</text>
+  </g>
+
+  <!-- Bottom comparison -->
+  <line x1="30" y1="535" x2="770" y2="535" stroke="#666" stroke-width="2"/>
+
+  <text x="150" y="550" text-anchor="middle" class="code-text" fill="#c62828" style="fill:#c62828">roar(0);</text>
+  <text x="270" y="550" text-anchor="middle" font-family="Arial" font-size="14" fill="#666">vs</text>
+  <text x="590" y="550" text-anchor="middle" class="code-text" fill="#2e7d32" style="fill:#2e7d32">goblin.roar();</text>
+  <text x="400" y="543" text-anchor="middle" font-family="Arial" font-size="11" fill="#666" font-style="italic">
+    More natural!
+  </text>
+</svg>

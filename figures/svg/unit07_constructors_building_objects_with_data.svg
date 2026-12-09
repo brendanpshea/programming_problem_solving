@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" width="900" height="650">
+  <rect x="0" y="0" width="900" height="650" fill="#ffffff"/>
+  <style>
+    .class-box { fill: #e3f2fd; stroke: #1976d2; stroke-width: 3; }
+    .constructor-box { fill: #fff3e0; stroke: #f57c00; stroke-width: 2; }
+    .object-result { fill: #c8e6c9; stroke: #388e3c; stroke-width: 2; }
+    .title-text { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #333; }
+    .section-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; }
+    .code-text { font-family: 'Courier New', monospace; font-size: 13px; fill: #333; }
+    .label-text { font-family: Arial, sans-serif; font-size: 13px; fill: #666; }
+    .arrow { stroke: #f57c00; stroke-width: 2; fill: none; marker-end: url(#arrow-orange); }
+    .note-box { fill: #fff9c4; stroke: #f57f17; stroke-width: 2; }
+  </style>
+
+  <defs>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#f57c00" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" class="title-text">Constructors: Building Objects with Data</text>
+
+  <!-- Left side: Class with constructors -->
+  <rect x="40" y="60" width="420" height="360" class="class-box" rx="8"/>
+  <text x="250" y="90" text-anchor="middle" class="section-title" fill="#1976d2" style="fill:#1976d2">Weapon Class with Overloaded Constructors</text>
+
+  <text x="60" y="120" class="code-text">public class Weapon {</text>
+  <text x="80" y="145" class="code-text">private String name;</text>
+  <text x="80" y="165" class="code-text">private int damage;</text>
+  <text x="80" y="185" class="code-text">private int price;</text>
+
+  <!-- Constructor 1 -->
+  <rect x="70" y="200" width="370" height="95" class="constructor-box" rx="5"/>
+  <text x="85" y="225" class="code-text" font-weight="bold" fill="#f57c00" style="fill:#f57c00">Constructor #1: Full (3 parameters)</text>
+  <text x="85" y="250" class="code-text">Weapon(String name, int damage, int price) {</text>
+  <text x="105" y="270" class="code-text">this.name = name;</text>
+  <text x="105" y="285" class="code-text">this.damage = damage;</text>
+  <text x="105" y="300" class="code-text">this.price = price;</text>
+  <text x="85" y="315" class="code-text">}</text>
+
+  <!-- Constructor 2 -->
+  <rect x="70" y="310" width="370" height="95" class="constructor-box" rx="5"/>
+  <text x="85" y="335" class="code-text" font-weight="bold" fill="#f57c00" style="fill:#f57c00">Constructor #2: Short (2 parameters)</text>
+  <text x="85" y="360" class="code-text">Weapon(String name, int damage) {</text>
+  <text x="105" y="380" class="code-text">this.name = name;</text>
+  <text x="105" y="395" class="code-text">this.damage = damage;</text>
+  <text x="105" y="410" class="code-text">this.price = 0;  // default value</text>
+  <text x="85" y="425" class="code-text">}</text>
+
+  <text x="60" y="445" class="code-text">}</text>
+
+  <!-- Right side: Usage examples -->
+  <text x="680" y="90" text-anchor="middle" class="section-title">Using the Constructors:</text>
+
+  <!-- Example 1 -->
+  <rect x="500" y="110" width="360" height="110" fill="#f5f5f5" stroke="#666" stroke-width="2" rx="5"/>
+  <text x="520" y="135" class="code-text" fill="#1565c0" style="fill:#1565c0">// Calls constructor #1:</text>
+  <text x="520" y="160" class="code-text">Weapon sword =</text>
+  <text x="540" y="180" class="code-text">new Weapon("Sword", 15, 25);</text>
+  <text x="520" y="205" class="label-text" font-style="italic">Passes all 3 values</text>
+
+  <!-- Arrow -->
+  <path d="M 680 220 L 680 245" class="arrow"/>
+
+  <!-- Result 1 -->
+  <rect x="500" y="250" width="360" height="80" class="object-result" rx="5"/>
+  <text x="680" y="280" text-anchor="middle" class="section-title" fill="#388e3c" style="fill:#388e3c">sword object created</text>
+  <text x="520" y="305" class="code-text" font-size="12">name: "Sword"</text>
+  <text x="520" y="320" class="code-text" font-size="12">damage: 15   price: 25</text>
+
+  <!-- Example 2 -->
+  <rect x="500" y="360" width="360" height="110" fill="#f5f5f5" stroke="#666" stroke-width="2" rx="5"/>
+  <text x="520" y="385" class="code-text" fill="#1565c0" style="fill:#1565c0">// Calls constructor #2:</text>
+  <text x="520" y="410" class="code-text">Weapon stick =</text>
+  <text x="540" y="430" class="code-text">new Weapon("Stick", 2);</text>
+  <text x="520" y="455" class="label-text" font-style="italic">Passes only 2 values</text>
+
+  <!-- Arrow -->
+  <path d="M 680 470 L 680 495" class="arrow"/>
+
+  <!-- Result 2 -->
+  <rect x="500" y="500" width="360" height="80" class="object-result" rx="5"/>
+  <text x="680" y="530" text-anchor="middle" class="section-title" fill="#388e3c" style="fill:#388e3c">stick object created</text>
+  <text x="520" y="555" class="code-text" font-size="12">name: "Stick"</text>
+  <text x="520" y="570" class="code-text" font-size="12">damage: 2   price: 0 (default)</text>
+
+  <!-- Bottom explanation -->
+  <rect x="40" y="470" width="420" height="160" class="note-box" rx="8"/>
+  <text x="250" y="500" text-anchor="middle" class="section-title" fill="#f57f17" style="fill:#f57f17">Why Constructor Overloading?</text>
+
+  <text x="60" y="530" class="label-text">• Flexibility: Different ways to create objects</text>
+  <text x="60" y="550" class="label-text">• Convenience: Provide sensible defaults</text>
+  <text x="60" y="570" class="label-text">• Java chooses based on argument count/types</text>
+  <text x="60" y="590" class="label-text">• All constructors initialize the object properly</text>
+  <text x="60" y="610" class="label-text">• Same name, different parameter lists</text>
+
+  <!-- Bottom note -->
+  <text x="450" y="645" text-anchor="middle" font-family="Arial" font-size="13" fill="#666" font-style="italic">
+    Constructor overloading = multiple constructors with different signatures
+  </text>
+</svg>

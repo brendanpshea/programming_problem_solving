@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450">
+  <rect x="0" y="0" width="700" height="450" fill="#ffffff"/>
+  <style>
+    .object-box { fill: #fff9c4; stroke: #f57f17; stroke-width: 3; }
+    .state-section { fill: #e1f5fe; stroke: #0277bd; stroke-width: 2; }
+    .behavior-section { fill: #f3e5f5; stroke: #7b1fa2; stroke-width: 2; }
+    .title-text { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #333; }
+    .section-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; }
+    .item-text { font-family: 'Courier New', monospace; font-size: 14px; fill: #333; }
+    .label-text { font-family: Arial, sans-serif; font-size: 14px; fill: #666; }
+  </style>
+
+  <!-- Title -->
+  <text x="350" y="35" text-anchor="middle" class="title-text">Objects Bundle State + Behavior</text>
+
+  <!-- Main Object Container -->
+  <rect x="50" y="60" width="600" height="340" class="object-box" rx="10"/>
+  <text x="350" y="90" text-anchor="middle" class="title-text" fill="#f57f17" style="fill:#f57f17">Monster Object: "Goblin"</text>
+
+  <!-- State Section -->
+  <rect x="80" y="110" width="250" height="260" class="state-section" rx="8"/>
+  <text x="205" y="140" text-anchor="middle" class="section-title" fill="#0277bd" style="fill:#0277bd">STATE (Fields)</text>
+  <text x="100" y="165" class="label-text">What the object KNOWS:</text>
+
+  <g transform="translate(100, 180)">
+    <circle cx="0" cy="5" r="4" fill="#0277bd"/>
+    <text x="15" y="10" class="item-text">name = "Goblin"</text>
+  </g>
+
+  <g transform="translate(100, 210)">
+    <circle cx="0" cy="5" r="4" fill="#0277bd"/>
+    <text x="15" y="10" class="item-text">health = 30</text>
+  </g>
+
+  <g transform="translate(100, 240)">
+    <circle cx="0" cy="5" r="4" fill="#0277bd"/>
+    <text x="15" y="10" class="item-text">attackPower = 5</text>
+  </g>
+
+  <rect x="100" y="270" width="210" height="80" fill="#b3e5fc" stroke="#0277bd" stroke-width="1" rx="4"/>
+  <text x="205" y="290" text-anchor="middle" font-family="Arial" font-size="12" fill="#01579b">
+    <tspan x="205" dy="0">These are variables that</tspan>
+    <tspan x="205" dy="16">belong to THIS specific</tspan>
+    <tspan x="205" dy="16">object and persist as long</tspan>
+    <tspan x="205" dy="16">as the object exists.</tspan>
+  </text>
+
+  <!-- Behavior Section -->
+  <rect x="360" y="110" width="250" height="260" class="behavior-section" rx="8"/>
+  <text x="485" y="140" text-anchor="middle" class="section-title" fill="#7b1fa2" style="fill:#7b1fa2">BEHAVIOR (Methods)</text>
+  <text x="380" y="165" class="label-text">What the object can DO:</text>
+
+  <g transform="translate(380, 180)">
+    <circle cx="0" cy="5" r="4" fill="#7b1fa2"/>
+    <text x="15" y="10" class="item-text">roar()</text>
+  </g>
+
+  <g transform="translate(380, 210)">
+    <circle cx="0" cy="5" r="4" fill="#7b1fa2"/>
+    <text x="15" y="10" class="item-text">attack()</text>
+  </g>
+
+  <g transform="translate(380, 240)">
+    <circle cx="0" cy="5" r="4" fill="#7b1fa2"/>
+    <text x="15" y="10" class="item-text">takeDamage(int)</text>
+  </g>
+
+  <rect x="380" y="270" width="210" height="80" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1" rx="4"/>
+  <text x="485" y="290" text-anchor="middle" font-family="Arial" font-size="12" fill="#4a148c">
+    <tspan x="485" dy="0">These are actions the</tspan>
+    <tspan x="485" dy="16">object can perform, using</tspan>
+    <tspan x="485" dy="16">its own state (fields) to</tspan>
+    <tspan x="485" dy="16">decide what to do.</tspan>
+  </text>
+
+  <!-- Bottom explanation -->
+  <text x="350" y="425" text-anchor="middle" font-family="Arial" font-size="14" fill="#666" font-style="italic">
+    OOP bundles data and operations together in one unit!
+  </text>
+</svg>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" width="900" height="800">
+  <rect x="0" y="0" width="900" height="800" fill="#ffffff"/>
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 18px; fill: #34495e; font-weight: 600; }
+      .label { font-family: Arial, sans-serif; font-size: 15px; fill: #2c3e50; }
+      .code { font-family: 'Courier New', monospace; font-size: 14px; fill: #2c3e50; }
+      .code-class { fill: #e67e22; font-weight: bold; }
+      .arraylist-box { fill: #e8f4f8; stroke: #3498db; stroke-width: 3; }
+      .linkedlist-box { fill: #fff9e6; stroke: #f39c12; stroke-width: 3; }
+      .interface-box { fill: #f4ecf7; stroke: #9b59b6; stroke-width: 3; }
+      .node-box { fill: #fff; stroke: #f39c12; stroke-width: 2; }
+      .cell-box { fill: #fff; stroke: #3498db; stroke-width: 2; }
+      .memory-label { font-family: Arial, sans-serif; font-size: 13px; fill: #7f8c8d; }
+      .section-title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; }
+      .arraylist-title { fill: #3498db; }
+      .linkedlist-title { fill: #f39c12; }
+      .value-text { font-family: 'Courier New', monospace; font-size: 16px; fill: #2c3e50; font-weight: bold; }
+      .index-label { font-family: 'Courier New', monospace; font-size: 12px; fill: #7f8c8d; }
+      .arrow-next { fill: none; stroke: #e74c3c; stroke-width: 2; marker-end: url(#arrowhead); }
+      .speed-fast { fill: #27ae60; font-weight: bold; }
+      .speed-slow { fill: #e74c3c; font-weight: bold; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#e74c3c" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="35" class="title" text-anchor="middle">ArrayList vs LinkedList</text>
+  <text x="450" y="62" class="subtitle" text-anchor="middle">Same interface, different internal structure</text>
+
+  <!-- List Interface -->
+  <rect x="325" y="85" width="250" height="80" class="interface-box" rx="8"/>
+  <text x="450" y="115" class="section-title" text-anchor="middle" fill="#9b59b6" style="fill:#9b59b6">List&lt;E&gt; Interface</text>
+  <text x="450" y="140" class="memory-label" text-anchor="middle">Both implement the same methods:</text>
+  <text x="450" y="157" class="code" text-anchor="middle">add(), get(), remove(), size()</text>
+
+  <!-- Arrows down to implementations -->
+  <path d="M 370 170 L 240 195" stroke="#9b59b6" stroke-width="2" marker-end="url(#arrowhead)" fill="none"/>
+  <path d="M 530 170 L 660 195" stroke="#9b59b6" stroke-width="2" marker-end="url(#arrowhead)" fill="none"/>
+
+  <!-- ArrayList Column -->
+  <rect x="50" y="200" width="380" height="380" class="arraylist-box" rx="8"/>
+  <text x="240" y="230" class="section-title arraylist-title" text-anchor="middle">ArrayList</text>
+  <text x="240" y="253" class="memory-label" text-anchor="middle">Internal: Dynamic Array (Contiguous Memory)</text>
+
+  <!-- ArrayList Visual Structure -->
+  <rect x="80" y="275" width="320" height="120" rx="5" fill="#fff" stroke="#3498db" stroke-width="2"/>
+  <text x="90" y="295" class="memory-label">Elements stored side-by-side:</text>
+
+  <text x="105" y="318" class="index-label">[0]</text>
+  <text x="165" y="318" class="index-label">[1]</text>
+  <text x="225" y="318" class="index-label">[2]</text>
+  <text x="285" y="318" class="index-label">[3]</text>
+  <text x="345" y="318" class="index-label">[4]</text>
+
+  <rect x="95" y="323" width="50" height="40" class="cell-box" rx="3"/>
+  <text x="120" y="348" class="value-text" text-anchor="middle">A</text>
+
+  <rect x="155" y="323" width="50" height="40" class="cell-box" rx="3"/>
+  <text x="180" y="348" class="value-text" text-anchor="middle">B</text>
+
+  <rect x="215" y="323" width="50" height="40" class="cell-box" rx="3"/>
+  <text x="240" y="348" class="value-text" text-anchor="middle">C</text>
+
+  <rect x="275" y="323" width="50" height="40" class="cell-box" rx="3"/>
+  <text x="300" y="348" class="value-text" text-anchor="middle">D</text>
+
+  <rect x="335" y="323" width="50" height="40" class="cell-box" rx="3"/>
+  <text x="360" y="348" class="value-text" text-anchor="middle">E</text>
+
+  <text x="240" y="385" class="memory-label" text-anchor="middle">Direct index access: array[2] = "C"</text>
+
+  <!-- ArrayList Characteristics -->
+  <rect x="70" y="410" width="340" height="160" fill="#f8f9fa" stroke="#95a5a6" stroke-width="1" rx="5"/>
+  <text x="80" y="435" class="label" font-weight="bold">How it works:</text>
+  <text x="90" y="457" class="label">• Elements in one continuous block</text>
+  <text x="90" y="477" class="label">• Access by index (like array[i])</text>
+  <text x="90" y="497" class="label">• Adding at end is fast</text>
+  <text x="90" y="517" class="label">• Inserting in middle = shift everything</text>
+
+  <text x="80" y="545" class="label" font-weight="bold">Best for:</text>
+  <text x="90" y="565" class="label speed-fast">✓ Random access (get index 99)</text>
+
+  <!-- LinkedList Column -->
+  <rect x="470" y="200" width="380" height="380" class="linkedlist-box" rx="8"/>
+  <text x="660" y="230" class="section-title linkedlist-title" text-anchor="middle">LinkedList</text>
+  <text x="660" y="253" class="memory-label" text-anchor="middle">Internal: Chain of Nodes (Scattered Memory)</text>
+
+  <!-- LinkedList Visual Structure -->
+  <rect x="490" y="275" width="340" height="120" rx="5" fill="#fff" stroke="#f39c12" stroke-width="2"/>
+  <text x="500" y="295" class="memory-label">Each node links to the next:</text>
+
+  <!-- Node 1 -->
+  <rect x="500" y="308" width="50" height="60" class="node-box" rx="3"/>
+  <text x="525" y="335" class="value-text" text-anchor="middle">A</text>
+  <text x="525" y="355" class="memory-label" text-anchor="middle" font-size="10">next→</text>
+  <path d="M 553 338 L 583 338" class="arrow-next"/>
+
+  <!-- Node 2 -->
+  <rect x="588" y="308" width="50" height="60" class="node-box" rx="3"/>
+  <text x="613" y="335" class="value-text" text-anchor="middle">B</text>
+  <text x="613" y="355" class="memory-label" text-anchor="middle" font-size="10">next→</text>
+  <path d="M 641 338 L 671 338" class="arrow-next"/>
+
+  <!-- Node 3 -->
+  <rect x="676" y="308" width="50" height="60" class="node-box" rx="3"/>
+  <text x="701" y="335" class="value-text" text-anchor="middle">C</text>
+  <text x="701" y="355" class="memory-label" text-anchor="middle" font-size="10">next→</text>
+  <path d="M 729 338 L 759 338" class="arrow-next"/>
+
+  <!-- Node 4 -->
+  <rect x="764" y="308" width="50" height="60" class="node-box" rx="3"/>
+  <text x="789" y="335" class="value-text" text-anchor="middle">D</text>
+  <text x="789" y="355" class="memory-label" text-anchor="middle" font-size="10">null</text>
+
+  <text x="660" y="385" class="memory-label" text-anchor="middle">Must traverse: A → B → C to reach C</text>
+
+  <!-- LinkedList Characteristics -->
+  <rect x="490" y="410" width="340" height="160" fill="#f8f9fa" stroke="#95a5a6" stroke-width="1" rx="5"/>
+  <text x="500" y="435" class="label" font-weight="bold">How it works:</text>
+  <text x="510" y="457" class="label">• Elements scattered in memory</text>
+  <text x="510" y="477" class="label">• Each node points to next</text>
+  <text x="510" y="497" class="label">• Inserting = change 2 pointers</text>
+  <text x="510" y="517" class="label">• Finding element = walk the chain</text>
+
+  <text x="500" y="545" class="label" font-weight="bold">Best for:</text>
+  <text x="510" y="565" class="label speed-fast">✓ Insert/remove from beginning/middle</text>
+
+  <!-- Performance Comparison -->
+  <rect x="50" y="600" width="800" height="180" rx="8" fill="#f8f9fa" stroke="#34495e" stroke-width="2"/>
+  <text x="450" y="630" class="section-title" text-anchor="middle">Performance Comparison</text>
+
+  <text x="200" y="660" class="label" font-weight="bold" text-anchor="middle">Operation</text>
+  <text x="450" y="660" class="section-title arraylist-title" text-anchor="middle">ArrayList</text>
+  <text x="700" y="660" class="section-title linkedlist-title" text-anchor="middle">LinkedList</text>
+
+  <text x="200" y="690" class="label" text-anchor="middle">Get element by index</text>
+  <text x="450" y="690" class="label speed-fast" text-anchor="middle">Fast O(1)</text>
+  <text x="700" y="690" class="label speed-slow" text-anchor="middle">Slow O(n)</text>
+
+  <text x="200" y="720" class="label" text-anchor="middle">Add at end</text>
+  <text x="450" y="720" class="label speed-fast" text-anchor="middle">Fast O(1)</text>
+  <text x="700" y="720" class="label speed-fast" text-anchor="middle">Fast O(1)</text>
+
+  <text x="200" y="750" class="label" text-anchor="middle">Insert at beginning</text>
+  <text x="450" y="750" class="label speed-slow" text-anchor="middle">Slow O(n)</text>
+  <text x="700" y="750" class="label speed-fast" text-anchor="middle">Fast O(1)</text>
+
+  <text x="450" y="775" class="memory-label" text-anchor="middle" font-style="italic">💡 Use ArrayList for most cases. Use LinkedList when inserting/removing from beginning frequently.</text>
+</svg>

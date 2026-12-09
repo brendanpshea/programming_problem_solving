@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" width="900" height="800">
+  <rect x="0" y="0" width="900" height="800" fill="#ffffff"/>
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 18px; fill: #34495e; font-weight: 600; }
+      .label { font-family: Arial, sans-serif; font-size: 15px; fill: #2c3e50; }
+      .code { font-family: 'Courier New', monospace; font-size: 13px; fill: #2c3e50; }
+      .code-keyword { fill: #8e44ad; font-weight: bold; }
+      .code-type { fill: #2980b9; font-weight: bold; }
+      .code-class { fill: #e67e22; font-weight: bold; }
+      .stack-box { fill: #e8f4f8; stroke: #3498db; stroke-width: 3; }
+      .heap-box { fill: #fff9e6; stroke: #f39c12; stroke-width: 3; }
+      .metaspace-box { fill: #f4ecf7; stroke: #9b59b6; stroke-width: 3; }
+      .frame-box { fill: #fff; stroke: #3498db; stroke-width: 2; }
+      .object-box { fill: #fff; stroke: #f39c12; stroke-width: 2; }
+      .class-box { fill: #fff; stroke: #9b59b6; stroke-width: 2; }
+      .memory-label { font-family: Arial, sans-serif; font-size: 13px; fill: #7f8c8d; }
+      .area-title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; }
+      .stack-title { fill: #3498db; }
+      .heap-title { fill: #f39c12; }
+      .metaspace-title { fill: #9b59b6; }
+      .variable-name { font-family: 'Courier New', monospace; font-size: 13px; fill: #27ae60; font-weight: bold; }
+      .value-text { font-family: 'Courier New', monospace; font-size: 14px; fill: #2c3e50; font-weight: bold; }
+      .arrow { fill: none; stroke: #e74c3c; stroke-width: 2; marker-end: url(#arrowhead); }
+      .arrow-label { font-family: Arial, sans-serif; font-size: 11px; fill: #e74c3c; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#e74c3c" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="35" class="title" text-anchor="middle">JVM Memory Areas</text>
+  <text x="450" y="62" class="subtitle" text-anchor="middle">How Java manages memory at runtime</text>
+
+  <!-- Code Example -->
+  <rect x="50" y="85" width="800" height="85" rx="5" fill="#f8f9fa" stroke="#95a5a6" stroke-width="1"/>
+  <text x="60" y="105" class="code"><tspan class="code-keyword">public class</tspan> <tspan class="code-class">Person</tspan> {</text>
+  <text x="80" y="125" class="code"><tspan class="code-keyword">public static void</tspan> main(<tspan class="code-class">String</tspan>[] args) {</text>
+  <text x="100" y="145" class="code"><tspan class="code-type">int</tspan> age = 25;</text>
+  <text x="100" y="160" class="code"><tspan class="code-class">Person</tspan> p = <tspan class="code-keyword">new</tspan> <tspan class="code-class">Person</tspan>();</text>
+
+  <!-- Stack Area -->
+  <rect x="50" y="195" width="380" height="380" class="stack-box" rx="8"/>
+  <text x="240" y="225" class="area-title stack-title" text-anchor="middle">Stack (Thread-Specific)</text>
+  <text x="240" y="248" class="memory-label" text-anchor="middle">Stores method calls and local variables</text>
+
+  <!-- Stack Frame for main() -->
+  <rect x="70" y="265" width="340" height="140" class="frame-box" rx="5"/>
+  <text x="80" y="285" class="label" font-weight="bold">Method Frame: main()</text>
+  <text x="90" y="310" class="memory-label">Local Variables:</text>
+
+  <!-- Local variable: age -->
+  <rect x="100" y="320" width="120" height="35" fill="#e8f8f5" stroke="#27ae60" stroke-width="2" rx="3"/>
+  <text x="110" y="337" class="variable-name">age</text>
+  <text x="110" y="350" class="code">(int)</text>
+  <text x="185" y="343" class="value-text" text-anchor="middle">25</text>
+
+  <!-- Local variable: p (reference) -->
+  <rect x="100" y="365" width="120" height="35" fill="#e8f8f5" stroke="#27ae60" stroke-width="2" rx="3"/>
+  <text x="110" y="382" class="variable-name">p</text>
+  <text x="110" y="395" class="code">(Person ref)</text>
+  <text x="175" y="388" class="arrow-label" text-anchor="middle">→ heap</text>
+
+  <!-- Arrow from p to heap -->
+  <path d="M 220 382 L 260 382 L 260 470 L 470 470" class="arrow"/>
+
+  <!-- Stack Frame explanation -->
+  <rect x="70" y="420" width="340" height="145" fill="#f8f9fa" stroke="#95a5a6" stroke-width="1" rx="5"/>
+  <text x="80" y="440" class="label" font-weight="bold">Stack Characteristics:</text>
+  <text x="90" y="463" class="label">• Organized as LIFO (Last In, First Out)</text>
+  <text x="90" y="483" class="label">• Each thread has its own stack</text>
+  <text x="90" y="503" class="label">• Stores primitives directly</text>
+  <text x="90" y="523" class="label">• Stores references to objects</text>
+  <text x="90" y="543" class="label">• Fast allocation/deallocation</text>
+  <text x="90" y="558" class="memory-label" font-style="italic">When method returns, frame is removed</text>
+
+  <!-- Heap Area -->
+  <rect x="470" y="195" width="380" height="380" class="heap-box" rx="8"/>
+  <text x="660" y="225" class="area-title heap-title" text-anchor="middle">Heap (Shared)</text>
+  <text x="660" y="248" class="memory-label" text-anchor="middle">Stores all objects and instance variables</text>
+
+  <!-- Object in heap -->
+  <rect x="490" y="265" width="340" height="140" class="object-box" rx="5"/>
+  <text x="500" y="285" class="label" font-weight="bold">Person Object</text>
+  <text x="510" y="310" class="memory-label">Instance Variables:</text>
+
+  <rect x="520" y="320" width="130" height="30" fill="#fff9e6" stroke="#f39c12" stroke-width="1" rx="3"/>
+  <text x="530" y="340" class="code">String name = "Alice"</text>
+
+  <rect x="520" y="360" width="130" height="30" fill="#fff9e6" stroke="#f39c12" stroke-width="1" rx="3"/>
+  <text x="530" y="380" class="code">int height = 165</text>
+
+  <rect x="670" y="320" width="140" height="70" fill="#fff" stroke="#95a5a6" stroke-width="1" rx="3"/>
+  <text x="680" y="340" class="memory-label" font-size="12">Objects can contain:</text>
+  <text x="685" y="357" class="memory-label" font-size="11">• Instance variables</text>
+  <text x="685" y="372" class="memory-label" font-size="11">• References to other</text>
+  <text x="690" y="385" class="memory-label" font-size="11">objects</text>
+
+  <!-- Heap explanation -->
+  <rect x="490" y="420" width="340" height="145" fill="#f8f9fa" stroke="#95a5a6" stroke-width="1" rx="5"/>
+  <text x="500" y="440" class="label" font-weight="bold">Heap Characteristics:</text>
+  <text x="510" y="463" class="label">• Shared by all threads</text>
+  <text x="510" y="483" class="label">• Stores ALL objects</text>
+  <text x="510" y="503" class="label">• Managed by Garbage Collector</text>
+  <text x="510" y="523" class="label">• Larger but slower than stack</text>
+  <text x="510" y="543" class="label">• Objects persist until GC'd</text>
+  <text x="510" y="558" class="memory-label" font-style="italic">Objects removed when no references exist</text>
+
+  <!-- Metaspace Area -->
+  <rect x="50" y="595" width="800" height="180" class="metaspace-box" rx="8"/>
+  <text x="450" y="625" class="area-title metaspace-title" text-anchor="middle">Metaspace (Shared)</text>
+  <text x="450" y="648" class="memory-label" text-anchor="middle">Stores class metadata and method bytecode</text>
+
+  <rect x="70" y="665" width="240" height="95" class="class-box" rx="5"/>
+  <text x="80" y="685" class="label" font-weight="bold">Class: Person</text>
+  <text x="90" y="708" class="memory-label">• Class structure/methods</text>
+  <text x="90" y="728" class="memory-label">• Constant pool</text>
+  <text x="90" y="748" class="memory-label">• Method bytecode</text>
+
+  <rect x="330" y="665" width="240" height="95" class="class-box" rx="5"/>
+  <text x="340" y="685" class="label" font-weight="bold">Class: String</text>
+  <text x="350" y="708" class="memory-label">• Class structure/methods</text>
+  <text x="350" y="728" class="memory-label">• Constant pool</text>
+  <text x="350" y="748" class="memory-label">• Method bytecode</text>
+
+  <rect x="590" y="665" width="240" height="95" fill="#f8f9fa" stroke="#95a5a6" stroke-width="1" rx="5"/>
+  <text x="600" y="685" class="label" font-weight="bold">Metaspace Properties:</text>
+  <text x="610" y="708" class="label">• Loaded at class loading time</text>
+  <text x="610" y="728" class="label">• Shared across all threads</text>
+  <text x="610" y="748" class="label">• Native memory (not in heap)</text>
+</svg>

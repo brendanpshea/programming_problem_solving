@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" width="900" height="800">
+  <rect x="0" y="0" width="900" height="800" fill="#ffffff"/>
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 18px; fill: #34495e; font-weight: 600; }
+      .label { font-family: Arial, sans-serif; font-size: 15px; fill: #2c3e50; }
+      .big-label { font-family: Arial, sans-serif; font-size: 17px; fill: #2c3e50; font-weight: bold; }
+      .code { font-family: 'Courier New', monospace; font-size: 14px; fill: #2c3e50; }
+      .source-box { fill: #e8f4f8; stroke: #3498db; stroke-width: 3; }
+      .operation-box { fill: #fff9e6; stroke: #f39c12; stroke-width: 3; }
+      .terminal-box { fill: #d5f4e6; stroke: #27ae60; stroke-width: 3; }
+      .memory-label { font-family: Arial, sans-serif; font-size: 13px; fill: #7f8c8d; }
+      .emoji { font-size: 32px; }
+      .flow-arrow { fill: none; stroke: #3498db; stroke-width: 5; marker-end: url(#arrowhead); }
+      .data-item { font-size: 24px; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="3" orient="auto">
+      <polygon points="0 0, 12 3, 0 6" fill="#3498db" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="35" class="title" text-anchor="middle">Stream Pipeline: Water Flowing Through Pipes</text>
+  <text x="450" y="62" class="subtitle" text-anchor="middle">Data flows from source → through operations → to result</text>
+
+  <!-- The Analogy -->
+  <rect x="50" y="85" width="800" height="80" rx="8" fill="#f8f9fa" stroke="#95a5a6" stroke-width="2"/>
+  <text x="80" y="115" class="emoji">🌊</text>
+  <text x="130" y="120" class="big-label">Think of it like a river:</text>
+  <text x="140" y="145" class="label">Water (data) flows from the source, through filters and channels (operations),</text>
+  <text x="140" y="165" class="label">and eventually reaches a destination (terminal operation)</text>
+
+  <!-- Source -->
+  <rect x="50" y="200" width="800" height="140" class="source-box" rx="8"/>
+  <text x="80" y="230" class="emoji">🏔️</text>
+  <text x="130" y="235" class="subtitle" fill="#3498db" style="fill:#3498db">1. SOURCE - Where the water starts</text>
+
+  <text x="80" y="265" class="code">fleet.stream()</text>
+  <text x="80" y="290" class="label">Creates a stream from your collection</text>
+  <text x="80" y="310" class="memory-label">💡 Original collection stays unchanged - streams never modify the source!</text>
+
+  <!-- Visual representation of data items -->
+  <text x="500" y="250" class="data-item">🚢</text>
+  <text x="550" y="250" class="data-item">🚢</text>
+  <text x="600" y="250" class="data-item">🚢</text>
+  <text x="650" y="250" class="data-item">🚢</text>
+  <text x="700" y="250" class="data-item">🚢</text>
+  <text x="750" y="250" class="data-item">🚢</text>
+  <text x="625" y="285" class="memory-label" text-anchor="middle">All ships ready to flow</text>
+
+  <!-- Arrow down -->
+  <path d="M 450 345 L 450 385" class="flow-arrow"/>
+
+  <!-- Intermediate Operations -->
+  <rect x="50" y="390" width="800" height="200" class="operation-box" rx="8"/>
+  <text x="80" y="420" class="emoji">⚙️</text>
+  <text x="130" y="425" class="subtitle" fill="#f39c12" style="fill:#f39c12">2. INTERMEDIATE OPERATIONS - Processing along the way</text>
+
+  <text x="80" y="455" class="big-label">These can be chained together:</text>
+
+  <!-- Filter operation -->
+  <rect x="80" y="470" width="360" height="50" fill="#fff" stroke="#f39c12" stroke-width="2" rx="5"/>
+  <text x="90" y="492" class="code">.filter(ship → ship.getSpeed() &gt; 20)</text>
+  <text x="90" y="510" class="memory-label">🎯 Keeps only items that pass the test</text>
+  <text x="350" y="500" class="data-item">🚢 🚢 ⛔ 🚢 ⛔</text>
+
+  <!-- Map operation -->
+  <rect x="80" y="530" width="360" height="50" fill="#fff" stroke="#f39c12" stroke-width="2" rx="5"/>
+  <text x="90" y="552" class="code">.map(ship → ship.getName())</text>
+  <text x="90" y="570" class="memory-label">🔄 Transforms each item into something else</text>
+  <text x="350" y="560" class="data-item">🚢 → 📝</text>
+
+  <rect x="460" y="470" width="360" height="110" fill="#fff9e6" stroke="#f39c12" stroke-width="1" rx="5"/>
+  <text x="470" y="495" class="memory-label" font-weight="bold">Why "intermediate"?</text>
+  <text x="480" y="520" class="memory-label">They don't execute immediately!</text>
+  <text x="480" y="540" class="memory-label">They build up a plan for what</text>
+  <text x="480" y="560" class="memory-label">to do, but wait until the</text>
+  <text x="480" y="580" class="memory-label">terminal operation triggers it.</text>
+
+  <!-- Arrow down -->
+  <path d="M 450 595 L 450 635" class="flow-arrow"/>
+
+  <!-- Terminal Operation -->
+  <rect x="50" y="640" width="800" height="140" class="terminal-box" rx="8"/>
+  <text x="80" y="670" class="emoji">🎯</text>
+  <text x="130" y="675" class="subtitle" fill="#27ae60" style="fill:#27ae60">3. TERMINAL OPERATION - The destination!</text>
+
+  <text x="80" y="705" class="big-label">This triggers everything and produces a result:</text>
+
+  <rect x="80" y="720" width="380" height="50" fill="#fff" stroke="#27ae60" stroke-width="2" rx="5"/>
+  <text x="90" y="745" class="code">.collect(Collectors.toList())</text>
+  <text x="90" y="762" class="memory-label">📦 Gathers results into a new List</text>
+
+  <rect x="480" y="720" width="350" height="50" fill="#fff" stroke="#27ae60" stroke-width="2" rx="5"/>
+  <text x="490" y="745" class="code">.forEach(name → print(name))</text>
+  <text x="490" y="762" class="memory-label">🖨️ Does something with each item</text>
+</svg>

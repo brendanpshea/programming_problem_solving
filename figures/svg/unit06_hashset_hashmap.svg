@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" width="900" height="800">
+  <rect x="0" y="0" width="900" height="800" fill="#ffffff"/>
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 18px; fill: #34495e; font-weight: 600; }
+      .label { font-family: Arial, sans-serif; font-size: 15px; fill: #2c3e50; }
+      .code { font-family: 'Courier New', monospace; font-size: 14px; fill: #2c3e50; }
+      .code-keyword { fill: #8e44ad; font-weight: bold; }
+      .code-type { fill: #2980b9; font-weight: bold; }
+      .code-class { fill: #e67e22; font-weight: bold; }
+      .code-comment { fill: #27ae60; }
+      .code-string { fill: #c0392b; }
+      .hashset-box { fill: #e8f4f8; stroke: #3498db; stroke-width: 3; }
+      .hashmap-box { fill: #fff3e6; stroke: #e67e22; stroke-width: 3; }
+      .header-set { fill: #3498db; }
+      .header-map { fill: #e67e22; }
+      .memory-label { font-family: Arial, sans-serif; font-size: 13px; fill: #7f8c8d; }
+      .element-box { fill: #fff; stroke: #27ae60; stroke-width: 2; }
+      .pair-box { fill: #fff; stroke: #9b59b6; stroke-width: 2; }
+      .value-text { font-family: 'Courier New', monospace; font-size: 15px; fill: #2c3e50; font-weight: bold; }
+      .key-text { font-family: 'Courier New', monospace; font-size: 14px; fill: #8e44ad; font-weight: bold; }
+      .property-label { font-family: Arial, sans-serif; font-size: 13px; fill: #2c3e50; font-weight: bold; }
+      .section-bg { fill: #f8f9fa; stroke: #95a5a6; stroke-width: 1; }
+      .arrow-label { font-family: Arial, sans-serif; font-size: 12px; fill: #7f8c8d; }
+    </style>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="35" class="title" text-anchor="middle">HashSet &amp; HashMap</text>
+  <text x="450" y="62" class="subtitle" text-anchor="middle">Collections for unique values and key-value pairs</text>
+
+  <!-- HashSet Column -->
+  <rect x="50" y="90" width="380" height="680" class="hashset-box" rx="8"/>
+  <text x="240" y="120" class="subtitle header-set" text-anchor="middle">HashSet&lt;E&gt;</text>
+  <text x="240" y="145" class="memory-label" text-anchor="middle">Stores unique elements (no duplicates)</text>
+
+  <!-- HashSet Declaration -->
+  <rect x="70" y="160" width="340" height="40" rx="5" fill="#fff" stroke="#95a5a6" stroke-width="1"/>
+  <text x="80" y="183" class="code">
+    <tspan class="code-class">HashSet</tspan>&lt;<tspan class="code-class">String</tspan>&gt; names = <tspan class="code-keyword">new</tspan> <tspan class="code-class">HashSet</tspan>&lt;&gt;();
+  </text>
+
+  <!-- HashSet Internal Structure -->
+  <rect x="70" y="220" width="340" height="180" rx="5" fill="#fff" stroke="#3498db" stroke-width="2"/>
+  <text x="80" y="240" class="property-label">Internal Structure: Hash Table</text>
+  <text x="240" y="260" class="memory-label" text-anchor="middle">Elements stored in no particular order</text>
+
+  <!-- HashSet elements -->
+  <rect x="90" y="275" width="100" height="45" class="element-box" rx="3"/>
+  <text x="140" y="302" class="value-text" text-anchor="middle">"Alice"</text>
+
+  <rect x="210" y="275" width="100" height="45" class="element-box" rx="3"/>
+  <text x="260" y="302" class="value-text" text-anchor="middle">"Bob"</text>
+
+  <rect x="90" y="335" width="100" height="45" class="element-box" rx="3"/>
+  <text x="140" y="362" class="value-text" text-anchor="middle">"Carol"</text>
+
+  <rect x="210" y="335" width="100" height="45" class="element-box" rx="3"/>
+  <text x="260" y="362" class="value-text" text-anchor="middle">"Dave"</text>
+
+  <text x="340" y="320" class="memory-label">Each</text>
+  <text x="340" y="335" class="memory-label">element</text>
+  <text x="340" y="350" class="memory-label">unique</text>
+
+  <!-- Key Properties -->
+  <rect x="70" y="415" width="340" height="120" class="section-bg" rx="5"/>
+  <text x="80" y="435" class="property-label">Key Properties:</text>
+  <text x="90" y="458" class="label">✓ No duplicates allowed</text>
+  <text x="90" y="478" class="label">✓ No guaranteed order</text>
+  <text x="90" y="498" class="label">✓ Fast lookup (O(1) average)</text>
+  <text x="90" y="518" class="label">✓ Allows one null element</text>
+
+  <!-- HashSet Operations -->
+  <rect x="70" y="550" width="340" height="210" class="section-bg" rx="5"/>
+  <text x="80" y="570" class="property-label">Common Operations:</text>
+
+  <text x="80" y="595" class="code" font-weight="bold">Add/Remove:</text>
+  <text x="90" y="615" class="code">names.add(<tspan class="code-string">"Alice"</tspan>); <tspan class="code-comment">// true</tspan></text>
+  <text x="90" y="632" class="code">names.add(<tspan class="code-string">"Alice"</tspan>); <tspan class="code-comment">// false (duplicate)</tspan></text>
+  <text x="90" y="649" class="code">names.remove(<tspan class="code-string">"Bob"</tspan>);</text>
+
+  <text x="80" y="672" class="code" font-weight="bold">Check/Size:</text>
+  <text x="90" y="692" class="code">names.contains(<tspan class="code-string">"Carol"</tspan>);</text>
+  <text x="90" y="709" class="code">names.size();</text>
+
+  <text x="80" y="732" class="code" font-weight="bold">Iterate:</text>
+  <text x="90" y="752" class="code"><tspan class="code-keyword">for</tspan> (<tspan class="code-class">String</tspan> name : names)</text>
+
+  <!-- HashMap Column -->
+  <rect x="470" y="90" width="380" height="680" class="hashmap-box" rx="8"/>
+  <text x="660" y="120" class="subtitle header-map" text-anchor="middle">HashMap&lt;K, V&gt;</text>
+  <text x="660" y="145" class="memory-label" text-anchor="middle">Stores key-value pairs (unique keys)</text>
+
+  <!-- HashMap Declaration -->
+  <rect x="490" y="160" width="340" height="40" rx="5" fill="#fff" stroke="#95a5a6" stroke-width="1"/>
+  <text x="500" y="183" class="code">
+    <tspan class="code-class">HashMap</tspan>&lt;<tspan class="code-class">String</tspan>, <tspan class="code-class">Integer</tspan>&gt; ages = <tspan class="code-keyword">new</tspan> <tspan class="code-class">HashMap</tspan>&lt;&gt;();
+  </text>
+
+  <!-- HashMap Internal Structure -->
+  <rect x="490" y="220" width="340" height="180" rx="5" fill="#fff" stroke="#e67e22" stroke-width="2"/>
+  <text x="500" y="240" class="property-label">Internal Structure: Key → Value Mapping</text>
+  <text x="660" y="260" class="memory-label" text-anchor="middle">Each key maps to exactly one value</text>
+
+  <!-- HashMap key-value pairs -->
+  <rect x="510" y="275" width="140" height="45" class="pair-box" rx="3"/>
+  <text x="530" y="292" class="key-text">"Alice"</text>
+  <text x="595" y="302" class="arrow-label">→</text>
+  <text x="620" y="302" class="value-text">25</text>
+
+  <rect x="670" y="275" width="140" height="45" class="pair-box" rx="3"/>
+  <text x="690" y="292" class="key-text">"Bob"</text>
+  <text x="745" y="302" class="arrow-label">→</text>
+  <text x="770" y="302" class="value-text">30</text>
+
+  <rect x="510" y="335" width="140" height="45" class="pair-box" rx="3"/>
+  <text x="530" y="352" class="key-text">"Carol"</text>
+  <text x="595" y="362" class="arrow-label">→</text>
+  <text x="620" y="362" class="value-text">28</text>
+
+  <rect x="670" y="335" width="140" height="45" class="pair-box" rx="3"/>
+  <text x="690" y="352" class="key-text">"Dave"</text>
+  <text x="745" y="362" class="arrow-label">→</text>
+  <text x="770" y="362" class="value-text">35</text>
+
+  <!-- Key Properties -->
+  <rect x="490" y="415" width="340" height="120" class="section-bg" rx="5"/>
+  <text x="500" y="435" class="property-label">Key Properties:</text>
+  <text x="510" y="458" class="label">✓ Keys must be unique</text>
+  <text x="510" y="478" class="label">✓ Values can duplicate</text>
+  <text x="510" y="498" class="label">✓ Fast lookup by key (O(1) average)</text>
+  <text x="510" y="518" class="label">✓ Allows one null key, many null values</text>
+
+  <!-- HashMap Operations -->
+  <rect x="490" y="550" width="340" height="210" class="section-bg" rx="5"/>
+  <text x="500" y="570" class="property-label">Common Operations:</text>
+
+  <text x="500" y="595" class="code" font-weight="bold">Add/Update/Remove:</text>
+  <text x="510" y="615" class="code">ages.put(<tspan class="code-string">"Alice"</tspan>, 25);</text>
+  <text x="510" y="632" class="code">ages.put(<tspan class="code-string">"Alice"</tspan>, 26); <tspan class="code-comment">// updates</tspan></text>
+  <text x="510" y="649" class="code">ages.remove(<tspan class="code-string">"Bob"</tspan>);</text>
+
+  <text x="500" y="672" class="code" font-weight="bold">Get/Check/Size:</text>
+  <text x="510" y="692" class="code"><tspan class="code-type">int</tspan> age = ages.get(<tspan class="code-string">"Carol"</tspan>);</text>
+  <text x="510" y="709" class="code">ages.containsKey(<tspan class="code-string">"Dave"</tspan>);</text>
+  <text x="510" y="726" class="code">ages.size();</text>
+
+  <text x="500" y="749" class="code" font-weight="bold">Iterate:</text>
+  <text x="510" y="752" class="code" font-size="12"><tspan class="code-keyword">for</tspan> (<tspan class="code-class">String</tspan> key : ages.keySet())</text>
+</svg>

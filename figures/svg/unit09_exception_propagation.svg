@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" width="900" height="800">
+  <rect x="0" y="0" width="900" height="800" fill="#ffffff"/>
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 18px; fill: #34495e; font-weight: 600; }
+      .label { font-family: Arial, sans-serif; font-size: 15px; fill: #2c3e50; }
+      .code { font-family: 'Courier New', monospace; font-size: 13px; fill: #2c3e50; }
+      .code-keyword { fill: #8e44ad; font-weight: bold; }
+      .code-type { fill: #2980b9; font-weight: bold; }
+      .code-class { fill: #e67e22; font-weight: bold; }
+      .code-method { fill: #16a085; font-weight: bold; }
+      .method-box { fill: #e8f8f5; stroke: #3498db; stroke-width: 2; }
+      .method-box-error { fill: #fadbd8; stroke: #e74c3c; stroke-width: 3; }
+      .method-box-catch { fill: #d5f4e6; stroke: #27ae60; stroke-width: 3; }
+      .memory-label { font-family: Arial, sans-serif; font-size: 12px; fill: #7f8c8d; }
+      .step-label { font-family: Arial, sans-serif; font-size: 13px; fill: #e74c3c; font-weight: bold; }
+      .call-arrow { fill: none; stroke: #3498db; stroke-width: 2; marker-end: url(#arrowhead-blue); }
+      .exception-arrow { fill: none; stroke: #e74c3c; stroke-width: 4; marker-end: url(#arrowhead-red); }
+      .method-name { font-family: 'Courier New', monospace; font-size: 16px; font-weight: bold; fill: #2c3e50; }
+      .phase-label { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #34495e; }
+    </style>
+    <marker id="arrowhead-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#3498db" />
+    </marker>
+    <marker id="arrowhead-red" markerWidth="12" markerHeight="12" refX="10" refY="3" orient="auto">
+      <polygon points="0 0, 12 3, 0 6" fill="#e74c3c" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="35" class="title" text-anchor="middle">Exception Propagation</text>
+  <text x="450" y="62" class="subtitle" text-anchor="middle">How exceptions travel up the call stack</text>
+
+  <!-- Code Example -->
+  <rect x="50" y="90" width="370" height="280" rx="5" fill="#f8f9fa" stroke="#95a5a6" stroke-width="1"/>
+  <text x="60" y="110" class="code"><tspan class="code-keyword">public static void</tspan> <tspan class="code-method">main</tspan>(<tspan class="code-class">String</tspan>[] args) {</text>
+  <text x="80" y="130" class="code"><tspan class="code-keyword">try</tspan> {</text>
+  <text x="100" y="150" class="code">methodA();</text>
+  <text x="80" y="170" class="code">} <tspan class="code-keyword">catch</tspan> (<tspan class="code-class">Exception</tspan> e) {</text>
+  <text x="100" y="190" class="code">System.out.println(<tspan class="code-class">"Caught!"</tspan>);</text>
+  <text x="80" y="210" class="code">}</text>
+  <text x="60" y="230" class="code">}</text>
+
+  <text x="60" y="255" class="code"><tspan class="code-keyword">public static void</tspan> <tspan class="code-method">methodA</tspan>() {</text>
+  <text x="80" y="275" class="code">methodB();</text>
+  <text x="60" y="295" class="code">}</text>
+
+  <text x="60" y="320" class="code"><tspan class="code-keyword">public static void</tspan> <tspan class="code-method">methodB</tspan>() {</text>
+  <text x="80" y="340" class="code">methodC();</text>
+  <text x="60" y="360" class="code">}</text>
+
+  <!-- Main visualization area -->
+  <rect x="470" y="90" width="380" height="600" rx="8" fill="#fff" stroke="#34495e" stroke-width="2"/>
+
+  <!-- Phase 1: Calling Down -->
+  <text x="510" y="120" class="phase-label" fill="#3498db" style="fill:#3498db">Phase 1: Methods Call Down ↓</text>
+
+  <!-- main() -->
+  <rect x="490" y="140" width="160" height="70" class="method-box" rx="5"/>
+  <text x="500" y="165" class="method-name">main()</text>
+  <text x="500" y="185" class="memory-label">try block calls</text>
+  <text x="500" y="200" class="memory-label">methodA()</text>
+
+  <!-- Arrow down to methodA -->
+  <path d="M 570 215 L 570 245" class="call-arrow"/>
+
+  <!-- methodA() -->
+  <rect x="490" y="250" width="160" height="60" class="method-box" rx="5"/>
+  <text x="500" y="275" class="method-name">methodA()</text>
+  <text x="500" y="295" class="memory-label">calls methodB()</text>
+
+  <!-- Arrow down to methodB -->
+  <path d="M 570 315 L 570 345" class="call-arrow"/>
+
+  <!-- methodB() -->
+  <rect x="490" y="350" width="160" height="60" class="method-box" rx="5"/>
+  <text x="500" y="375" class="method-name">methodB()</text>
+  <text x="500" y="395" class="memory-label">calls methodC()</text>
+
+  <!-- Arrow down to methodC -->
+  <path d="M 570 415 L 570 445" class="call-arrow"/>
+
+  <!-- methodC() with error -->
+  <rect x="490" y="450" width="160" height="80" class="method-box-error" rx="5"/>
+  <text x="500" y="475" class="method-name">methodC()</text>
+  <text x="500" y="495" class="code" font-size="11">String s = null;</text>
+  <text x="500" y="510" class="code" font-size="11">s.length();</text>
+  <text x="570" y="475" class="crash-icon" text-anchor="middle" font-size="24">💥</text>
+
+  <!-- Phase 2: Exception Propagates Up -->
+  <text x="690" y="120" class="phase-label" fill="#e74c3c" style="fill:#e74c3c">Phase 2: Exception Throws Up ↑</text>
+
+  <!-- methodC throws exception -->
+  <rect x="680" y="450" width="150" height="80" class="method-box-error" rx="5"/>
+  <text x="690" y="475" class="method-name">methodC()</text>
+  <text x="690" y="495" class="step-label">THROWS</text>
+  <text x="690" y="515" class="memory-label">No catch block</text>
+
+  <!-- Arrow up to methodB -->
+  <path d="M 755 445 L 755 415" class="exception-arrow"/>
+  <text x="765" y="435" class="step-label">throws</text>
+
+  <!-- methodB propagates -->
+  <rect x="680" y="350" width="150" height="60" class="method-box-error" rx="5"/>
+  <text x="690" y="375" class="method-name">methodB()</text>
+  <text x="690" y="395" class="memory-label">No catch → passes up</text>
+
+  <!-- Arrow up to methodA -->
+  <path d="M 755 345 L 755 315" class="exception-arrow"/>
+  <text x="765" y="335" class="step-label">throws</text>
+
+  <!-- methodA propagates -->
+  <rect x="680" y="250" width="150" height="60" class="method-box-error" rx="5"/>
+  <text x="690" y="275" class="method-name">methodA()</text>
+  <text x="690" y="295" class="memory-label">No catch → passes up</text>
+
+  <!-- Arrow up to main -->
+  <path d="M 755 245 L 755 215" class="exception-arrow"/>
+  <text x="765" y="235" class="step-label">throws</text>
+
+  <!-- main() catches -->
+  <rect x="680" y="140" width="150" height="70" class="method-box-catch" rx="5"/>
+  <text x="690" y="165" class="method-name">main()</text>
+  <text x="690" y="185" class="step-label" fill="#27ae60" style="fill:#27ae60">CAUGHT! ✓</text>
+  <text x="690" y="200" class="memory-label">catch block handles it</text>
+
+  <!-- Explanation Box -->
+  <rect x="50" y="400" width="370" height="290" rx="8" fill="#f8f9fa" stroke="#34495e" stroke-width="2"/>
+  <text x="235" y="430" class="subtitle" text-anchor="middle">How It Works</text>
+
+  <text x="70" y="460" class="label" font-weight="bold">Phase 1 - Calling (blue arrows ↓):</text>
+  <text x="80" y="482" class="label">Methods call each other, building the stack</text>
+  <text x="80" y="502" class="label">from main() down to methodC()</text>
+
+  <text x="70" y="532" class="label" font-weight="bold">Phase 2 - Exception (red arrows ↑):</text>
+  <text x="80" y="554" class="label">1. Exception thrown in methodC()</text>
+  <text x="80" y="574" class="label">2. No catch in methodC() → propagates up</text>
+  <text x="80" y="594" class="label">3. No catch in methodB() → propagates up</text>
+  <text x="80" y="614" class="label">4. No catch in methodA() → propagates up</text>
+  <text x="80" y="634" class="label">5. main() HAS catch → exception handled!</text>
+
+  <rect x="70" y="650" width="330" height="30" rx="5" fill="#d5f4e6" stroke="#27ae60" stroke-width="2"/>
+  <text x="235" y="672" class="memory-label" text-anchor="middle" font-weight="bold">💡 Exception travels UP until caught or program crashes</text>
+
+  <!-- Bottom note -->
+  <text x="450" y="730" class="memory-label" text-anchor="middle" font-style="italic">If no method has a catch block, the exception reaches the JVM and the program terminates</text>
+</svg>
